@@ -12,11 +12,13 @@ const SORTS = [
   ['t','Łączna długość tras'],['s','Ocena narciarzy'],['n','Nazwa'],
   ['g','Zielone, km'],['b','Niebieskie, km'],['e','Łatwe (ziel.+nieb.), km'],['r','Czerwone, km'],['k','Czarne, km'],
   ['pg','Zielone, %'],['pb','Niebieskie, %'],['pe','Łatwe (ziel.+nieb.), %'],['pr','Czerwone, %'],['pk','Czarne, %'],
-  ['l','Liczba wyciągów'],['hi','Wysokość górnej stacji'],['v','Przewyższenie']];
+  ['l','Liczba wyciągów'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku']];
+const HOME = {name:'Białystok', lat:53.1325, lon:23.1688};
+const ASC = new Set(['n','d','dt']);  // klucze sortowane domyślnie rosnąco
 const PAGE_GROUP = 15, PAGE_FLAT = 100, STORE = 'trasy-narciarskie:v1';
 
 const fresh = () => ({q:'', km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, cs:[],
-  top:0, vert:0, lifts:0, hideSub:false, view:'group', sort:'t', dir:-1});
+  top:0, vert:0, lifts:0, hideSub:false, view:'group', sort:'t', dir:-1, from:'Białystok', dmax:0, tmax:0});
 
 
 const $ = id => document.getElementById(id);
@@ -31,6 +33,13 @@ const plural = (n, one, few, many) => {
 const resorts = n => `${nf0.format(n)} ${plural(n,'ośrodek','ośrodki','ośrodków')}`;
 const fold = s => s.toLowerCase().replace(/ł/g,'l').normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
 const cname = c => COUNTRY[c] || c;
+function haversine(a, b) {
+  const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r;
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+const hm = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, '0')} min` : ''}`;
+const fromHome = () => fold(state.from || '') === fold(HOME.name);
 
 let DATA = [], state = fresh(), expanded = new Set(), flatShown = PAGE_FLAT, lastRows = [];
 
@@ -45,6 +54,11 @@ function prep(d) {
     for (const k of ['g','b','r','k','e']) x['p' + k] = x.t ? x[k] / x.t * 100 : 0;
     x.v = (x.hi && x.lo) ? x.hi - x.lo : 0;
     x.l = x.l || 0;
+    // odległość drogowa z Białegostoku (OSRM), a gdy jej brak: w linii prostej x 1,3
+    if (x.dk == null) { x.dk = Math.round(haversine(HOME, x) * 1.3); x.dka = 1; }
+    if (x.dt == null) { x.dt = Math.round(x.dk / 75 * 60); x.dta = 1; }  // czas w minutach; szacunek 75 km/h
+    x.d = x.dk;
+    if (x.nr) { x.d = x.dt = 1e6; }  // bez dojazdu drogą: na koniec listy i poza filtrem odległości
     x._f = fold(`${x.n} ${x.a || ''} ${x.ml || ''} ${(x.mx || []).map(m => m[0]).join(' ')} ${x.rg || ''} ${cname(x.c)} ${x.p || ''}`);
   }
   return d;
@@ -58,6 +72,8 @@ function passes(x, s, skipCountry) {
   if (s.top && (x.hi || 0) < s.top) return false;
   if (s.vert && x.v < s.vert) return false;
   if (s.lifts && x.l < s.lifts) return false;
+  if (s.dmax && x.d > s.dmax) return false;
+  if (s.tmax && x.dt > s.tmax * 60) return false;
   if (s.hideSub && x.p) return false;
   const m = s.mix;
   if (s.combine) { if (x.pe < m.e) return false; }
@@ -94,6 +110,7 @@ function syncControls() {
   $('minRating').value = state.rating;
   $('onlyCurated').checked = state.curated;
   $('minTop').value = state.top; $('minVert').value = state.vert; $('minLifts').value = state.lifts;
+  $('from').value = state.from; $('dmax').value = state.dmax; $('tmax').value = state.tmax;
   $('hideSub').checked = state.hideSub;
   $('sort').value = state.sort;
   buildMix();
@@ -105,6 +122,8 @@ function outputs() {
   $('minTopOut').textContent = state.top ? `≥ ${nf0.format(state.top)} m` : 'dowolna';
   $('minVertOut').textContent = state.vert ? `≥ ${nf0.format(state.vert)} m` : 'dowolne';
   $('minLiftsOut').textContent = state.lifts ? `≥ ${state.lifts}` : 'dowolnie';
+  $('dmaxOut').textContent = state.dmax ? `≤ ${nf0.format(state.dmax)} km` : 'dowolnie';
+  $('tmaxOut').textContent = state.tmax ? `≤ ${state.tmax} h` : 'dowolnie';
   const keys = state.combine ? ['e','r','k'] : ['g','b','r','k'];
   const sum = keys.reduce((a, k) => a + state.mix[k], 0);
   for (const k of keys) {
@@ -134,6 +153,8 @@ function activeList() {
   if (s.top) a.push(`górna stacja ≥ ${s.top} m`);
   if (s.vert) a.push(`przewyższenie ≥ ${s.vert} m`);
   if (s.lifts) a.push(`wyciągi ≥ ${s.lifts}`);
+  if (s.dmax) a.push(`dojazd z Białegostoku ≤ ${nf0.format(s.dmax)} km`);
+  if (s.tmax) a.push(`czas jazdy ≤ ${s.tmax} h`);
   if (s.hideSub) a.push('bez części większych systemów');
   return a;
 }
@@ -142,6 +163,8 @@ function activeList() {
 const ICON = {
   web:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l5-9 4 6 3-4 6 7z"/><path d="M15 7l2-3 2 3"/></svg>',
+  route:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M18 9.5c0 3-3.5 6.5-3.5 6.5S11 12.5 11 9.5a3.5 3.5 0 0 1 7 0z"/><circle cx="14.5" cy="9.5" r="1"/><path d="M8 19h4.5a3 3 0 0 0 0-6H9"/></svg>',
+  car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
   plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M9 3v16M15 5v16"/></svg>',
 };
 // mapa panoramiczna: bezpośredni obraz (mi), strona ośrodka w skimap.org albo wyszukiwanie grafik
@@ -178,10 +201,23 @@ function row(x) {
     <td class="tot">${km1(x.t)} <span class="u">km</span></td>
     <td class="bar-c"><div class="bar" role="img" aria-label="${barTip}" title="${barTip}">${bar}</div>${easy}</td>
     ${kmCell(x,'g')}${kmCell(x,'b')}${kmCell(x,'r')}${kmCell(x,'k')}
-    <td class="lifts">${x.l || '–'}</td>
-    <td class="alt">${x.hi ? `${nf0.format(x.lo || 0)}–${nf0.format(x.hi)}` : '–'}</td>
+    <td class="lifts"><span class="ln">${x.l || '–'}</span>${x.hi ? `<small>${nf0.format(x.lo || 0)}–${nf0.format(x.hi)} m</small>` : ''}</td>
+    ${distCell(x)}
 
   </tr>`;
+}
+const coord = (v, pos, neg) => `${Math.abs(v).toFixed(4)}° ${v >= 0 ? pos : neg}`;
+const dirUrl = x => {
+  const [la, lo] = x.nv || [x.lat, x.lon];
+  return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(state.from || HOME.name)}&destination=${la},${lo}&travelmode=driving`;
+};
+function distCell(x) {
+  const home = fromHome();
+  const km = !home ? '' : x.nr ? 'brak dojazdu drogą' : `${x.dka ? '≈' : ''}${nf0.format(x.dk)} km`;
+  const time = home && !x.nr ? `<span class="tm">${x.dta ? '≈' : 'ok. '}${hm(x.dt)}</span>` : '';
+  const tip = `Trasa dojazdu samochodem z: ${state.from || HOME.name} (Google Maps)`;
+  return `<td class="dist"><div class="dw"><div class="dv">${km ? `<b>${esc(km)}</b>` : ''}${time}</div>`
+    + `<a class="route" href="${esc(dirUrl(x))}" target="_blank" rel="noopener" title="${esc(tip)}" aria-label="${esc(tip)}">${ICON.route}</a></div></td>`;
 }
 function head() {
   const col = (k, label, sw, full) => {
@@ -191,7 +227,7 @@ function head() {
   };
   return `<thead><tr>${col('n','Ośrodek')}${col('s','Ocena')}${col('t','Łącznie')}${state.combine ? col('pe','Łatwe %') : '<th class="static" scope="col">Proporcje</th>'}
     ${col('g','Ziel.','green','Zielone')}${col('b','Nieb.','blue','Niebieskie')}${col('r','Czerw.','red','Czerwone')}${col('k','Czarne','black-bar','Czarne')}
-    ${col('l','Wyciągi')}${col('hi','Wys. m n.p.m.')}</tr></thead>`;
+    ${col('l','Wyciągi', null, 'Liczba wyciągów; pod spodem wysokość dolnej i górnej stacji, m n.p.m.')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
 }
 function table(rows) {
   return `<div class="scroll"><table>${head()}<tbody>${rows.map(row).join('')}</tbody></table></div>`;
@@ -257,10 +293,10 @@ function update() {
 
 /* ---------- CSV ---------- */
 function csv(rows) {
-  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Mapa tras','Strona','Mapa interaktywna'];
+  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Dojazd z Białegostoku km','Czas jazdy','Szerokość','Długość','Trasa dojazdu','Mapa tras','Strona','Mapa interaktywna'];
   const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? `"${t.replace(/"/g,'""')}"` : t; };
   const lines = rows.map(x => [cname(x.c), x.n, x.rg, x.p, nf1.format(x.s), x.sq ? 'tak' : 'szacunek', km1(x.t), nf1.format(x.g), nf1.format(x.b), nf1.format(x.r), nf1.format(x.k),
-    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, planUrl(x), webUrl(x), mapUrl(x)].map(q).join(';'));
+    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, x.nr ? '' : (x.dka ? '~' : '') + x.dk, x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), x.lat, x.lon, dirUrl(x), planUrl(x), webUrl(x), mapUrl(x)].map(q).join(';'));
   return [h.join(';'), ...lines].join('\n');
 }
 function toast(msg) {
@@ -278,6 +314,10 @@ function bind() {
   $('minTop').addEventListener('input', e => { state.top = +e.target.value; update(); });
   $('minVert').addEventListener('input', e => { state.vert = +e.target.value; update(); });
   $('minLifts').addEventListener('input', e => { state.lifts = +e.target.value; update(); });
+  $('dmax').addEventListener('input', e => { state.dmax = +e.target.value; update(); });
+  $('tmax').addEventListener('input', e => { state.tmax = +e.target.value; update(); });
+  let ft;
+  $('from').addEventListener('input', e => { clearTimeout(ft); ft = setTimeout(() => { state.from = e.target.value.trim() || HOME.name; update(); }, 300); });
   $('hideSub').addEventListener('change', e => { state.hideSub = e.target.checked; update(); });
   $('combine').addEventListener('change', e => {
     state.combine = e.target.checked;
@@ -295,7 +335,7 @@ function bind() {
   $('clearC').addEventListener('click', () => { state.cs = []; update(); });
   const reset = () => { const v = state.view; state = Object.assign(fresh(), {view: v}); expanded.clear(); syncControls(); update(); };
   $('reset').addEventListener('click', reset);
-  $('sort').addEventListener('change', e => { state.sort = e.target.value; state.dir = state.sort === 'n' ? 1 : -1; update(); });
+  $('sort').addEventListener('change', e => { state.sort = e.target.value; state.dir = ASC.has(state.sort) ? 1 : -1; update(); });
   $('dir').addEventListener('click', () => { state.dir *= -1; update(); });
   $('vGroup').addEventListener('click', () => { state.view = 'group'; update(); });
   $('vFlat').addEventListener('click', () => { state.view = 'flat'; update(); });
@@ -303,7 +343,7 @@ function bind() {
     const sb = e.target.closest('[data-sort]');
     if (sb) {
       const k = sb.dataset.sort;
-      if (state.sort === k) state.dir *= -1; else { state.sort = k; state.dir = k === 'n' ? 1 : -1; }
+      if (state.sort === k) state.dir *= -1; else { state.sort = k; state.dir = ASC.has(k) ? 1 : -1; }
       $('sort').value = state.sort; update(); return;
     }
     const a = e.target.closest('[data-act]'); if (!a) return;
@@ -333,7 +373,7 @@ function bind() {
   addEventListener('claude:export', e => e.detail?.setRows?.('#out', lastRows.map(x => ({
     'Państwo': cname(x.c), 'Ośrodek': x.n, 'Ocena': nf1.format(x.s) + (x.sq ? '' : ' (szac.)'), 'Łącznie km': km1(x.t),
     'Zielone km': nf1.format(x.g), 'Niebieskie km': nf1.format(x.b), 'Czerwone km': nf1.format(x.r), 'Czarne km': nf1.format(x.k),
-    'Wyciągi': x.l, 'Mapa tras': planUrl(x), 'Strona': webUrl(x) || '', 'Mapa interaktywna': mapUrl(x)}))));
+    'Wyciągi': x.l, 'Dojazd z Białegostoku km': x.nr ? 'brak dojazdu drogą' : (x.dka ? '~' : '') + x.dk, 'Czas jazdy': x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), 'Współrzędne': `${x.lat}, ${x.lon}`, 'Trasa dojazdu': dirUrl(x), 'Mapa tras': planUrl(x), 'Strona': webUrl(x) || '', 'Mapa interaktywna': mapUrl(x)}))));
 }
 
 /* ---------- start ---------- */

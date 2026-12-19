@@ -152,6 +152,20 @@ for it in items:
     for kk in [kk for kk, v in it.items() if v is None]:
         del it[kk]
 
+# Dojazd z Białegostoku (scripts/fetch_distances.py): km, minuty i punkt docelowy przy drodze
+dist_path = os.path.join(here, '..', 'data', 'distances.json')
+if os.path.exists(dist_path):
+    dist = json.load(open(dist_path, encoding='utf-8'))
+    for it in items:
+        dd = dist.get(it['id'])
+        if dd:
+            snap = math.dist((it['lat'], it['lon'] * math.cos(math.radians(it['lat']))),
+                             (dd['nv'][0], dd['nv'][1] * math.cos(math.radians(it['lat'])))) * 111
+            if snap > 50:  # najbliższa droga daleko (np. Islandia): brak dojazdu samochodem
+                it['nr'] = 1
+            else:
+                it['dk'], it['dt'], it['nv'] = dd['km'], dd['min'], dd['nv']
+
 # Część większego systemu bez własnej mapy: mapa całego systemu
 by_name = {i['n']: i for i in items}
 for it in items:

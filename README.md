@@ -10,6 +10,7 @@ Wyszukiwarka ośrodków narciarskich w Europie (1556 ośrodków w 38 państwach,
 - Państwa, wysokość górnej stacji, przewyższenie, liczba wyciągów, ukrywanie ośrodków wchodzących w skład większych systemów.
 - Tabela pogrupowana według państw albo jedna wspólna lista. Każda kolumna sortuje się po kliknięciu nagłówka (km albo %).
 - Przy każdym ośrodku: **Mapa tras** (najnowsza oficjalna mapa panoramiczna jako grafika, ze skimap.org), strona ośrodka i interaktywna mapa OpenSkiMap.
+- Dojazd z Białegostoku: odległość drogowa i orientacyjny czas jazdy, przycisk otwierający trasę w Google Maps (miejscowość startową można zmienić), sortowanie i filtry maksymalnej odległości i czasu.
 - Kopiowanie wyników jako CSV do arkusza. Filtry zapamiętują się w przeglądarce.
 
 ## Uruchomienie
@@ -33,6 +34,7 @@ Strona jest serwowana z gałęzi `gh-pages`. Po każdej zmianie w `public/` na `
 pip install shapely
 curl -o /tmp/ski_areas.geojson https://tiles.openskimap.org/geojson/ski_areas.geojson
 python3 scripts/fetch_skimaps.py /tmp/ski_areas.geojson   # najnowsze mapy panoramiczne (kilka minut)
+python3 scripts/fetch_distances.py                        # km i czas jazdy z Białegostoku (OSRM)
 python3 scripts/build_data.py /tmp/ski_areas.geojson
 ```
 

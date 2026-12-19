@@ -83,6 +83,22 @@
       <div class="chips" id="countries" role="group" aria-label="Państwa"></div>
     </section>
 
+    <section class="f-sec">
+      <label class="f-label" for="from">Dojazd z</label>
+      <input type="search" id="from" name="from" value="Białystok" autocomplete="off" spellcheck="false">
+      <p class="hint">Miejscowość startowa dla linku „Dojazd” w Google Maps. Liczba kilometrów jest liczona z Białegostoku.</p>
+      <div class="f-row">
+        <label class="f-label" for="dmax">Odległość z Białegostoku, max.</label>
+        <output id="dmaxOut" for="dmax">dowolnie</output>
+      </div>
+      <input type="range" id="dmax" min="0" max="4000" step="100" value="0">
+      <div class="f-row">
+        <label class="f-label" for="tmax">Czas jazdy z Białegostoku, max.</label>
+        <output id="tmaxOut" for="tmax">dowolnie</output>
+      </div>
+      <input type="range" id="tmax" min="0" max="48" step="1" value="0">
+    </section>
+
     <details class="f-sec more">
       <summary>Więcej filtrów</summary>
       <div class="f-row">
@@ -133,6 +149,7 @@
       <h2>Skąd są dane</h2>
       <p><strong>Trasy i wyciągi</strong>: OpenSkiMap (dane OpenStreetMap), przeliczone dla każdego ośrodka. Długości to suma zmapowanych odcinków tras zjazdowych, więc mogą różnić się o kilka–kilkanaście procent od liczb w folderach ośrodków (te często liczą inaczej). Zielone = trasy dla początkujących, niebieskie = łatwe, czerwone = średnie, czarne = trudne i eksperckie. Trasy freeride nie wliczają się do sumy. Pominięto obiekty krótsze niż 2 km.</p>
       <p><strong>Ocena narciarzy</strong> to szacunek w skali 1–5. Dla około 360 najpopularniejszych ośrodków bazuje na ogólnym obrazie opinii narciarzy z serwisów z recenzjami i forów. Pozostałe (oznaczone <span class="est">≈</span>) mają ocenę wyliczoną z parametrów, które w recenzjach najmocniej wpływają na zadowolenie: wielkości terenu, przewyższenia, wysokości (pewność śniegu), różnorodności tras i liczby wyciągów. To nie są oficjalne oceny żadnego serwisu.</p>
+      <p><strong>Przycisk z ikoną trasy</strong> w kolumnie Dojazd otwiera trasę samochodem w Google Maps (domyślnie z Białegostoku; miejscowość startową zmienisz w filtrach). Kilometry i czas to trasa drogowa z Białegostoku do ośrodka, wyznaczona przez OSRM na danych OpenStreetMap. Czas jest orientacyjny: bez korków, postojów i warunków zimowych, więc w praktyce jazda trwa dłużej. Wartości z „≈” to szacunek (odległość w linii prostej razy 1,3, średnio 75 km/h).</p>
       <p><strong>Mapa tras</strong> otwiera najnowszą oficjalną, rysowaną mapę panoramiczną ośrodka ze zbioru skimap.org (w pełnej rozdzielczości, z możliwością powiększania). Gdy ośrodka nie ma w tym zbiorze, link otwiera wyszukiwanie grafik mapy tras. <strong>Interaktywna</strong> to mapa OpenSkiMap z każdą trasą i wyciągiem na tle terenu.</p>
     </section>
   </main>
