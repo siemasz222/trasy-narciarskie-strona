@@ -351,6 +351,7 @@ function render() {
   $('active').textContent = favMode ? `Twoje ulubione ośrodki (${FAV.size}). Filtry nie działają, dopóki włączone są Ulubione.`
     : act.length ? `Filtry: ${act.join(' · ')}` : `Wszystkie ośrodki w Europie z co najmniej 2 km tras (${resorts(DATA.length)}).`;
   $('fCount').hidden = favMode || !act.length; $('fCount').textContent = act.length;
+  $('openF').classList.toggle('dim', favMode); $('openF').setAttribute('aria-pressed', !favMode);
 
   const out = $('out');
   if (!rows.length) {
@@ -535,7 +536,12 @@ function bind() {
   const mq = matchMedia('(max-width:1250px)');
   const syncInert = () => { f.inert = mq.matches && !f.classList.contains('open'); };
   mq.addEventListener?.('change', syncInert); syncInert();
-  const openF = () => { f.classList.add('open'); scrim.hidden = false; syncInert(); $('closeF').focus(); };
+  const openF = () => {
+    // „Filtry” i „Ulubione” działają jak dwie zakładki: kliknięcie Filtrów wyłącza widok ulubionych
+    if (state.fav) { state.fav = false; update(); }
+    if (!mq.matches) { f.scrollIntoView({block:'nearest'}); return; }
+    f.classList.add('open'); scrim.hidden = false; syncInert(); $('closeF').focus();
+  };
   const closeF = () => { f.classList.remove('open'); scrim.hidden = true; syncInert(); $('openF').focus(); };
   $('openF').addEventListener('click', openF);
   $('closeF').addEventListener('click', closeF);

@@ -112,7 +112,10 @@ input[type=range]{width:100%;min-height:32px;accent-color:var(--accent);cursor:p
 .link-btn{background:none;border:0;padding:8px 4px;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--field);cursor:pointer;flex:none}
 .icon-btn svg,.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.close-f,.toolbar .open-f{display:none}
+.close-f{display:none}
+.btn.open-f{transition:background .2s,color .2s,box-shadow .2s}
+.btn.open-f.dim{background:light-dark(#e3eef6,#1a3142);color:light-dark(#2f5f84,#a9c9e0);box-shadow:none;border:1px solid light-dark(#cbdde9,#2a465b)}
+.btn.open-f.dim svg{opacity:.8}
 
 /* Pasek narzędzi */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
@@ -247,7 +250,7 @@ td.km.zero{color:var(--muted)}
   .layout{grid-template-columns:minmax(0,1fr)}
   .filters{position:fixed;inset:0 auto 0 0;top:0;width:min(360px,92vw);max-height:none;height:100dvh;border-radius:0 16px 16px 0;border-top:0;z-index:30;transform:translateX(-105%);transition:transform .25s ease;box-shadow:0 10px 40px rgba(0,0,0,.25)}
   .filters.open{transform:none}
-  .close-f,.toolbar .open-f{display:inline-flex}
+  .close-f{display:inline-flex}
   .scrim{position:fixed;inset:0;background:rgba(4,16,22,.45);z-index:20}
 }
 /* Telefony: wiersz tabeli jako karta */
