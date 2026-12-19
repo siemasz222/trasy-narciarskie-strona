@@ -144,8 +144,11 @@ const ICON = {
   map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l5-9 4 6 3-4 6 7z"/><path d="M15 7l2-3 2 3"/></svg>',
   plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M9 3v16M15 5v16"/></svg>',
 };
+// mapa panoramiczna: bezpośredni obraz (mi), strona ośrodka w skimap.org albo wyszukiwanie grafik
+const planUrl = x => x.mi && /^https:\/\//.test(x.mi) ? x.mi
+  : x.sm ? `https://skimap.org/skiareas/view/${encodeURIComponent(x.sm)}`
+  : `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.n + ' piste map')}`;
 const mapUrl = x => `https://openskimap.org/?obj=${encodeURIComponent(x.id)}#12/${x.lat}/${x.lon}`;
-const planUrl = x => x.sm ? `https://skimap.org/skiareas/view/${encodeURIComponent(x.sm)}` : null;
 const webUrl = x => x.w && /^https?:\/\//i.test(x.w) ? x.w : null;
 
 function stars(x) {
@@ -166,9 +169,9 @@ function row(x) {
   return `<tr>
     <td class="nm"><b translate="no">${esc(x.n)}</b>${sub ? `<small>${sub}</small>` : ''}
       <div class="lk">
+      <a class="main" href="${esc(pl)}" target="_blank" rel="noopener" title="${x.mi || x.sm ? 'Oficjalna mapa panoramiczna tras i wyciągów' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras</a>
       ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
-      <a href="${esc(mapUrl(x))}" target="_blank" rel="noopener" title="Interaktywna mapa tras i wyciągów (OpenSkiMap)">${ICON.map}Mapa</a>
-      ${pl ? `<a href="${esc(pl)}" target="_blank" rel="noopener" title="Oficjalne mapy ośrodka (skimap.org)">${ICON.plan}Plan</a>` : ''}
+      <a href="${esc(mapUrl(x))}" target="_blank" rel="noopener" title="Interaktywna mapa tras i wyciągów (OpenSkiMap)">${ICON.map}Interaktywna</a>
     </div></td>
     <td class="rt">${stars(x)}</td>
     <td class="tot">${km1(x.t)} <span class="u">km</span></td>
@@ -253,10 +256,10 @@ function update() {
 
 /* ---------- CSV ---------- */
 function csv(rows) {
-  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Strona','Mapa tras','Plan'];
+  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Mapa tras','Strona','Mapa interaktywna'];
   const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? `"${t.replace(/"/g,'""')}"` : t; };
   const lines = rows.map(x => [cname(x.c), x.n, x.rg, x.p, nf1.format(x.s), x.sq ? 'tak' : 'szacunek', km1(x.t), nf1.format(x.g), nf1.format(x.b), nf1.format(x.r), nf1.format(x.k),
-    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, webUrl(x), mapUrl(x), planUrl(x)].map(q).join(';'));
+    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, planUrl(x), webUrl(x), mapUrl(x)].map(q).join(';'));
   return [h.join(';'), ...lines].join('\n');
 }
 function toast(msg) {
@@ -329,7 +332,7 @@ function bind() {
   addEventListener('claude:export', e => e.detail?.setRows?.('#out', lastRows.map(x => ({
     'Państwo': cname(x.c), 'Ośrodek': x.n, 'Ocena': nf1.format(x.s) + (x.sq ? '' : ' (szac.)'), 'Łącznie km': km1(x.t),
     'Zielone km': nf1.format(x.g), 'Niebieskie km': nf1.format(x.b), 'Czerwone km': nf1.format(x.r), 'Czarne km': nf1.format(x.k),
-    'Wyciągi': x.l, 'Strona': webUrl(x) || '', 'Mapa tras': mapUrl(x), 'Plan': planUrl(x) || ''}))));
+    'Wyciągi': x.l, 'Mapa tras': planUrl(x), 'Strona': webUrl(x) || '', 'Mapa interaktywna': mapUrl(x)}))));
 }
 
 /* ---------- start ---------- */

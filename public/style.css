@@ -86,7 +86,6 @@ input[type=range]{width:100%;min-height:32px;accent-color:var(--band);cursor:poi
 /* Pasek narzędzi */
 .toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
 .btn{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:1px solid var(--band);background:var(--band);color:var(--band-ink);font-weight:600;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);margin-left:auto}
 .badge{background:var(--sun);color:var(--sun-ink);border-radius:999px;padding:0 8px;font-size:13px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{min-height:42px;padding:6px 14px;border:0;background:var(--bg);cursor:pointer;font-weight:500}
@@ -148,6 +147,9 @@ td.km.zero{color:var(--muted)}
 .lk a:hover{background:var(--panel);text-decoration-color:currentColor}
 .lk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lk a.off{color:var(--muted)}
+.lk a.main{font-weight:600}
+.extra{margin:16px 0 0;color:var(--muted);font-size:14px}
+.extra .link-btn{font-size:15px}
 .empty{padding:40px 20px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px}
 .empty button{margin-top:10px}
 
@@ -167,7 +169,6 @@ td.km.zero{color:var(--muted)}
 }
 /* Telefony: wiersz tabeli jako karta */
 @media (max-width:900px){
-  .btn.ghost{margin-left:0}
   .toolbar .seg{order:5;width:100%}
   .seg button{flex:1}
   thead{display:none}

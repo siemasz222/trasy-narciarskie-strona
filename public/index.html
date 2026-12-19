@@ -124,16 +124,16 @@
       <button type="button" class="icon-btn" id="dir" aria-label="Kierunek sortowania: malejąco" title="Odwróć kierunek">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </button>
-      <button type="button" class="btn ghost" id="copy">Kopiuj CSV</button>
     </div>
     <p class="active" id="active"></p>
     <div id="out" class="out"><p class="empty">Wczytuję listę ośrodków…</p></div>
+    <p class="extra"><button type="button" class="link-btn" id="copy">Kopiuj wyniki jako CSV</button> <span>do wklejenia w arkuszu</span></p>
 
     <section class="about">
       <h2>Skąd są dane</h2>
       <p><strong>Trasy i wyciągi</strong>: OpenSkiMap (dane OpenStreetMap), przeliczone dla każdego ośrodka. Długości to suma zmapowanych odcinków tras zjazdowych, więc mogą różnić się o kilka–kilkanaście procent od liczb w folderach ośrodków (te często liczą inaczej). Zielone = trasy dla początkujących, niebieskie = łatwe, czerwone = średnie, czarne = trudne i eksperckie. Trasy freeride nie wliczają się do sumy. Pominięto obiekty krótsze niż 2 km.</p>
       <p><strong>Ocena narciarzy</strong> to szacunek w skali 1–5. Dla około 360 najpopularniejszych ośrodków bazuje na ogólnym obrazie opinii narciarzy z serwisów z recenzjami i forów. Pozostałe (oznaczone <span class="est">≈</span>) mają ocenę wyliczoną z parametrów, które w recenzjach najmocniej wpływają na zadowolenie: wielkości terenu, przewyższenia, wysokości (pewność śniegu), różnorodności tras i liczby wyciągów. To nie są oficjalne oceny żadnego serwisu.</p>
-      <p><strong>Mapa tras</strong> otwiera interaktywną mapę OpenSkiMap z każdą trasą i wyciągiem. <strong>Plan</strong> prowadzi do zbioru oficjalnych map ośrodka w skimap.org.</p>
+      <p><strong>Mapa tras</strong> prowadzi do oficjalnych, rysowanych map panoramicznych ośrodka (zbiór skimap.org, zwykle z mapami z kilku sezonów). Gdy ośrodka nie ma w tym zbiorze, link otwiera wyszukiwanie grafik mapy tras. <strong>Interaktywna</strong> to mapa OpenSkiMap z każdą trasą i wyciągiem na tle terenu.</p>
     </section>
   </main>
 </div>
