@@ -121,6 +121,10 @@ def model_rating(it):
 # Najnowsze mapy panoramiczne ze skimap.org (scripts/fetch_skimaps.py), jeśli są
 sk_path = os.path.join(here, '..', 'data', 'skimaps.json')
 skimaps = json.load(open(sk_path, encoding='utf-8')) if os.path.exists(sk_path) else {}
+# Ręcznie wybrane mapy dla ośrodków, których nie da się dopasować automatycznie
+ov_path = os.path.join(here, '..', 'data', 'skimaps_overrides.json')
+if os.path.exists(ov_path):
+    skimaps.update(json.load(open(ov_path, encoding='utf-8')))
 
 keys = [(re.compile(k['match'], re.I), k) for k in curated]
 for it in items:

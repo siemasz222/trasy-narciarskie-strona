@@ -1,0 +1,23 @@
+{
+ "53a8bb068ae7f82160a4c6e2df63ee3a724b62dd": {
+  "name": "Ski amadé",
+  "sm": "612",
+  "map": "25595",
+  "year": 2021,
+  "title": "Ski amadé (mapa zbiorcza)"
+ },
+ "60bf2e0677cb20240633a22d4f82730130629872": {
+  "name": "Stubai",
+  "sm": "640",
+  "map": "46692",
+  "year": 2026,
+  "title": "Stubaier Gletscher"
+ },
+ "56ced770e47a5aac3bdafb41d79e72cee854d586": {
+  "name": "Cortina d'Ampezzo",
+  "sm": "2065",
+  "map": "47747",
+  "year": 2025,
+  "title": "Cortina d'Ampezzo"
+ }
+}
