@@ -12,13 +12,13 @@ const SORTS = [
   ['t','Łączna długość tras'],['s','Ocena narciarzy'],['n','Nazwa'],
   ['g','Zielone, km'],['b','Niebieskie, km'],['e','Łatwe (ziel.+nieb.), km'],['r','Czerwone, km'],['k','Czarne, km'],
   ['pg','Zielone, %'],['pb','Niebieskie, %'],['pe','Łatwe (ziel.+nieb.), %'],['pr','Czerwone, %'],['pk','Czarne, %'],
-  ['l','Liczba wyciągów'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku']];
+  ['l','Liczba wyciągów'],['lo','Wysokość dolnej stacji'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku']];
 const HOME = {name:'Białystok', lat:53.1325, lon:23.1688};
 const ASC = new Set(['n','d','dt']);  // klucze sortowane domyślnie rosnąco
 const PAGE_GROUP = 15, PAGE_FLAT = 100, STORE = 'trasy-narciarskie:v1';
 
 const fresh = () => ({q:'', km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, cs:[],
-  top:0, vert:0, lifts:0, hideSub:false, view:'group', sort:'t', dir:-1, from:'Białystok', dmax:0, tmax:0});
+  bot:0, top:0, vert:0, lifts:0, hideSub:false, view:'group', sort:'t', dir:-1, from:'Białystok', dmax:0, tmax:0});
 
 
 const $ = id => document.getElementById(id);
@@ -69,6 +69,7 @@ function passes(x, s, skipCountry) {
   if (x.t < KM_STEPS[s.km]) return false;
   if (s.rating && x.s < s.rating - 1e-9) return false;
   if (s.curated && !x.sq) return false;
+  if (s.bot && (x.lo || 0) < s.bot) return false;
   if (s.top && (x.hi || 0) < s.top) return false;
   if (s.vert && x.v < s.vert) return false;
   if (s.lifts && x.l < s.lifts) return false;
@@ -109,7 +110,7 @@ function syncControls() {
   $('combine').checked = state.combine;
   $('minRating').value = state.rating;
   $('onlyCurated').checked = state.curated;
-  $('minTop').value = state.top; $('minVert').value = state.vert; $('minLifts').value = state.lifts;
+  $('minBot').value = state.bot; $('minTop').value = state.top; $('minVert').value = state.vert; $('minLifts').value = state.lifts;
   $('from').value = state.from; $('dmax').value = state.dmax; $('tmax').value = state.tmax;
   $('hideSub').checked = state.hideSub;
   $('sort').value = state.sort;
@@ -119,6 +120,7 @@ function syncControls() {
 function outputs() {
   $('minKmOut').textContent = state.km ? `≥ ${KM_STEPS[state.km]} km` : 'dowolnie';
   $('minRatingOut').textContent = state.rating ? `≥ ${nf1.format(state.rating)}` : 'dowolna';
+  $('minBotOut').textContent = state.bot ? `≥ ${nf0.format(state.bot)} m` : 'dowolna';
   $('minTopOut').textContent = state.top ? `≥ ${nf0.format(state.top)} m` : 'dowolna';
   $('minVertOut').textContent = state.vert ? `≥ ${nf0.format(state.vert)} m` : 'dowolne';
   $('minLiftsOut').textContent = state.lifts ? `≥ ${state.lifts}` : 'dowolnie';
@@ -150,6 +152,7 @@ function activeList() {
   if (s.rating) a.push(`ocena ≥ ${nf1.format(s.rating)}`);
   if (s.curated) a.push('tylko oceny z opinii');
   if (s.cs.length) a.push(s.cs.map(cname).join(', '));
+  if (s.bot) a.push(`dolna stacja ≥ ${s.bot} m`);
   if (s.top) a.push(`górna stacja ≥ ${s.top} m`);
   if (s.vert) a.push(`przewyższenie ≥ ${s.vert} m`);
   if (s.lifts) a.push(`wyciągi ≥ ${s.lifts}`);
@@ -308,6 +311,7 @@ function bind() {
   $('minKm').addEventListener('input', e => { state.km = +e.target.value; update(); });
   $('minRating').addEventListener('input', e => { state.rating = +e.target.value; update(); });
   $('onlyCurated').addEventListener('change', e => { state.curated = e.target.checked; update(); });
+  $('minBot').addEventListener('input', e => { state.bot = +e.target.value; update(); });
   $('minTop').addEventListener('input', e => { state.top = +e.target.value; update(); });
   $('minVert').addEventListener('input', e => { state.vert = +e.target.value; update(); });
   $('minLifts').addEventListener('input', e => { state.lifts = +e.target.value; update(); });
