@@ -1,3 +1,4 @@
 __pycache__/
 *.geojson
 .DS_Store
+data/.cache_skimap/

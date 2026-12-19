@@ -169,7 +169,7 @@ function row(x) {
   return `<tr>
     <td class="nm"><b translate="no">${esc(x.n)}</b>${sub ? `<small>${sub}</small>` : ''}
       <div class="lk">
-      <a class="main" href="${esc(pl)}" target="_blank" rel="noopener" title="${x.mi || x.sm ? 'Oficjalna mapa panoramiczna tras i wyciągów' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras</a>
+      <a class="main" href="${esc(pl)}" target="_blank" rel="noopener" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras</a>
       ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
       <a href="${esc(mapUrl(x))}" target="_blank" rel="noopener" title="Interaktywna mapa tras i wyciągów (OpenSkiMap)">${ICON.map}Interaktywna</a>
     </div></td>

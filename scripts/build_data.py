@@ -118,6 +118,10 @@ def model_rating(it):
     score = 2.7 + 1.0 * size + 0.45 * vd + 0.35 * alt + 0.2 * variety + 0.1 * lift_density
     return round(min(4.5, max(2.5, score)), 1)
 
+# Najnowsze mapy panoramiczne ze skimap.org (scripts/fetch_skimaps.py), jeśli są
+sk_path = os.path.join(here, '..', 'data', 'skimaps.json')
+skimaps = json.load(open(sk_path, encoding='utf-8')) if os.path.exists(sk_path) else {}
+
 keys = [(re.compile(k['match'], re.I), k) for k in curated]
 for it in items:
     nn = norm(it['n'])
@@ -126,6 +130,11 @@ for it in items:
         it['s'] = hit['rating']; it['sq'] = 1
     else:
         it['s'] = model_rating(it); it['sq'] = 0
+    sk = skimaps.get(it['id'])
+    if sk:
+        it['sm'], it['mi'], it['my'] = sk['sm'], f"https://skimap.org/skimaps/view/{sk['map']}", sk.get('year')
+    elif skimaps:
+        it['sm'] = None  # brak pewnej mapy: aplikacja pokaże wyszukiwanie grafik zamiast mapy innego ośrodka
     del it['_geom']
     cn = {'Bukowina': 'Bukovel'}.get(clean_name(it['n']), clean_name(it['n']))
     if cn != it['n']:

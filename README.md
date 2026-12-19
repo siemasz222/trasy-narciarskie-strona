@@ -9,7 +9,7 @@ Wyszukiwarka ośrodków narciarskich w Europie (1556 ośrodków w 38 państwach,
 - Minimalna ocena narciarzy w skali 1–5, z jednym miejscem po przecinku.
 - Państwa, wysokość górnej stacji, przewyższenie, liczba wyciągów, ukrywanie ośrodków wchodzących w skład większych systemów.
 - Tabela pogrupowana według państw albo jedna wspólna lista. Każda kolumna sortuje się po kliknięciu nagłówka (km albo %).
-- Przy każdym ośrodku: link do strony ośrodka, interaktywna mapa tras i wyciągów (OpenSkiMap) i oficjalne plany (skimap.org).
+- Przy każdym ośrodku: **Mapa tras** (najnowsza oficjalna mapa panoramiczna jako grafika, ze skimap.org), strona ośrodka i interaktywna mapa OpenSkiMap.
 - Kopiowanie wyników jako CSV do arkusza. Filtry zapamiętują się w przeglądarce.
 
 ## Uruchomienie
@@ -32,10 +32,11 @@ Strona jest serwowana z gałęzi `gh-pages`. Po każdej zmianie w `public/` na `
 ```bash
 pip install shapely
 curl -o /tmp/ski_areas.geojson https://tiles.openskimap.org/geojson/ski_areas.geojson
+python3 scripts/fetch_skimaps.py /tmp/ski_areas.geojson   # najnowsze mapy panoramiczne (kilka minut)
 python3 scripts/build_data.py /tmp/ski_areas.geojson
 ```
 
-Skrypt liczy kilometry tras według trudności (novice → zielone, easy → niebieskie, intermediate → czerwone, advanced/expert → czarne), wykrywa duplikaty i ośrodki leżące w obrębie większych systemów, a następnie zapisuje `public/resorts.json`.
+Skrypt liczy kilometry tras według trudności (novice → zielone, easy → niebieskie, intermediate → czerwone, advanced/expert → czarne), wykrywa duplikaty i ośrodki leżące w obrębie większych systemów, a następnie zapisuje `public/resorts.json`. `fetch_skimaps.py` dla każdego ośrodka wybiera najnowszą mapę ze skimap.org i zapisuje ją w `data/skimaps.json`. Gdy nazwa się nie zgadza, link otwiera wyszukiwanie grafik zamiast mapy innego ośrodka.
 
 ## Oceny
 
