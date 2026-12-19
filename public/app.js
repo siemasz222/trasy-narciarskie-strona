@@ -16,7 +16,7 @@ const SORTS = [
 // dodatkowe nazwy, pod którymi ludzie szukają ośrodków
 const ALIAS = [
   [/Kotelnica Białczańska/, 'Białka Tatrzańska'], [/Zermatt/, 'Matterhorn Cervinia'],
-  [/^Jasna/, 'Chopok Jasná Nízke Tatry Demänovská dolina'], [/Tatranská Lomnica/, 'Skalnaté pleso Lomnický štít Łomnica'],
+  [/^Chopok/, 'Jasna Low Tatras Demänovská dolina'], [/Tatranská Lomnica/, 'Skalnaté pleso Lomnický štít Łomnica'],
   [/^(Kasprowy Wierch|Harenda|Stacja narciarska Małe Ciche)$/, 'Zakopane'], [/^(Soszów|Stożek)$/, 'Wisła'],
   [/^(Jaworzyna Krynicka|Słotwiny)/, 'Krynica Zdrój'], [/^KitzSki$/, 'Kitzbühel Kirchberg'],
   [/Campiglio Dolomiti di Brenta/, 'Madonna di Campiglio'], [/^Les Trois Vallées$/, '3 Vallées Courchevel Méribel Val Thorens'],

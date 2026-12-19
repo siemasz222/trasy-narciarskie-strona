@@ -150,7 +150,8 @@ for it in items:
     elif skimaps:
         it['sm'] = None  # brak pewnej mapy: aplikacja pokaże wyszukiwanie grafik zamiast mapy innego ośrodka
     del it['_geom']
-    tidy = lambda n: {'Bukowina': 'Bukovel'}.get(clean_name(n), clean_name(n))
+    RENAME = {'Bukowina': 'Bukovel', 'Jasna Low Tatras': 'Chopok (Jasná Nízke Tatry)'}
+    tidy = lambda n: RENAME.get(clean_name(n), clean_name(n))
     cn = tidy(it['n'])
     if cn != it['n']:
         it['a'], it['n'] = it['n'], cn
