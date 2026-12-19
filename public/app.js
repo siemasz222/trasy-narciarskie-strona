@@ -162,7 +162,6 @@ function activeList() {
 /* ---------- renderowanie ---------- */
 const ICON = {
   web:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
-  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l5-9 4 6 3-4 6 7z"/><path d="M15 7l2-3 2 3"/></svg>',
   route:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M18 9.5c0 3-3.5 6.5-3.5 6.5S11 12.5 11 9.5a3.5 3.5 0 0 1 7 0z"/><circle cx="14.5" cy="9.5" r="1"/><path d="M8 19h4.5a3 3 0 0 0 0-6H9"/></svg>',
   car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
   plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M9 3v16M15 5v16"/></svg>',
@@ -171,7 +170,6 @@ const ICON = {
 const planUrl = x => x.mi && /^https:\/\//.test(x.mi) ? x.mi
   : x.sm ? `https://skimap.org/skiareas/view/${encodeURIComponent(x.sm)}`
   : `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.n + ' piste map')}`;
-const mapUrl = x => `https://openskimap.org/?obj=${encodeURIComponent(x.id)}#12/${x.lat}/${x.lon}`;
 const webUrl = x => x.w && /^https?:\/\//i.test(x.w) ? x.w : null;
 
 function stars(x) {
@@ -195,7 +193,6 @@ function row(x) {
       <a class="main" href="${esc(pl)}" target="_blank" rel="noopener" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras${x.ml ? `: ${esc(x.ml)}` : ''}</a>
       ${(x.mx || []).filter(m => /^https:\/\//.test(m[1])).map(m => `<a class="main" href="${esc(m[1])}" target="_blank" rel="noopener" title="Mapa tras: ${esc(m[0])}">${ICON.plan}${esc(m[0])}</a>`).join('')}
       ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
-      <a href="${esc(mapUrl(x))}" target="_blank" rel="noopener" title="Interaktywna mapa tras i wyciągów (OpenSkiMap)">${ICON.map}Interaktywna</a>
     </div></td>
     <td class="rt">${stars(x)}</td>
     <td class="tot">${km1(x.t)} <span class="u">km</span></td>
@@ -293,10 +290,10 @@ function update() {
 
 /* ---------- CSV ---------- */
 function csv(rows) {
-  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Dojazd z Białegostoku km','Czas jazdy','Szerokość','Długość','Trasa dojazdu','Mapa tras','Strona','Mapa interaktywna'];
+  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Dojazd z Białegostoku km','Czas jazdy','Szerokość','Długość','Trasa dojazdu','Mapa tras','Strona'];
   const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? `"${t.replace(/"/g,'""')}"` : t; };
   const lines = rows.map(x => [cname(x.c), x.n, x.rg, x.p, nf1.format(x.s), x.sq ? 'tak' : 'szacunek', km1(x.t), nf1.format(x.g), nf1.format(x.b), nf1.format(x.r), nf1.format(x.k),
-    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, x.nr ? '' : (x.dka ? '~' : '') + x.dk, x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), x.lat, x.lon, dirUrl(x), planUrl(x), webUrl(x), mapUrl(x)].map(q).join(';'));
+    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, x.nr ? '' : (x.dka ? '~' : '') + x.dk, x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), x.lat, x.lon, dirUrl(x), planUrl(x), webUrl(x)].map(q).join(';'));
   return [h.join(';'), ...lines].join('\n');
 }
 function toast(msg) {
@@ -373,7 +370,7 @@ function bind() {
   addEventListener('claude:export', e => e.detail?.setRows?.('#out', lastRows.map(x => ({
     'Państwo': cname(x.c), 'Ośrodek': x.n, 'Ocena': nf1.format(x.s) + (x.sq ? '' : ' (szac.)'), 'Łącznie km': km1(x.t),
     'Zielone km': nf1.format(x.g), 'Niebieskie km': nf1.format(x.b), 'Czerwone km': nf1.format(x.r), 'Czarne km': nf1.format(x.k),
-    'Wyciągi': x.l, 'Dojazd z Białegostoku km': x.nr ? 'brak dojazdu drogą' : (x.dka ? '~' : '') + x.dk, 'Czas jazdy': x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), 'Współrzędne': `${x.lat}, ${x.lon}`, 'Trasa dojazdu': dirUrl(x), 'Mapa tras': planUrl(x), 'Strona': webUrl(x) || '', 'Mapa interaktywna': mapUrl(x)}))));
+    'Wyciągi': x.l, 'Dojazd z Białegostoku km': x.nr ? 'brak dojazdu drogą' : (x.dka ? '~' : '') + x.dk, 'Czas jazdy': x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), 'Współrzędne': `${x.lat}, ${x.lon}`, 'Trasa dojazdu': dirUrl(x), 'Mapa tras': planUrl(x), 'Strona': webUrl(x) || ''}))));
 }
 
 /* ---------- start ---------- */
