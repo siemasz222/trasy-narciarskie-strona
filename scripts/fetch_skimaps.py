@@ -40,9 +40,19 @@ def get(area_id):
     return None
 
 def parse(body):
+    """Tytuł strony i lista map zjazdowych: (id mapy, rok, podpis), od najnowszej."""
     t = re.search(r'<title>(.*?) ski maps', body or '', re.S)
-    m = re.search(r'id="maps-year-(\d{4})">.*?href="https://skimap\.org/skimaps/view/(\d+)"', body or '', re.S)
-    return (html.unescape(t.group(1)).strip() if t else None, int(m.group(1)) if m else None, m.group(2) if m else None)
+    maps = []
+    for fig in re.split(r'<figure class="figure" id="ski-map-', body or '')[1:]:
+        cap = re.search(r'<figcaption.*?</figcaption>', fig, re.S)
+        cap = cap.group(0) if cap else ''
+        tags = set(re.findall(r'<span class="badge[^"]*">\s*([^<]+?)\s*</span>', cap))
+        cap = html.unescape(re.sub(r'<[^>]+>', ' ', cap))
+        if tags and 'downhill' not in tags:  # pomijamy mapy letnie, biegowe, rowerowe (bez tagów zostawiamy)
+            continue
+        yr = re.search(r'Published in (\d{4})', cap)
+        maps.append((fig.split('"')[0], int(yr.group(1)) if yr else 0, cap.split('Published in')[0]))
+    return (html.unescape(t.group(1)).strip() if t else None), maps
 
 resorts = json.load(open(os.path.join(root, 'public', 'resorts.json'), encoding='utf-8'))
 want = {r['id']: r for r in resorts}
@@ -61,16 +71,22 @@ with ThreadPoolExecutor(3) as ex:
 print('błędy pobierania:', sum(1 for v in pages.values() if v is None))
 
 def choose(rid, ids):
+    """Najlepsza mapa: zgodność nazwy (tytuł obszaru + podpis mapy), potem nowszy rok, potem kolejność źródeł."""
     name = norm(want[rid]['n'] + ' ' + want[rid].get('a', ''))
     best = None
     for rank, i in enumerate(ids):
-        title, year, mid = parse(pages.get(i))
-        if not mid:
+        title, maps = parse(pages.get(i))
+        if not maps:
             continue
-        hits = len(name & norm(title or ''))
-        score = hits * 10 - rank  # zgodność nazwy, potem kolejność źródeł
-        if best is None or score > best[0]:
-            best = (score, i, mid, year, title, hits)
+        newest = max(y for _, y, _ in maps)
+        th = len(name & norm(title or ''))
+        for mid, year, cap in maps:
+            if year < newest - 1:
+                continue
+            hits = th + len(name & norm(cap))
+            key = (hits, year, -rank)
+            if best is None or key > best[0]:
+                best = (key, i, mid, year, title, hits)
     return best
 
 # Druga runda: gdy żadna z pierwszych stron nie pasuje nazwą, sprawdzamy wszystkich kandydatów

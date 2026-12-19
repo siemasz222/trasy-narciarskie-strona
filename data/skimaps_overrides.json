@@ -19,5 +19,26 @@
   "map": "47747",
   "year": 2025,
   "title": "Cortina d'Ampezzo"
+ },
+ "6ba2dc0dcd1457fd7014eb8e6e3c0cf21a1e3704": {
+  "name": "Sälen",
+  "sm": "2014",
+  "map": "40139",
+  "year": 2025,
+  "title": "Lindvallen (największa część Sälen)"
+ },
+ "250cf0ceff7d437de3fef8dbfcde0a8e7f474d9a": {
+  "name": "Lindvallen",
+  "sm": "2014",
+  "map": "40139",
+  "year": 2025,
+  "title": "Lindvallen"
+ },
+ "23365b5cea5dad5b58d9ffc5506ff573f96cb70b": {
+  "name": "Courchevel",
+  "sm": "1079",
+  "map": "47834",
+  "year": 2026,
+  "title": "Les 3 Vallées (z Courchevel)"
  }
 }
