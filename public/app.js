@@ -13,11 +13,13 @@ const SORTS = [
   ['g','Zielone, km'],['b','Niebieskie, km'],['e','Łatwe (ziel.+nieb.), km'],['r','Czerwone, km'],['k','Czarne, km'],
   ['pg','Zielone, %'],['pb','Niebieskie, %'],['pe','Łatwe (ziel.+nieb.), %'],['pr','Czerwone, %'],['pk','Czarne, %'],
   ['l','Liczba wyciągów'],['lo','Wysokość dolnej stacji'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku']];
+// dodatkowe nazwy, pod którymi ludzie szukają ośrodków
+const ALIAS = [[/Kotelnica Białczańska/, 'Białka Tatrzańska'], [/Zermatt/, 'Matterhorn Cervinia']];
 const HOME = {name:'Białystok', lat:53.1325, lon:23.1688};
 const ASC = new Set(['n','d','dt']);  // klucze sortowane domyślnie rosnąco
 const PAGE_GROUP = 15, PAGE_FLAT = 100, STORE = 'trasy-narciarskie:v1';
 
-const fresh = () => ({q:'', km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, cs:[],
+const fresh = () => ({q:'', pick:null, km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, cs:[],
   bot:0, top:0, vert:0, lifts:0, hideSub:false, view:'group', sort:'t', dir:-1, from:'Białystok', dmax:0, tmax:0});
 
 
@@ -46,7 +48,7 @@ let DATA = [], state = fresh(), expanded = new Set(), flatShown = PAGE_FLAT, las
 function load() {
   try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(fresh(), s, {mix:Object.assign(fresh().mix, s.mix)}); } catch (e) {}
 }
-function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+function save() { try { localStorage.setItem(STORE, JSON.stringify({...state, q:'', pick:null})); } catch (e) {} }
 
 function prep(d) {
   for (const x of d) {
@@ -59,6 +61,7 @@ function prep(d) {
     if (x.dt == null) { x.dt = Math.round(x.dk / 75 * 60); x.dta = 1; }  // czas w minutach; szacunek 75 km/h
     x.d = x.dk;
     if (x.nr) { x.d = x.dt = 1e6; }  // bez dojazdu drogą: na koniec listy i poza filtrem odległości
+    x._n = fold(`${x.n} ${x.a || ''} ${ALIAS.filter(a => a[0].test(x.n)).map(a => a[1]).join(' ')}`);
     x._f = fold(`${x.n} ${x.a || ''} ${x.ml || ''} ${(x.mx || []).map(m => m[0]).join(' ')} ${x.rg || ''} ${cname(x.c)} ${x.p || ''}`);
   }
   return d;
@@ -81,7 +84,6 @@ function passes(x, s, skipCountry) {
   else { if (x.pg < m.g || x.pb < m.b) return false; }
   if (x.pr < m.r || x.pk < m.k) return false;
   if (!skipCountry && s.cs.length && !s.cs.includes(x.c)) return false;
-  if (s.q) { const words = fold(s.q).split(/\s+/).filter(Boolean); if (!words.every(w => x._f.includes(w))) return false; }
   return true;
 }
 function sorter(key, dir) {
@@ -145,7 +147,6 @@ function outputs() {
 /* ---------- opis aktywnych filtrów ---------- */
 function activeList() {
   const s = state, a = [];
-  if (s.q) a.push(`„${s.q}”`);
   if (s.km) a.push(`łącznie ≥ ${KM_STEPS[s.km]} km`);
   const keys = s.combine ? ['e','r','k'] : ['g','b','r','k'];
   for (const k of keys) if (s.mix[k]) a.push(`${MIX[k].toLowerCase()} ≥ ${s.mix[k]}%`);
@@ -164,6 +165,8 @@ function activeList() {
 
 /* ---------- renderowanie ---------- */
 const ICON = {
+  up:'<svg class="alt up" viewBox="0 0 24 24" aria-hidden="true"><path class="m" d="M1.5 21 9 9.5l3.2 4.6L15.5 9l7 12z"/><path class="sn" d="M15.5 9l2.4 3.7-1.3-.5-1.1 1.2-1.1-1.2-1.3.5z"/><path class="fl" d="M15.5 9V2.5"/><path class="fg" d="M15.5 2.5l4.2 1.6-4.2 1.6z"/></svg>',
+  dn:'<svg class="alt dn" viewBox="0 0 24 24" aria-hidden="true"><path class="m" d="M1.5 17 8 7.5l3 4.2L14.5 6.5 22.5 17z"/><path class="gr" d="M1.5 21h21"/><path class="hut" d="M4.5 21v-3.2l2.5-2 2.5 2V21z"/><path class="ar" d="M17.5 12.5v7M15 17.2l2.5 2.5 2.5-2.5"/></svg>',
   web:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
   route:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2"/><path d="M18 9.5c0 3-3.5 6.5-3.5 6.5S11 12.5 11 9.5a3.5 3.5 0 0 1 7 0z"/><circle cx="14.5" cy="9.5" r="1"/><path d="M8 19h4.5a3 3 0 0 0 0-6H9"/></svg>',
   car:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',
@@ -201,8 +204,8 @@ function row(x) {
     <td class="tot">${km1(x.t)} <span class="u">km</span></td>
     <td class="bar-c"><div class="bar" role="img" aria-label="${barTip}" title="${barTip}">${bar}</div>${easy}</td>
     ${kmCell(x,'g')}${kmCell(x,'b')}${kmCell(x,'r')}${kmCell(x,'k')}
-    <td class="lifts"><span class="ln">${x.l || '–'}</span>${x.hi ? `<small>górna ${nf0.format(x.hi)} m</small>` : ''}</td>
-    <td class="lo">${x.lo ? `${nf0.format(x.lo)} <span class="u">m</span>` : '–'}</td>
+    <td class="lifts"><span class="ln">${x.l || '–'}</span>${x.hi ? `<small class="hi" title="Górna stacja">${ICON.up}${nf0.format(x.hi)} m</small>` : ''}</td>
+    <td class="lo" title="Dolna stacja">${x.lo ? `${ICON.dn}${nf0.format(x.lo)} <span class="u">m</span>` : '–'}</td>
     ${distCell(x)}
 
   </tr>`;
@@ -228,15 +231,75 @@ function head() {
   };
   return `<thead><tr>${col('n','Ośrodek')}${col('s','Ocena')}${col('t','Łącznie')}${state.combine ? col('pe','Łatwe %').replace('<th ', '<th class="bc" ') : '<th class="static bc" scope="col">Proporcje</th>'}
     ${col('g','Ziel.','green','Zielone, km')}${col('b','Nieb.','blue','Niebieskie, km')}${col('r','Czerw.','red','Czerwone, km')}${col('k','Czarne','black-bar','Czarne, km')}
-    ${col('l','Wyciągi', null, 'Liczba wyciągów; pod spodem wysokość górnej stacji, m n.p.m.')}${col('lo','Dolna st.', null, 'Wysokość dolnej stacji, m n.p.m.')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
+    ${col('l','Wyciągi', null, 'Liczba wyciągów; pod spodem wysokość górnej stacji, m n.p.m.')}${col('lo', ICON.dn + 'Dolna', null, 'Wysokość dolnej stacji, m n.p.m.')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
 }
 function table(rows) {
   return `<div class="scroll"><table>${head()}<tbody>${rows.map(row).join('')}</tbody></table></div>`;
 }
 
+/* ---------- wyszukiwanie po nazwie ---------- */
+function search(q) {
+  const w = fold(q).split(/\s+/).filter(Boolean);
+  if (!w.length) return [];
+  let r = DATA.filter(x => w.every(t => x._n.includes(t)));
+  if (!r.length) r = DATA.filter(x => w.every(t => x._f.includes(t)));
+  const whole = fold(q).trim();
+  const score = x => x._n.startsWith(whole) ? 0 : x._n.split(/[\s\-\/(),]+/).some(p => p.startsWith(w[0])) ? 1 : 2;
+  return r.map(x => [score(x), x]).sort((a, b) => a[0] - b[0] || b[1].t - a[1].t).map(p => p[1]);
+}
+// podświetla dopasowany fragment nazwy (bez względu na wielkość liter i znaki diakrytyczne)
+function hl(name, q) {
+  const w = fold(q).trim().split(/\s+/)[0];
+  if (!w) return esc(name);
+  let f = '', map = [];
+  [...name].forEach((ch, i) => { const c = fold(ch); for (let k = 0; k < c.length; k++) map.push(i); f += c; });
+  const at = f.indexOf(w);
+  if (at < 0) return esc(name);
+  const chars = [...name], a = map[at], b = map[at + w.length - 1] + 1;
+  return esc(chars.slice(0, a).join('')) + '<mark>' + esc(chars.slice(a, b).join('')) + '</mark>' + esc(chars.slice(b).join(''));
+}
+let sugg = [], suggAt = -1, typedQ = '';
+function showSugg(open) {
+  const box = $('sugg'), q = $('q');
+  if (!open || state.pick || sugg.length < 2) { box.hidden = true; q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant'); return; }
+  const top = sugg.slice(0, 12);
+  box.innerHTML = top.map((x, i) => `<li role="option" id="sg-${i}" data-i="${i}" aria-selected="${i === suggAt}">
+      <span class="sg-n">${hl(x.n, state.q)}</span>
+      <span class="sg-m"><span class="cc">${x.c}</span> ${esc([cname(x.c), x.rg, x.p ? 'część: ' + x.p : ''].filter(Boolean).join(' · '))} · ${km1(x.t)} km</span></li>`).join('')
+    + (sugg.length > top.length ? `<li class="sg-more" aria-hidden="true">i jeszcze ${sugg.length - top.length}: wszystkie są w tabeli pod spodem</li>` : '');
+  box.hidden = false; q.setAttribute('aria-expanded', 'true');
+  if (suggAt >= 0) { q.setAttribute('aria-activedescendant', 'sg-' + suggAt); $('sg-' + suggAt)?.scrollIntoView({block:'nearest'}); }
+  else q.removeAttribute('aria-activedescendant');
+}
+function pick(x) {
+  state.pick = x.id; state.q = x.n; $('q').value = x.n; suggAt = -1;
+  showSugg(false); render();
+  $('main')?.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+}
+function clearSearch(focus) {
+  state.q = typedQ = ''; state.pick = null; sugg = []; suggAt = -1; $('q').value = '';
+  showSugg(false); render(); if (focus) $('q').focus();
+}
+function renderSearch() {
+  const s = state;
+  const rows = s.pick ? DATA.filter(x => x.id === s.pick) : sugg.slice().sort(sorter(s.sort, s.dir));
+  lastRows = rows;
+  $('kpi').innerHTML = s.pick ? 'Wybrany ośrodek' : `<b>${nf0.format(rows.length)}</b> ${plural(rows.length,'pasujący ośrodek','pasujące ośrodki','pasujących ośrodków')}`;
+  $('active').innerHTML = s.pick
+    ? `Wybrany ośrodek: <b>${esc(rows[0]?.n || '')}</b>. Filtry nie działają podczas wyszukiwania. <button type="button" class="link-btn" data-act="qback">Wróć do listy pasujących</button> · <button type="button" class="link-btn" data-act="qclear">Wyczyść wyszukiwanie</button>`
+    : `Szukasz: „${esc(s.q)}”. Filtry nie działają podczas wyszukiwania${rows.length > 1 ? '; wybierz ośrodek z listy pod polem wyszukiwania albo przejrzyj tabelę' : ''}. <button type="button" class="link-btn" data-act="qclear">Wyczyść wyszukiwanie</button>`;
+  $('fCount').hidden = true;
+  $('out').innerHTML = rows.length ? table(rows)
+    : `<div class="empty"><p>Nie ma ośrodka, którego nazwa zawiera „${esc(s.q)}”. Sprawdź pisownię albo wpisz krótszy fragment.</p><button type="button" class="btn" data-act="qclear">Wyczyść wyszukiwanie</button></div>`;
+}
+
 function render() {
   outputs();
   const s = state;
+  const searching = !!(s.q || s.pick);
+  $('filters').classList.toggle('muted', searching); $('fNote').hidden = !searching;
+  $('qClear').hidden = !searching;
+  if (searching) { renderSearch(); return; }
   const base = DATA.filter(x => passes(x, s, true));
   const rows = base.filter(x => !s.cs.length || s.cs.includes(x.c)).sort(sorter(s.sort, s.dir));
   lastRows = rows;
@@ -308,7 +371,42 @@ function toast(msg) {
 /* ---------- zdarzenia ---------- */
 function bind() {
   let qt;
-  $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 150); });
+  const qIn = $('q');
+  qIn.addEventListener('input', () => {
+    clearTimeout(qt);
+    qt = setTimeout(() => {
+      state.q = typedQ = qIn.value.trim(); state.pick = null; suggAt = -1;
+      sugg = state.q ? search(state.q) : [];
+      render(); showSugg(true);
+    }, 120);
+  });
+  qIn.addEventListener('keydown', e => {
+    const box = $('sugg'), n = Math.min(sugg.length, 12);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      if (!n) return;
+      e.preventDefault();
+      if (box.hidden) { suggAt = -1; }
+      suggAt = e.key === 'ArrowDown' ? (suggAt + 1) % n : (suggAt <= 0 ? n - 1 : suggAt - 1);
+      showSugg(true);
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (!box.hidden && suggAt >= 0) pick(sugg[suggAt]);
+      else if (sugg.length === 1) pick(sugg[0]);
+      else { showSugg(false); $('main')?.scrollIntoView({block:'start'}); }
+    } else if (e.key === 'Escape') {
+      if (!box.hidden) { e.stopPropagation(); showSugg(false); } else if (qIn.value) clearSearch(true);
+    }
+  });
+  qIn.addEventListener('focus', () => { if (state.q && !state.pick) showSugg(true); });
+  qIn.addEventListener('blur', () => setTimeout(() => showSugg(false), 120));
+  $('sugg').addEventListener('mousedown', e => e.preventDefault());
+  $('sugg').addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) pick(sugg[+li.dataset.i]); });
+  $('qClear').addEventListener('click', () => clearSearch(true));
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-act="qclear"],[data-act="qback"]'); if (!a) return;
+    if (a.dataset.act === 'qclear') clearSearch(true);
+    else { state.pick = null; state.q = qIn.value = typedQ; sugg = search(typedQ); render(); qIn.focus(); showSugg(true); }
+  });
   $('minKm').addEventListener('input', e => { state.km = +e.target.value; update(); });
   $('minRating').addEventListener('input', e => { state.rating = +e.target.value; update(); });
   $('onlyCurated').addEventListener('change', e => { state.curated = e.target.checked; update(); });

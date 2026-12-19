@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-up" viewBox="0 0 24 24"><path class="m" d="M1.5 21 9 9.5l3.2 4.6L15.5 9l7 12z"/><path class="sn" d="M15.5 9l2.4 3.7-1.3-.5-1.1 1.2-1.1-1.2-1.3.5z"/><path class="fl" d="M15.5 9V2.5"/><path class="fg" d="M15.5 2.5l4.2 1.6-4.2 1.6z"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path class="m" d="M1.5 17 8 7.5l3 4.2L14.5 6.5 22.5 17z"/><path class="gr" d="M1.5 21h21"/><path class="hut" d="M4.5 21v-3.2l2.5-2 2.5 2V21z"/><path class="ar" d="M17.5 12.5v7M15 17.2l2.5 2.5 2.5-2.5"/></symbol></svg>
 <a class="skip" href="#main">Przejdź do wyników</a>
 <header class="top">
   <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -38,6 +39,13 @@
       </svg>
       <span class="word"><span class="w1">Trasy</span><span class="w2">narciarskie</span></span>
     </h1>
+    <div class="search" role="search">
+      <label for="q" class="sr">Szukaj ośrodka po nazwie</label>
+      <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="text" id="q" name="q" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg" inputmode="search" enterkeyhint="search" placeholder="Szukaj ośrodka po nazwie, np. Zermatt, Szczyrk…" autocomplete="off" spellcheck="false">
+      <button type="button" class="q-clear" id="qClear" aria-label="Wyczyść wyszukiwanie" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <ul class="sugg" id="sugg" role="listbox" aria-label="Pasujące ośrodki" hidden></ul>
+    </div>
     <p class="kpi" id="kpi" aria-live="polite">Wczytuję dane…</p>
   </div>
 </header>
@@ -52,10 +60,7 @@
       </button>
     </div>
 
-    <section class="f-sec">
-      <label class="f-label" for="q">Nazwa ośrodka lub region</label>
-      <input type="search" id="q" name="q" placeholder="np. Zermatt, Tyrol, Białka…" autocomplete="off" spellcheck="false">
-    </section>
+    <p class="f-note" id="fNote" hidden>Podczas wyszukiwania po nazwie filtry nie działają. <button type="button" class="link-btn" data-act="qclear">Wyczyść wyszukiwanie</button></p>
 
     <section class="f-sec">
       <div class="f-row">
@@ -117,13 +122,13 @@
     <details class="f-sec more">
       <summary>Więcej filtrów</summary>
       <div class="f-row">
-        <label class="f-label" for="minBot">Dolna stacja, min.</label>
+        <label class="f-label lab-i" for="minBot"><svg class="alt dn" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-dn"/></svg>Dolna stacja, min.</label>
         <output id="minBotOut" for="minBot">dowolna</output>
       </div>
       <input type="range" id="minBot" min="0" max="2000" step="100" value="0">
       <p class="hint">Wyżej położona dolna stacja to zwykle pewniejszy śnieg aż do doliny.</p>
       <div class="f-row">
-        <label class="f-label" for="minTop">Górna stacja, min.</label>
+        <label class="f-label lab-i" for="minTop"><svg class="alt up" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-up"/></svg>Górna stacja, min.</label>
         <output id="minTopOut" for="minTop">dowolna</output>
       </div>
       <input type="range" id="minTop" min="0" max="3500" step="100" value="0">
