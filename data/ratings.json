@@ -1,0 +1,1772 @@
+[
+ {
+  "c": "AT",
+  "match": "pitztaler gletscher",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "stubaier gletscher",
+  "rating": 4.6
+ },
+ {
+  "c": "AT",
+  "match": "ski amade",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "ski arlberg",
+  "rating": 4.8
+ },
+ {
+  "c": "AT",
+  "match": "skicircus saalbach",
+  "rating": 4.7
+ },
+ {
+  "c": "AT",
+  "match": "skiwelt",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "kitzski",
+  "rating": 4.6
+ },
+ {
+  "c": "AT",
+  "match": "4-berge",
+  "rating": 4.6
+ },
+ {
+  "c": "AT",
+  "match": "planai",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "schladming dachstein",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "silvretta arena",
+  "rating": 4.7
+ },
+ {
+  "c": "AT",
+  "match": "serfaus fiss ladis",
+  "rating": 4.8
+ },
+ {
+  "c": "AT",
+  "match": "silvretta montafon",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "zillertal arena",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "mayrhofen",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "lech/zurs",
+  "rating": 4.7
+ },
+ {
+  "c": "AT",
+  "match": "kleinwalsertal",
+  "rating": 4.3
+ },
+ {
+  "c": "AT",
+  "match": "solden",
+  "rating": 4.7
+ },
+ {
+  "c": "AT",
+  "match": "st\\. anton",
+  "rating": 4.7
+ },
+ {
+  "c": "AT",
+  "match": "^stubai$",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "damuls",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "snow space salzburg",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "hochkonig",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "hochzillertal",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "ski gastein",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "obertauern",
+  "rating": 4.6
+ },
+ {
+  "c": "AT",
+  "match": "bad kleinkirchheim",
+  "rating": 4.3
+ },
+ {
+  "c": "AT",
+  "match": "wildkogel",
+  "rating": 4.2
+ },
+ {
+  "c": "AT",
+  "match": "ski juwel",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "obergurgl",
+  "rating": 4.7
+ },
+ {
+  "c": "AT",
+  "match": "schmittenhohe",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "hochoetz",
+  "rating": 4.3
+ },
+ {
+  "c": "AT",
+  "match": "hintertux",
+  "rating": 4.6
+ },
+ {
+  "c": "AT",
+  "match": "grossarltal",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "katschberg",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "kals-matrei",
+  "rating": 4.3
+ },
+ {
+  "c": "AT",
+  "match": "brandnertal",
+  "rating": 4.2
+ },
+ {
+  "c": "AT",
+  "match": "warth-schrocken",
+  "rating": 4.6
+ },
+ {
+  "c": "AT",
+  "match": "nauders",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "^flachau$",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "gerlitzen",
+  "rating": 4.2
+ },
+ {
+  "c": "AT",
+  "match": "kreischberg",
+  "rating": 4.3
+ },
+ {
+  "c": "AT",
+  "match": "zauchensee",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "kaunertal",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "nassfeld",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "molltaler gletscher",
+  "rating": 4.3
+ },
+ {
+  "c": "AT",
+  "match": "hochficht",
+  "rating": 3.9
+ },
+ {
+  "c": "AT",
+  "match": "ski zillertal 3000",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "kitzsteinhorn",
+  "rating": 4.5
+ },
+ {
+  "c": "AT",
+  "match": "hauser kaibling",
+  "rating": 4.4
+ },
+ {
+  "c": "AT",
+  "match": "reiteralm",
+  "rating": 4.3
+ },
+ {
+  "c": "AT",
+  "match": "axamer lizum",
+  "rating": 4.2
+ },
+ {
+  "c": "AT",
+  "match": "nordkette",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "zermatt",
+  "rating": 4.8
+ },
+ {
+  "c": "CH",
+  "match": "4 vallees",
+  "rating": 4.5
+ },
+ {
+  "c": "CH",
+  "match": "arosa lenzerheide",
+  "rating": 4.6
+ },
+ {
+  "c": "CH",
+  "match": "^laax",
+  "rating": 4.6
+ },
+ {
+  "c": "CH",
+  "match": "obersaxen",
+  "rating": 4.1
+ },
+ {
+  "c": "CH",
+  "match": "aletsch arena",
+  "rating": 4.6
+ },
+ {
+  "c": "CH",
+  "match": "grindelwald first",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "grindelwald - wengen",
+  "rating": 4.5
+ },
+ {
+  "c": "CH",
+  "match": "champery",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "adelboden - lenk",
+  "rating": 4.5
+ },
+ {
+  "c": "CH",
+  "match": "parsenn",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "crans-montana",
+  "rating": 4.3
+ },
+ {
+  "c": "CH",
+  "match": "zinal / grimentz",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "corviglia",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "villars/gryon",
+  "rating": 4.1
+ },
+ {
+  "c": "CH",
+  "match": "schonried",
+  "rating": 4.1
+ },
+ {
+  "c": "CH",
+  "match": "saint-luc",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "flumserberg",
+  "rating": 4.3
+ },
+ {
+  "c": "CH",
+  "match": "meiringen",
+  "rating": 4.3
+ },
+ {
+  "c": "CH",
+  "match": "saas fee",
+  "rating": 4.5
+ },
+ {
+  "c": "CH",
+  "match": "andermatt",
+  "rating": 4.5
+ },
+ {
+  "c": "CH",
+  "match": "savognin",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "scuol",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "engelberg",
+  "rating": 4.5
+ },
+ {
+  "c": "CH",
+  "match": "corvatsch",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "murren",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "belalp",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "sorenberg",
+  "rating": 3.9
+ },
+ {
+  "c": "CH",
+  "match": "pizol",
+  "rating": 4.0
+ },
+ {
+  "c": "CH",
+  "match": "anzere",
+  "rating": 4.0
+ },
+ {
+  "c": "CH",
+  "match": "gstaad",
+  "rating": 4.1
+ },
+ {
+  "c": "CH",
+  "match": "melchsee",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "chaserrugg",
+  "rating": 4.1
+ },
+ {
+  "c": "CH",
+  "match": "jakobshorn",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "disentis",
+  "rating": 4.2
+ },
+ {
+  "c": "CH",
+  "match": "glacier 3000",
+  "rating": 4.1
+ },
+ {
+  "c": "CH",
+  "match": "leysin",
+  "rating": 3.9
+ },
+ {
+  "c": "CH",
+  "match": "diavolezza",
+  "rating": 4.4
+ },
+ {
+  "c": "CH",
+  "match": "madrisa",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "avoriaz",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "trois vallees",
+  "rating": 4.8
+ },
+ {
+  "c": "FR",
+  "match": "portes du soleil",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "paradiski",
+  "rating": 4.5
+ },
+ {
+  "c": "FR",
+  "match": "evasion mont blanc",
+  "rating": 4.3
+ },
+ {
+  "c": "FR",
+  "match": "tignes - val d'isere",
+  "rating": 4.7
+ },
+ {
+  "c": "FR",
+  "match": "haute maurienne",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "espace diamant",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "^la plagne",
+  "rating": 4.5
+ },
+ {
+  "c": "FR",
+  "match": "grand massif",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "alpe d'huez",
+  "rating": 4.5
+ },
+ {
+  "c": "FR",
+  "match": "^les arcs",
+  "rating": 4.5
+ },
+ {
+  "c": "FR",
+  "match": "serre-chevalier",
+  "rating": 4.5
+ },
+ {
+  "c": "FR",
+  "match": "sybelles",
+  "rating": 4.2
+ },
+ {
+  "c": "FR",
+  "match": "^courchevel",
+  "rating": 4.7
+ },
+ {
+  "c": "FR",
+  "match": "val thorens",
+  "rating": 4.7
+ },
+ {
+  "c": "FR",
+  "match": "^meribel",
+  "rating": 4.6
+ },
+ {
+  "c": "FR",
+  "match": "galibier-thabor",
+  "rating": 4.0
+ },
+ {
+  "c": "FR",
+  "match": "^megeve",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "foret blanche",
+  "rating": 4.3
+ },
+ {
+  "c": "FR",
+  "match": "espace lumiere",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "^le grand domaine",
+  "rating": 4.3
+ },
+ {
+  "c": "FR",
+  "match": "menuires",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "deux alpes",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "espace liberte",
+  "rating": 3.9
+ },
+ {
+  "c": "FR",
+  "match": "les gets",
+  "rating": 4.3
+ },
+ {
+  "c": "FR",
+  "match": "la clusaz",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "val cenis",
+  "rating": 4.2
+ },
+ {
+  "c": "FR",
+  "match": "portes du mont-blanc",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "^valmorel",
+  "rating": 4.3
+ },
+ {
+  "c": "FR",
+  "match": "saint-lary",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "pra-loup",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "montgenevre",
+  "rating": 4.3
+ },
+ {
+  "c": "FR",
+  "match": "devoluy",
+  "rating": 4.0
+ },
+ {
+  "c": "FR",
+  "match": "la rosiere",
+  "rating": 4.3
+ },
+ {
+  "c": "FR",
+  "match": "^auron",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "7 laux",
+  "rating": 4.0
+ },
+ {
+  "c": "FR",
+  "match": "villard de lans",
+  "rating": 3.9
+ },
+ {
+  "c": "FR",
+  "match": "val d'allos",
+  "rating": 4.0
+ },
+ {
+  "c": "FR",
+  "match": "super besse",
+  "rating": 3.8
+ },
+ {
+  "c": "FR",
+  "match": "grand-bornand",
+  "rating": 4.2
+ },
+ {
+  "c": "FR",
+  "match": "contamines",
+  "rating": 4.2
+ },
+ {
+  "c": "FR",
+  "match": "les orres",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "isola 2000",
+  "rating": 4.1
+ },
+ {
+  "c": "FR",
+  "match": "valberg",
+  "rating": 3.8
+ },
+ {
+  "c": "FR",
+  "match": "flaine",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "grands montets",
+  "rating": 4.6
+ },
+ {
+  "c": "FR",
+  "match": "brevent",
+  "rating": 4.4
+ },
+ {
+  "c": "FR",
+  "match": "font-romeu",
+  "rating": 3.8
+ },
+ {
+  "c": "FR",
+  "match": "peyragudes",
+  "rating": 4.0
+ },
+ {
+  "c": "FR",
+  "match": "cauterets",
+  "rating": 3.9
+ },
+ {
+  "c": "FR",
+  "match": "tourmalet",
+  "rating": 4.0
+ },
+ {
+  "c": "FR",
+  "match": "chatel",
+  "rating": 4.2
+ },
+ {
+  "c": "FR",
+  "match": "la grave",
+  "rating": 4.5
+ },
+ {
+  "c": "IT",
+  "match": "dolomiti superski",
+  "rating": 4.8
+ },
+ {
+  "c": "IT",
+  "match": "alta badia",
+  "rating": 4.7
+ },
+ {
+  "c": "IT",
+  "match": "val gardena",
+  "rating": 4.7
+ },
+ {
+  "c": "IT",
+  "match": "tre cime",
+  "rating": 4.5
+ },
+ {
+  "c": "IT",
+  "match": "^livigno",
+  "rating": 4.5
+ },
+ {
+  "c": "IT",
+  "match": "kronplatz",
+  "rating": 4.7
+ },
+ {
+  "c": "IT",
+  "match": "la thuile",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "monterosa",
+  "rating": 4.5
+ },
+ {
+  "c": "IT",
+  "match": "val di fassa",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "cortina d'ampezzo",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "cortina tofane",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "roccaraso",
+  "rating": 4.0
+ },
+ {
+  "c": "IT",
+  "match": "seiser alm",
+  "rating": 4.5
+ },
+ {
+  "c": "IT",
+  "match": "klausberg",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "^sestriere",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "sauze d'oulx",
+  "rating": 4.2
+ },
+ {
+  "c": "IT",
+  "match": "campiglio",
+  "rating": 4.6
+ },
+ {
+  "c": "IT",
+  "match": "ponte di legno",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "^pila",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "civetta",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "san pellegrino",
+  "rating": 4.2
+ },
+ {
+  "c": "IT",
+  "match": "folgaria",
+  "rating": 4.0
+ },
+ {
+  "c": "IT",
+  "match": "san martino di castrozza",
+  "rating": 4.2
+ },
+ {
+  "c": "IT",
+  "match": "courmayeur",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "latemar",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "folgarida",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "abetone",
+  "rating": 3.9
+ },
+ {
+  "c": "IT",
+  "match": "artesina",
+  "rating": 3.9
+ },
+ {
+  "c": "IT",
+  "match": "riserva bianca",
+  "rating": 3.9
+ },
+ {
+  "c": "IT",
+  "match": "^aprica",
+  "rating": 4.0
+ },
+ {
+  "c": "IT",
+  "match": "bardonecchia",
+  "rating": 4.0
+ },
+ {
+  "c": "IT",
+  "match": "paganella",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "schnalstal",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "^arabba",
+  "rating": 4.5
+ },
+ {
+  "c": "IT",
+  "match": "sulden",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "madesimo",
+  "rating": 4.1
+ },
+ {
+  "c": "IT",
+  "match": "gitschberg",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "speikboden",
+  "rating": 4.3
+ },
+ {
+  "c": "IT",
+  "match": "bormio",
+  "rating": 4.2
+ },
+ {
+  "c": "IT",
+  "match": "alpe lusia",
+  "rating": 4.1
+ },
+ {
+  "c": "IT",
+  "match": "belvedere - col rodella",
+  "rating": 4.4
+ },
+ {
+  "c": "IT",
+  "match": "sansicario",
+  "rating": 4.1
+ },
+ {
+  "c": "IT",
+  "match": "plan de corones",
+  "rating": 4.7
+ },
+ {
+  "c": "ES",
+  "match": "baqueira",
+  "rating": 4.6
+ },
+ {
+  "c": "ES",
+  "match": "sierra nevada",
+  "rating": 4.2
+ },
+ {
+  "c": "ES",
+  "match": "formigal",
+  "rating": 4.3
+ },
+ {
+  "c": "ES",
+  "match": "cerler",
+  "rating": 4.1
+ },
+ {
+  "c": "ES",
+  "match": "masella",
+  "rating": 4.0
+ },
+ {
+  "c": "ES",
+  "match": "la molina",
+  "rating": 3.9
+ },
+ {
+  "c": "ES",
+  "match": "boi taull",
+  "rating": 3.8
+ },
+ {
+  "c": "ES",
+  "match": "astun",
+  "rating": 3.9
+ },
+ {
+  "c": "ES",
+  "match": "candanchu",
+  "rating": 3.8
+ },
+ {
+  "c": "ES",
+  "match": "port del comte",
+  "rating": 3.6
+ },
+ {
+  "c": "ES",
+  "match": "port-aine",
+  "rating": 3.6
+ },
+ {
+  "c": "ES",
+  "match": "valdesqui",
+  "rating": 3.6
+ },
+ {
+  "c": "ES",
+  "match": "^espot",
+  "rating": 3.6
+ },
+ {
+  "c": "ES",
+  "match": "panticosa",
+  "rating": 3.8
+ },
+ {
+  "c": "AD",
+  "match": "grandvalira",
+  "rating": 4.4
+ },
+ {
+  "c": "AD",
+  "match": "pal-arinsal",
+  "rating": 4.1
+ },
+ {
+  "c": "AD",
+  "match": "ordino-arcalis",
+  "rating": 4.2
+ },
+ {
+  "c": "NO",
+  "match": "trysil",
+  "rating": 4.4
+ },
+ {
+  "c": "NO",
+  "match": "hemsedal",
+  "rating": 4.5
+ },
+ {
+  "c": "NO",
+  "match": "oppdal",
+  "rating": 4.0
+ },
+ {
+  "c": "NO",
+  "match": "hafjell",
+  "rating": 4.2
+ },
+ {
+  "c": "NO",
+  "match": "kvitfjell",
+  "rating": 4.3
+ },
+ {
+  "c": "NO",
+  "match": "geilo",
+  "rating": 4.1
+ },
+ {
+  "c": "NO",
+  "match": "hovden",
+  "rating": 3.9
+ },
+ {
+  "c": "NO",
+  "match": "gausta",
+  "rating": 4.0
+ },
+ {
+  "c": "NO",
+  "match": "norefjell",
+  "rating": 4.0
+ },
+ {
+  "c": "NO",
+  "match": "\\bvoss\\b",
+  "rating": 4.0
+ },
+ {
+  "c": "NO",
+  "match": "myrkdalen",
+  "rating": 4.0
+ },
+ {
+  "c": "NO",
+  "match": "strandafjellet",
+  "rating": 4.1
+ },
+ {
+  "c": "NO",
+  "match": "skeikampen",
+  "rating": 3.9
+ },
+ {
+  "c": "NO",
+  "match": "lofoten",
+  "rating": 4.0
+ },
+ {
+  "c": "NO",
+  "match": "narvikfjellet",
+  "rating": 4.3
+ },
+ {
+  "c": "SE",
+  "match": "^are$",
+  "rating": 4.5
+ },
+ {
+  "c": "SE",
+  "match": "^salen$",
+  "rating": 4.2
+ },
+ {
+  "c": "SE",
+  "match": "stoten",
+  "rating": 4.0
+ },
+ {
+  "c": "SE",
+  "match": "lindvallen",
+  "rating": 4.1
+ },
+ {
+  "c": "SE",
+  "match": "idre fjall",
+  "rating": 4.1
+ },
+ {
+  "c": "SE",
+  "match": "branas",
+  "rating": 3.9
+ },
+ {
+  "c": "SE",
+  "match": "vemdalsskalet",
+  "rating": 4.0
+ },
+ {
+  "c": "SE",
+  "match": "hemavan",
+  "rating": 4.0
+ },
+ {
+  "c": "SE",
+  "match": "bydalsfjallen",
+  "rating": 3.6
+ },
+ {
+  "c": "SE",
+  "match": "klappen",
+  "rating": 4.0
+ },
+ {
+  "c": "SE",
+  "match": "romme",
+  "rating": 3.8
+ },
+ {
+  "c": "SE",
+  "match": "riksgransen",
+  "rating": 4.3
+ },
+ {
+  "c": "FI",
+  "match": "\\blevi\\b",
+  "rating": 4.3
+ },
+ {
+  "c": "FI",
+  "match": "yllas",
+  "rating": 4.2
+ },
+ {
+  "c": "FI",
+  "match": "\\bruka\\b",
+  "rating": 4.3
+ },
+ {
+  "c": "FI",
+  "match": "tahko",
+  "rating": 3.9
+ },
+ {
+  "c": "FI",
+  "match": "pyha",
+  "rating": 4.0
+ },
+ {
+  "c": "FI",
+  "match": "saariselka",
+  "rating": 3.8
+ },
+ {
+  "c": "CZ",
+  "match": "cerna hora-pec",
+  "rating": 4.0
+ },
+ {
+  "c": "CZ",
+  "match": "klinovec",
+  "rating": 4.0
+ },
+ {
+  "c": "CZ",
+  "match": "spindleruv",
+  "rating": 4.1
+ },
+ {
+  "c": "CZ",
+  "match": "janske lazne",
+  "rating": 3.9
+ },
+ {
+  "c": "CZ",
+  "match": "pec pod snezkou",
+  "rating": 3.9
+ },
+ {
+  "c": "CZ",
+  "match": "dolni morava",
+  "rating": 4.0
+ },
+ {
+  "c": "CZ",
+  "match": "kralicak",
+  "rating": 3.7
+ },
+ {
+  "c": "CZ",
+  "match": "harrachov",
+  "rating": 3.7
+ },
+ {
+  "c": "CZ",
+  "match": "bukova hora",
+  "rating": 3.6
+ },
+ {
+  "c": "PL",
+  "match": "zieleniec",
+  "rating": 3.7
+ },
+ {
+  "c": "PL",
+  "match": "szczyrk mountain",
+  "rating": 4.2
+ },
+ {
+  "c": "PL",
+  "match": "kotelnica bialczanska",
+  "rating": 4.1
+ },
+ {
+  "c": "PL",
+  "match": "pilsko",
+  "rating": 3.8
+ },
+ {
+  "c": "PL",
+  "match": "kasprowy",
+  "rating": 4.4
+ },
+ {
+  "c": "PL",
+  "match": "dwie doliny",
+  "rating": 3.9
+ },
+ {
+  "c": "PL",
+  "match": "czarna gora",
+  "rating": 3.9
+ },
+ {
+  "c": "PL",
+  "match": "cos szczyrk",
+  "rating": 3.5
+ },
+ {
+  "c": "PL",
+  "match": "szrenica",
+  "rating": 3.6
+ },
+ {
+  "c": "PL",
+  "match": "jaworzyna krynicka",
+  "rating": 3.7
+ },
+ {
+  "c": "PL",
+  "match": "slotwiny",
+  "rating": 3.8
+ },
+ {
+  "c": "PL",
+  "match": "karpacz",
+  "rating": 3.5
+ },
+ {
+  "c": "PL",
+  "match": "bania",
+  "rating": 3.8
+ },
+ {
+  "c": "PL",
+  "match": "kaniowka",
+  "rating": 3.7
+ },
+ {
+  "c": "PL",
+  "match": "witow",
+  "rating": 3.6
+ },
+ {
+  "c": "PL",
+  "match": "polana szymoszkowa",
+  "rating": 3.7
+ },
+ {
+  "c": "PL",
+  "match": "czorsztyn",
+  "rating": 3.6
+ },
+ {
+  "c": "PL",
+  "match": "sienna",
+  "rating": 3.7
+ },
+ {
+  "c": "PL",
+  "match": "rusin",
+  "rating": 3.6
+ },
+ {
+  "c": "SK",
+  "match": "jasna",
+  "rating": 4.4
+ },
+ {
+  "c": "SK",
+  "match": "tatranska lomnica",
+  "rating": 4.1
+ },
+ {
+  "c": "SK",
+  "match": "vratna",
+  "rating": 3.9
+ },
+ {
+  "c": "SK",
+  "match": "velka raca",
+  "rating": 3.8
+ },
+ {
+  "c": "SK",
+  "match": "donovaly",
+  "rating": 3.8
+ },
+ {
+  "c": "SK",
+  "match": "malino brdo",
+  "rating": 3.8
+ },
+ {
+  "c": "SK",
+  "match": "strbske pleso",
+  "rating": 3.7
+ },
+ {
+  "c": "SK",
+  "match": "martinske hole",
+  "rating": 3.7
+ },
+ {
+  "c": "SK",
+  "match": "kubinska hola",
+  "rating": 3.7
+ },
+ {
+  "c": "SK",
+  "match": "sachticky",
+  "rating": 3.6
+ },
+ {
+  "c": "SK",
+  "match": "roháče",
+  "rating": 3.6
+ },
+ {
+  "c": "SI",
+  "match": "pohorje",
+  "rating": 3.9
+ },
+ {
+  "c": "SI",
+  "match": "kranjska gora",
+  "rating": 3.8
+ },
+ {
+  "c": "SI",
+  "match": "krvavec",
+  "rating": 3.9
+ },
+ {
+  "c": "SI",
+  "match": "\\bvogel\\b",
+  "rating": 4.1
+ },
+ {
+  "c": "SI",
+  "match": "rogla",
+  "rating": 3.9
+ },
+ {
+  "c": "SI",
+  "match": "kanin",
+  "rating": 4.0
+ },
+ {
+  "c": "SI",
+  "match": "cerkno",
+  "rating": 3.9
+ },
+ {
+  "c": "SI",
+  "match": "golte",
+  "rating": 3.6
+ },
+ {
+  "c": "BG",
+  "match": "bansko",
+  "rating": 4.0
+ },
+ {
+  "c": "BG",
+  "match": "borovets",
+  "rating": 3.8
+ },
+ {
+  "c": "BG",
+  "match": "pamporovo",
+  "rating": 3.8
+ },
+ {
+  "c": "BG",
+  "match": "vitosha",
+  "rating": 3.2
+ },
+ {
+  "c": "BG",
+  "match": "chepelare",
+  "rating": 3.6
+ },
+ {
+  "c": "RO",
+  "match": "poiana bra",
+  "rating": 3.9
+ },
+ {
+  "c": "RO",
+  "match": "^sinaia",
+  "rating": 3.6
+ },
+ {
+  "c": "RO",
+  "match": "transalpina",
+  "rating": 3.8
+ },
+ {
+  "c": "RO",
+  "match": "straja",
+  "rating": 3.5
+ },
+ {
+  "c": "RS",
+  "match": "kopaonik",
+  "rating": 4.0
+ },
+ {
+  "c": "RS",
+  "match": "stara planina",
+  "rating": 3.7
+ },
+ {
+  "c": "BA",
+  "match": "jahorina",
+  "rating": 4.0
+ },
+ {
+  "c": "BA",
+  "match": "bjelasnica",
+  "rating": 3.7
+ },
+ {
+  "c": "ME",
+  "match": "kolasin",
+  "rating": 3.9
+ },
+ {
+  "c": "GE",
+  "match": "gudauri",
+  "rating": 4.3
+ },
+ {
+  "c": "GE",
+  "match": "tetnuldi",
+  "rating": 4.0
+ },
+ {
+  "c": "GE",
+  "match": "goderdzi",
+  "rating": 3.9
+ },
+ {
+  "c": "GE",
+  "match": "mitarbi",
+  "rating": 3.6
+ },
+ {
+  "c": "GE",
+  "match": "didveli",
+  "rating": 3.6
+ },
+ {
+  "c": "TR",
+  "match": "erciyes",
+  "rating": 4.3
+ },
+ {
+  "c": "TR",
+  "match": "palandoken",
+  "rating": 4.0
+ },
+ {
+  "c": "TR",
+  "match": "kartalkaya",
+  "rating": 3.8
+ },
+ {
+  "c": "TR",
+  "match": "uludag",
+  "rating": 3.6
+ },
+ {
+  "c": "TR",
+  "match": "sarikamis",
+  "rating": 4.0
+ },
+ {
+  "c": "TR",
+  "match": "davraz",
+  "rating": 3.5
+ },
+ {
+  "c": "UA",
+  "match": "bukowina",
+  "rating": 4.1
+ },
+ {
+  "c": "UA",
+  "match": "drahobrat",
+  "rating": 3.7
+ },
+ {
+  "c": "RU",
+  "match": "rosa khutor",
+  "rating": 4.4
+ },
+ {
+  "c": "RU",
+  "match": "gazprom",
+  "rating": 4.3
+ },
+ {
+  "c": "RU",
+  "match": "krasnaya polyana",
+  "rating": 4.2
+ },
+ {
+  "c": "RU",
+  "match": "gorny vozdukh",
+  "rating": 3.7
+ },
+ {
+  "c": "RU",
+  "match": "arhyz",
+  "rating": 4.0
+ },
+ {
+  "c": "RU",
+  "match": "dombay",
+  "rating": 3.7
+ },
+ {
+  "c": "RU",
+  "match": "вудъявр",
+  "rating": 4.0
+ },
+ {
+  "c": "RU",
+  "match": "мамисон",
+  "rating": 3.8
+ },
+ {
+  "c": "DE",
+  "match": "garmisch-classic",
+  "rating": 4.1
+ },
+ {
+  "c": "DE",
+  "match": "zugspitze",
+  "rating": 4.1
+ },
+ {
+  "c": "DE",
+  "match": "fellhorn",
+  "rating": 4.2
+ },
+ {
+  "c": "DE",
+  "match": "ifen",
+  "rating": 4.2
+ },
+ {
+  "c": "DE",
+  "match": "sudelfeld",
+  "rating": 3.8
+ },
+ {
+  "c": "DE",
+  "match": "oberjoch",
+  "rating": 4.0
+ },
+ {
+  "c": "DE",
+  "match": "brauneck",
+  "rating": 3.8
+ },
+ {
+  "c": "DE",
+  "match": "^feldberg",
+  "rating": 3.7
+ },
+ {
+  "c": "DE",
+  "match": "winterberg",
+  "rating": 3.7
+ },
+ {
+  "c": "DE",
+  "match": "spitzingsee",
+  "rating": 3.7
+ },
+ {
+  "c": "DE",
+  "match": "balderschwang",
+  "rating": 3.9
+ },
+ {
+  "c": "DE",
+  "match": "nebelhorn",
+  "rating": 4.1
+ },
+ {
+  "c": "DE",
+  "match": "jenner",
+  "rating": 3.9
+ },
+ {
+  "c": "DE",
+  "match": "fichtelberg",
+  "rating": 3.5
+ },
+ {
+  "c": "GB",
+  "match": "glenshee",
+  "rating": 3.5
+ },
+ {
+  "c": "GB",
+  "match": "nevis range",
+  "rating": 3.6
+ },
+ {
+  "c": "GB",
+  "match": "glencoe",
+  "rating": 3.7
+ },
+ {
+  "c": "GB",
+  "match": "cairngorm",
+  "rating": 3.4
+ },
+ {
+  "c": "GB",
+  "match": "lecht",
+  "rating": 3.3
+ },
+ {
+  "c": "GR",
+  "match": "parnass",
+  "rating": 3.7
+ },
+ {
+  "c": "GR",
+  "match": "kalavrita",
+  "rating": 3.6
+ },
+ {
+  "c": "GR",
+  "match": "βασιλίτσας",
+  "rating": 3.6
+ },
+ {
+  "c": "GR",
+  "match": "pigadia",
+  "rating": 3.6
+ },
+ {
+  "c": "GR",
+  "match": "^seli$",
+  "rating": 3.4
+ },
+ {
+  "c": "LI",
+  "match": "malbun",
+  "rating": 3.8
+ },
+ {
+  "c": "MK",
+  "match": "попова шапка",
+  "rating": 3.5
+ },
+ {
+  "c": "MK",
+  "match": "mavrovo",
+  "rating": 3.6
+ },
+ {
+  "c": "AM",
+  "match": "tsaghkadzor",
+  "rating": 3.6
+ },
+ {
+  "c": "AM",
+  "match": "myler",
+  "rating": 3.8
+ },
+ {
+  "c": "CY",
+  "match": "troodos",
+  "rating": 3.0
+ },
+ {
+  "c": "XK",
+  "match": "brezovica",
+  "rating": 3.6
+ },
+ {
+  "c": "IS",
+  "match": "hlidarfjall",
+  "rating": 3.6
+ },
+ {
+  "c": "IS",
+  "match": "blafjoll",
+  "rating": 3.4
+ }
+]

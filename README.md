@@ -1,1 +1,46 @@
-# trasy-narciarskie-strona
+# Trasy narciarskie
+
+Wyszukiwarka ośrodków narciarskich w Europie (1556 ośrodków w 38 państwach, każdy z co najmniej 2 km tras).
+
+## Co potrafi
+
+- Filtr łącznej długości tras (0–1000 km).
+- Minimalny udział procentowy tras zielonych, niebieskich, czerwonych i czarnych. Zielone i niebieskie można łączyć w jedną grupę „łatwe”, liczoną jako udział w całości.
+- Minimalna ocena narciarzy w skali 1–5, z jednym miejscem po przecinku.
+- Państwa, wysokość górnej stacji, przewyższenie, liczba wyciągów, ukrywanie ośrodków wchodzących w skład większych systemów.
+- Tabela pogrupowana według państw albo jedna wspólna lista. Każda kolumna sortuje się po kliknięciu nagłówka (km albo %).
+- Przy każdym ośrodku: link do strony ośrodka, interaktywna mapa tras i wyciągów (OpenSkiMap) i oficjalne plany (skimap.org).
+- Kopiowanie wyników jako CSV do arkusza. Filtry zapamiętują się w przeglądarce.
+
+## Uruchomienie
+
+Statyczna strona bez kroku budowania:
+
+```bash
+cd public && python3 -m http.server 8000
+# otwórz http://localhost:8000
+```
+
+## Strona w sieci (GitHub Pages)
+
+Aplikacja działa pod adresem https://siemasz222.github.io/trasy-narciarskie-strona/
+
+Strona jest serwowana z gałęzi `gh-pages`. Po każdej zmianie w `public/` na `main` workflow `.github/workflows/pages.yml` sam kopiuje ten katalog na `gh-pages`.
+
+## Odświeżenie danych
+
+```bash
+pip install shapely
+curl -o /tmp/ski_areas.geojson https://tiles.openskimap.org/geojson/ski_areas.geojson
+python3 scripts/build_data.py /tmp/ski_areas.geojson
+```
+
+Skrypt liczy kilometry tras według trudności (novice → zielone, easy → niebieskie, intermediate → czerwone, advanced/expert → czarne), wykrywa duplikaty i ośrodki leżące w obrębie większych systemów, a następnie zapisuje `public/resorts.json`.
+
+## Oceny
+
+`data/ratings.json` zawiera oceny ok. 360 popularnych ośrodków, oszacowane na podstawie ogólnego obrazu opinii narciarzy. Pozostałe ośrodki dostają ocenę wyliczoną z parametrów (wielkość, przewyższenie, wysokość, różnorodność tras, wyciągi) i w aplikacji są oznaczone „≈”. To nie są oficjalne oceny żadnego serwisu. Żeby poprawić ocenę, dopisz albo zmień wpis w `data/ratings.json` (`match` to wyrażenie regularne na nazwie bez polskich znaków i akcentów) i uruchom skrypt ponownie.
+
+## Źródła
+
+Dane tras i wyciągów: © współtwórcy OpenStreetMap, OpenSkiMap.org (ODbL).

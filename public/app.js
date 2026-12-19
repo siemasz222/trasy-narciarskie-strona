@@ -1,0 +1,341 @@
+{
+'use strict';
+
+const COUNTRY = {AD:'Andora',AL:'Albania',AM:'Armenia',AT:'Austria',BA:'Bośnia i Hercegowina',BE:'Belgia',BG:'Bułgaria',BY:'Białoruś',
+  CH:'Szwajcaria',CY:'Cypr',CZ:'Czechy',DE:'Niemcy',DK:'Dania',EE:'Estonia',ES:'Hiszpania',FI:'Finlandia',FR:'Francja',GB:'Wielka Brytania',
+  GE:'Gruzja',GR:'Grecja',HR:'Chorwacja',HU:'Węgry',IE:'Irlandia',IS:'Islandia',IT:'Włochy',LI:'Liechtenstein',LT:'Litwa',LV:'Łotwa',
+  ME:'Czarnogóra',MK:'Macedonia Północna',NL:'Holandia',NO:'Norwegia',PL:'Polska',PT:'Portugalia',RO:'Rumunia',RS:'Serbia',RU:'Rosja (cz. europejska)',
+  SE:'Szwecja',SI:'Słowenia',SK:'Słowacja',TR:'Turcja',UA:'Ukraina',XK:'Kosowo'};
+const KM_STEPS = [0,5,10,15,20,30,40,50,60,80,100,120,150,200,250,300,400,500,600,800,1000];
+const MIX = {g:'Zielone',b:'Niebieskie',r:'Czerwone',k:'Czarne',e:'Łatwe (ziel. + nieb.)'};
+const SORTS = [
+  ['t','Łączna długość tras'],['s','Ocena narciarzy'],['n','Nazwa'],
+  ['g','Zielone, km'],['b','Niebieskie, km'],['e','Łatwe (ziel.+nieb.), km'],['r','Czerwone, km'],['k','Czarne, km'],
+  ['pg','Zielone, %'],['pb','Niebieskie, %'],['pe','Łatwe (ziel.+nieb.), %'],['pr','Czerwone, %'],['pk','Czarne, %'],
+  ['l','Liczba wyciągów'],['hi','Wysokość górnej stacji'],['v','Przewyższenie']];
+const PAGE_GROUP = 15, PAGE_FLAT = 100, STORE = 'trasy-narciarskie:v1';
+
+const fresh = () => ({q:'', km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, cs:[],
+  top:0, vert:0, lifts:0, hideSub:false, view:'group', sort:'t', dir:-1});
+
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf1 = new Intl.NumberFormat('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1});
+const nf0 = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:0});
+const km1 = v => v >= 100 ? nf0.format(v) : nf1.format(v);
+const plural = (n, one, few, many) => {
+  const d = n % 10, h = n % 100;
+  return n === 1 ? one : (d >= 2 && d <= 4 && (h < 10 || h >= 20)) ? few : many;
+};
+const resorts = n => `${nf0.format(n)} ${plural(n,'ośrodek','ośrodki','ośrodków')}`;
+const fold = s => s.toLowerCase().replace(/ł/g,'l').normalize('NFKD').replace(/[\u0300-\u036f]/g,'');
+const cname = c => COUNTRY[c] || c;
+
+let DATA = [], state = fresh(), expanded = new Set(), flatShown = PAGE_FLAT, lastRows = [];
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(fresh(), s, {mix:Object.assign(fresh().mix, s.mix)}); } catch (e) {}
+}
+function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+function prep(d) {
+  for (const x of d) {
+    x.e = Math.round((x.g + x.b) * 10) / 10;
+    for (const k of ['g','b','r','k','e']) x['p' + k] = x.t ? x[k] / x.t * 100 : 0;
+    x.v = (x.hi && x.lo) ? x.hi - x.lo : 0;
+    x.l = x.l || 0;
+    x._f = fold(`${x.n} ${x.a || ''} ${x.rg || ''} ${cname(x.c)} ${x.p || ''}`);
+  }
+  return d;
+}
+
+/* ---------- filtrowanie i sortowanie ---------- */
+function passes(x, s, skipCountry) {
+  if (x.t < KM_STEPS[s.km]) return false;
+  if (s.rating && x.s < s.rating - 1e-9) return false;
+  if (s.curated && !x.sq) return false;
+  if (s.top && (x.hi || 0) < s.top) return false;
+  if (s.vert && x.v < s.vert) return false;
+  if (s.lifts && x.l < s.lifts) return false;
+  if (s.hideSub && x.p) return false;
+  const m = s.mix;
+  if (s.combine) { if (x.pe < m.e) return false; }
+  else { if (x.pg < m.g || x.pb < m.b) return false; }
+  if (x.pr < m.r || x.pk < m.k) return false;
+  if (!skipCountry && s.cs.length && !s.cs.includes(x.c)) return false;
+  if (s.q) { const words = fold(s.q).split(/\s+/).filter(Boolean); if (!words.every(w => x._f.includes(w))) return false; }
+  return true;
+}
+function sorter(key, dir) {
+  if (key === 'n') return (a, b) => dir * -1 * a.n.localeCompare(b.n, 'pl');
+  return (a, b) => (dir * ((a[key] || 0) - (b[key] || 0))) || (b.t - a.t);
+}
+
+/* ---------- filtry: budowa kontrolek ---------- */
+function buildMix() {
+  const keys = state.combine ? ['e','r','k'] : ['g','b','r','k'];
+  $('mix').innerHTML = keys.map(k => `
+    <div class="mix-row" id="row-${k}">
+      <span class="dot ${k}" aria-hidden="true"></span>
+      <label for="mix-${k}">${MIX[k]}</label>
+      <output id="mix-${k}-o" for="mix-${k}">${state.mix[k] ? '≥ ' + state.mix[k] + '%' : 'dowolnie'}</output>
+      <input type="range" id="mix-${k}" data-k="${k}" min="0" max="100" step="5" value="${state.mix[k]}">
+    </div>`).join('');
+}
+function buildSort() {
+  $('sort').innerHTML = SORTS.map(([k, l]) => `<option value="${k}">${l}</option>`).join('');
+}
+
+function syncControls() {
+  $('q').value = state.q;
+  $('minKm').value = state.km;
+  $('combine').checked = state.combine;
+  $('minRating').value = state.rating;
+  $('onlyCurated').checked = state.curated;
+  $('minTop').value = state.top; $('minVert').value = state.vert; $('minLifts').value = state.lifts;
+  $('hideSub').checked = state.hideSub;
+  $('sort').value = state.sort;
+  buildMix();
+  outputs();
+}
+function outputs() {
+  $('minKmOut').textContent = state.km ? `≥ ${KM_STEPS[state.km]} km` : 'dowolnie';
+  $('minRatingOut').textContent = state.rating ? `≥ ${nf1.format(state.rating)}` : 'dowolna';
+  $('minTopOut').textContent = state.top ? `≥ ${nf0.format(state.top)} m` : 'dowolna';
+  $('minVertOut').textContent = state.vert ? `≥ ${nf0.format(state.vert)} m` : 'dowolne';
+  $('minLiftsOut').textContent = state.lifts ? `≥ ${state.lifts}` : 'dowolnie';
+  const keys = state.combine ? ['e','r','k'] : ['g','b','r','k'];
+  const sum = keys.reduce((a, k) => a + state.mix[k], 0);
+  for (const k of keys) {
+    const o = $(`mix-${k}-o`); if (o) o.textContent = state.mix[k] ? `≥ ${state.mix[k]}%` : 'dowolnie';
+    $(`row-${k}`)?.classList.toggle('warn', sum > 100);
+  }
+  $('mixHint').textContent = sum > 100
+    ? `Suma minimów to ${sum}%, więcej niż 100%. Żaden ośrodek nie spełni tych warunków.`
+    : state.combine ? 'Łatwe = zielone + niebieskie liczone razem jako udział w całości tras.'
+    : 'Procent liczony od łącznej długości tras ośrodka.';
+  $('dir').setAttribute('aria-label', `Kierunek sortowania: ${state.dir < 0 ? 'malejąco' : 'rosnąco'}`);
+  $('dir').querySelector('path').setAttribute('d', state.dir < 0 ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6');
+  $('vGroup').setAttribute('aria-pressed', state.view === 'group');
+  $('vFlat').setAttribute('aria-pressed', state.view === 'flat');
+}
+
+/* ---------- opis aktywnych filtrów ---------- */
+function activeList() {
+  const s = state, a = [];
+  if (s.q) a.push(`„${s.q}”`);
+  if (s.km) a.push(`łącznie ≥ ${KM_STEPS[s.km]} km`);
+  const keys = s.combine ? ['e','r','k'] : ['g','b','r','k'];
+  for (const k of keys) if (s.mix[k]) a.push(`${MIX[k].toLowerCase()} ≥ ${s.mix[k]}%`);
+  if (s.rating) a.push(`ocena ≥ ${nf1.format(s.rating)}`);
+  if (s.curated) a.push('tylko oceny z opinii');
+  if (s.cs.length) a.push(s.cs.map(cname).join(', '));
+  if (s.top) a.push(`górna stacja ≥ ${s.top} m`);
+  if (s.vert) a.push(`przewyższenie ≥ ${s.vert} m`);
+  if (s.lifts) a.push(`wyciągi ≥ ${s.lifts}`);
+  if (s.hideSub) a.push('bez części większych systemów');
+  return a;
+}
+
+/* ---------- renderowanie ---------- */
+const ICON = {
+  web:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>',
+  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l5-9 4 6 3-4 6 7z"/><path d="M15 7l2-3 2 3"/></svg>',
+  plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l5-2 6 2 5-2v16l-5 2-6-2-5 2z"/><path d="M9 3v16M15 5v16"/></svg>',
+};
+const mapUrl = x => `https://openskimap.org/?obj=${encodeURIComponent(x.id)}#12/${x.lat}/${x.lon}`;
+const planUrl = x => x.sm ? `https://skimap.org/skiareas/view/${encodeURIComponent(x.sm)}` : null;
+const webUrl = x => x.w && /^https?:\/\//i.test(x.w) ? x.w : null;
+
+function stars(x) {
+  const p = Math.max(0, Math.min(100, x.s / 5 * 100));
+  const tip = x.sq ? 'Ocena na podstawie opinii narciarzy (szacunek)' : 'Szacunek wyliczony z parametrów ośrodka';
+  return `<span class="stars" title="${tip}" aria-label="${tip}: ${nf1.format(x.s)} na 5"><span class="s" style="--p:${p}%" aria-hidden="true"></span><b>${x.sq ? '' : '<span class="est">≈</span>'}${nf1.format(x.s)}</b></span>`;
+}
+function kmCell(x, k) {
+  const v = x[k], p = x['p' + k];
+  return `<td class="km ${k}${v ? '' : ' zero'}" data-l="${MIX[k]}">${v ? km1(v) : '–'}<small>${v ? Math.round(p) + '%' : ''}</small></td>`;
+}
+function row(x) {
+  const sub = [x.rg, x.p ? `część: ${x.p}` : ''].filter(Boolean).map(esc).join(' · ');
+  const w = webUrl(x), pl = planUrl(x);
+  const bar = ['g','b','r','k'].map(k => x['p' + k] ? `<i class="${k}" style="width:${x['p' + k].toFixed(1)}%"></i>` : '').join('');
+  const barTip = ['g','b','r','k'].map(k => `${MIX[k]} ${Math.round(x['p' + k])}%`).join(', ');
+  const easy = state.combine ? `<small class="u">łatwe ${Math.round(x.pe)}%</small>` : '';
+  return `<tr>
+    <td class="nm"><b translate="no">${esc(x.n)}</b>${sub ? `<small>${sub}</small>` : ''}
+      <div class="lk">
+      ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
+      <a href="${esc(mapUrl(x))}" target="_blank" rel="noopener" title="Interaktywna mapa tras i wyciągów (OpenSkiMap)">${ICON.map}Mapa</a>
+      ${pl ? `<a href="${esc(pl)}" target="_blank" rel="noopener" title="Oficjalne mapy ośrodka (skimap.org)">${ICON.plan}Plan</a>` : ''}
+    </div></td>
+    <td class="rt">${stars(x)}</td>
+    <td class="tot">${km1(x.t)} <span class="u">km</span></td>
+    <td class="bar-c"><div class="bar" role="img" aria-label="${barTip}" title="${barTip}">${bar}</div>${easy}</td>
+    ${kmCell(x,'g')}${kmCell(x,'b')}${kmCell(x,'r')}${kmCell(x,'k')}
+    <td class="lifts">${x.l || '–'}</td>
+    <td class="alt">${x.hi ? `${nf0.format(x.lo || 0)}–${nf0.format(x.hi)}` : '–'}</td>
+
+  </tr>`;
+}
+function head() {
+  const col = (k, label, sw, full) => {
+    const on = state.sort === k;
+    const aria = on ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : '';
+    return `<th scope="col"${aria}><button type="button" data-sort="${k}"${full ? ` title="${full}, km" aria-label="${full}, km"` : ''}>${sw ? `<span class="sw" style="background:var(--${sw})"></span>` : ''}${label}<span class="arr" aria-hidden="true">${on ? (state.dir < 0 ? '↓' : '↑') : ''}</span></button></th>`;
+  };
+  return `<thead><tr>${col('n','Ośrodek')}${col('s','Ocena')}${col('t','Łącznie')}${state.combine ? col('pe','Łatwe %') : '<th class="static" scope="col">Proporcje</th>'}
+    ${col('g','Ziel.','green','Zielone')}${col('b','Nieb.','blue','Niebieskie')}${col('r','Czerw.','red','Czerwone')}${col('k','Czarne','black-bar','Czarne')}
+    ${col('l','Wyciągi')}${col('hi','Wys. m n.p.m.')}</tr></thead>`;
+}
+function table(rows) {
+  return `<div class="scroll"><table>${head()}<tbody>${rows.map(row).join('')}</tbody></table></div>`;
+}
+
+function render() {
+  outputs();
+  const s = state;
+  const base = DATA.filter(x => passes(x, s, true));
+  const rows = base.filter(x => !s.cs.length || s.cs.includes(x.c)).sort(sorter(s.sort, s.dir));
+  lastRows = rows;
+
+  // liczniki przy państwach (bez filtra państw)
+  const cnt = {};
+  for (const x of base) cnt[x.c] = (cnt[x.c] || 0) + 1;
+  const allC = [...new Set(DATA.map(x => x.c))].sort((a, b) => cname(a).localeCompare(cname(b), 'pl'));
+  $('countries').innerHTML = allC.map(c => {
+    const on = s.cs.includes(c), n = cnt[c] || 0;
+    return `<button type="button" class="chip" data-c="${c}" aria-pressed="${on}"${!n && !on ? ' disabled' : ''}>${esc(cname(c))}<small>${n}</small></button>`;
+  }).join('');
+
+  const countries = new Set(rows.map(x => x.c));
+  $('kpi').innerHTML = `<b>${nf0.format(rows.length)}</b> ${plural(rows.length,'ośrodek','ośrodki','ośrodków')} · ${countries.size} ${plural(countries.size,'państwo','państwa','państw')}`;
+  const act = activeList();
+  $('active').textContent = act.length ? `Filtry: ${act.join(' · ')}` : `Wszystkie ośrodki w Europie z co najmniej 2 km tras (${resorts(DATA.length)}).`;
+  $('fCount').hidden = !act.length; $('fCount').textContent = act.length;
+
+  const out = $('out');
+  if (!rows.length) {
+    out.innerHTML = `<div class="empty"><p>Żaden ośrodek nie spełnia wszystkich warunków naraz. Obniż najbardziej wymagający próg albo zacznij od nowa.</p><button type="button" class="btn" data-act="reset">Wyczyść filtry</button></div>`;
+    return;
+  }
+  if (s.view === 'flat') {
+    const shown = rows.slice(0, flatShown);
+    out.innerHTML = table(shown) + (rows.length > shown.length
+      ? `<button type="button" class="more-rows" data-act="more">Pokaż kolejne ${Math.min(PAGE_FLAT, rows.length - shown.length)} z ${nf0.format(rows.length - shown.length)} pozostałych</button>` : '');
+    return;
+  }
+  const groups = {};
+  for (const x of rows) (groups[x.c] ||= []).push(x);
+  const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || cname(a).localeCompare(cname(b), 'pl'));
+  const nav = order.length > 1 ? `<nav class="cnav" aria-label="Przejdź do państwa">${order.map(c => `<a href="#kraj-${c}">${esc(cname(c))}<small>${groups[c].length}</small></a>`).join('')}</nav>` : '';
+  out.innerHTML = nav + order.map(c => {
+    const g = groups[c], open = expanded.has(c), shown = open ? g : g.slice(0, PAGE_GROUP);
+    const sum = g.reduce((a, x) => a + (x.p ? 0 : x.t), 0);
+    const best = g.reduce((a, x) => x.s > a.s ? x : a, g[0]);
+    return `<section class="grp" id="kraj-${c}">
+      <div class="grp-h"><h2><span class="cc">${c}</span> ${esc(cname(c))}</h2>
+        <p>${resorts(g.length)} · ${nf0.format(sum)} km tras · najwyżej oceniany: ${esc(best.n)} (${nf1.format(best.s)})</p></div>
+      ${table(shown)}
+      ${g.length > PAGE_GROUP ? `<button type="button" class="more-rows" data-act="grp" data-c="${c}">${open ? 'Zwiń listę' : `Pokaż wszystkie ${resorts(g.length)} (jeszcze ${g.length - PAGE_GROUP})`}</button>` : ''}
+    </section>`;
+  }).join('');
+}
+
+let raf = 0;
+function update() {
+  flatShown = PAGE_FLAT;
+  save();
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(render);
+}
+
+/* ---------- CSV ---------- */
+function csv(rows) {
+  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Strona','Mapa tras','Plan'];
+  const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? `"${t.replace(/"/g,'""')}"` : t; };
+  const lines = rows.map(x => [cname(x.c), x.n, x.rg, x.p, nf1.format(x.s), x.sq ? 'tak' : 'szacunek', km1(x.t), nf1.format(x.g), nf1.format(x.b), nf1.format(x.r), nf1.format(x.k),
+    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, webUrl(x), mapUrl(x), planUrl(x)].map(q).join(';'));
+  return [h.join(';'), ...lines].join('\n');
+}
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 2600);
+}
+
+/* ---------- zdarzenia ---------- */
+function bind() {
+  let qt;
+  $('q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { state.q = e.target.value.trim(); update(); }, 150); });
+  $('minKm').addEventListener('input', e => { state.km = +e.target.value; update(); });
+  $('minRating').addEventListener('input', e => { state.rating = +e.target.value; update(); });
+  $('onlyCurated').addEventListener('change', e => { state.curated = e.target.checked; update(); });
+  $('minTop').addEventListener('input', e => { state.top = +e.target.value; update(); });
+  $('minVert').addEventListener('input', e => { state.vert = +e.target.value; update(); });
+  $('minLifts').addEventListener('input', e => { state.lifts = +e.target.value; update(); });
+  $('hideSub').addEventListener('change', e => { state.hideSub = e.target.checked; update(); });
+  $('combine').addEventListener('change', e => {
+    state.combine = e.target.checked;
+    if (state.combine) { state.mix.e = Math.min(100, state.mix.g + state.mix.b); state.mix.g = state.mix.b = 0; if (/^p?[gb]$/.test(state.sort)) state.sort = 'pe'; }
+    else { state.mix.b = state.mix.e; state.mix.e = 0; if (/^p?e$/.test(state.sort)) state.sort = 't'; }
+    buildMix(); $('sort').value = state.sort; update();
+  });
+  $('mix').addEventListener('input', e => { const k = e.target.dataset.k; if (k) { state.mix[k] = +e.target.value; update(); } });
+  $('countries').addEventListener('click', e => {
+    const b = e.target.closest('[data-c]'); if (!b) return;
+    const c = b.dataset.c, i = state.cs.indexOf(c);
+    i < 0 ? state.cs.push(c) : state.cs.splice(i, 1);
+    update();
+  });
+  $('clearC').addEventListener('click', () => { state.cs = []; update(); });
+  const reset = () => { const v = state.view; state = Object.assign(fresh(), {view: v}); expanded.clear(); syncControls(); update(); };
+  $('reset').addEventListener('click', reset);
+  $('sort').addEventListener('change', e => { state.sort = e.target.value; state.dir = state.sort === 'n' ? 1 : -1; update(); });
+  $('dir').addEventListener('click', () => { state.dir *= -1; update(); });
+  $('vGroup').addEventListener('click', () => { state.view = 'group'; update(); });
+  $('vFlat').addEventListener('click', () => { state.view = 'flat'; update(); });
+  $('out').addEventListener('click', e => {
+    const sb = e.target.closest('[data-sort]');
+    if (sb) {
+      const k = sb.dataset.sort;
+      if (state.sort === k) state.dir *= -1; else { state.sort = k; state.dir = k === 'n' ? 1 : -1; }
+      $('sort').value = state.sort; update(); return;
+    }
+    const a = e.target.closest('[data-act]'); if (!a) return;
+    if (a.dataset.act === 'reset') reset();
+    if (a.dataset.act === 'more') { flatShown += PAGE_FLAT; render(); }
+    if (a.dataset.act === 'grp') {
+      const c = a.dataset.c; expanded.has(c) ? expanded.delete(c) : expanded.add(c); render();
+      if (!expanded.has(c)) document.getElementById('kraj-' + c)?.scrollIntoView({block:'start'});
+    }
+  });
+  $('copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(csv(lastRows)); toast(`Skopiowano ${resorts(lastRows.length)} jako CSV (separator ;). Wklej do arkusza.`); }
+    catch (err) { toast('Przeglądarka zablokowała schowek. Spróbuj ponownie.'); }
+  });
+  // panel filtrów na mniejszych ekranach
+  const f = $('filters'), scrim = $('scrim');
+  const mq = matchMedia('(max-width:1250px)');
+  const syncInert = () => { f.inert = mq.matches && !f.classList.contains('open'); };
+  mq.addEventListener?.('change', syncInert); syncInert();
+  const openF = () => { f.classList.add('open'); scrim.hidden = false; syncInert(); $('closeF').focus(); };
+  const closeF = () => { f.classList.remove('open'); scrim.hidden = true; syncInert(); $('openF').focus(); };
+  $('openF').addEventListener('click', openF);
+  $('closeF').addEventListener('click', closeF);
+  scrim.addEventListener('click', closeF);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && f.classList.contains('open')) closeF(); });
+  // eksport do Markdown z całej przefiltrowanej listy
+  addEventListener('claude:export', e => e.detail?.setRows?.('#out', lastRows.map(x => ({
+    'Państwo': cname(x.c), 'Ośrodek': x.n, 'Ocena': nf1.format(x.s) + (x.sq ? '' : ' (szac.)'), 'Łącznie km': km1(x.t),
+    'Zielone km': nf1.format(x.g), 'Niebieskie km': nf1.format(x.b), 'Czerwone km': nf1.format(x.r), 'Czarne km': nf1.format(x.k),
+    'Wyciągi': x.l, 'Strona': webUrl(x) || '', 'Mapa tras': mapUrl(x), 'Plan': planUrl(x) || ''}))));
+}
+
+/* ---------- start ---------- */
+load();
+buildSort(); syncControls(); bind();
+fetch('resorts.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = prep(d); render(); })
+  .catch(err => { $('out').innerHTML = `<div class="empty"><p>Nie udało się wczytać danych ośrodków (${esc(err.message)}). Odśwież stronę.</p></div>`; $('kpi').textContent = ''; });
+}

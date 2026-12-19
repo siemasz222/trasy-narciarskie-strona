@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trasy narciarskie</title>
+<meta name="claude:search" content="Wyszukiwarka ośrodków narciarskich w Europie: filtrowanie po łącznej długości tras, udziale procentowym tras zielonych, niebieskich, czerwonych i czarnych oraz ocenie narciarzy. Wyniki w tabeli pogrupowanej według państw, z sortowaniem po każdej kolumnie i linkami do stron ośrodków oraz map tras i wyciągów. Przypomina porównywarkę ośrodków typu skiresort finder.">
+<meta name="theme-color" content="#0e4f5c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do wyników</a>
+<header class="top">
+  <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 L0 78 L120 52 L190 70 L300 22 L380 58 L470 40 L560 74 L690 10 L780 52 L860 36 L960 70 L1080 18 L1170 56 L1260 44 L1360 72 L1440 50 L1440 120 Z"/>
+    <path class="snow" d="M300 22 L330 38 L312 36 L296 46 L285 32 Z M690 10 L725 30 L705 28 L688 40 L672 26 Z M1080 18 L1112 36 L1094 34 L1078 44 L1066 30 Z"/>
+  </svg>
+  <div class="wrap top-in">
+    <div>
+      <h1>Trasy narciarskie</h1>
+      <p class="lede">Znajdź ośrodek w Europie, który pasuje do Twoich umiejętności: ustaw długość tras, proporcje kolorów i minimalną ocenę.</p>
+    </div>
+    <p class="kpi" id="kpi" aria-live="polite">Wczytuję dane…</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <aside class="filters" id="filters" aria-label="Filtry">
+    <div class="f-head">
+      <h2>Filtry</h2>
+      <button type="button" class="link-btn" id="reset">Wyczyść</button>
+      <button type="button" class="icon-btn close-f" id="closeF" aria-label="Zamknij filtry">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <section class="f-sec">
+      <label class="f-label" for="q">Nazwa ośrodka lub region</label>
+      <input type="search" id="q" name="q" placeholder="np. Zermatt, Tyrol, Białka…" autocomplete="off" spellcheck="false">
+    </section>
+
+    <section class="f-sec">
+      <div class="f-row">
+        <label class="f-label" for="minKm">Łącznie tras, min.</label>
+        <output id="minKmOut" for="minKm">0 km</output>
+      </div>
+      <input type="range" id="minKm" min="0" max="20" step="1" value="0" aria-describedby="minKmOut">
+      <p class="hint">Skala rośnie szybciej przy dużych wartościach: 0–1000 km.</p>
+    </section>
+
+    <section class="f-sec">
+      <div class="f-row">
+        <h3>Udział tras, min.</h3>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="combine">
+        <span>Łącz zielone i niebieskie jako trasy łatwe</span>
+      </label>
+      <div id="mix"></div>
+      <p class="hint" id="mixHint"></p>
+    </section>
+
+    <section class="f-sec">
+      <div class="f-row">
+        <label class="f-label" for="minRating">Ocena narciarzy, min.</label>
+        <output id="minRatingOut" for="minRating">dowolna</output>
+      </div>
+      <input type="range" id="minRating" min="0" max="4.8" step="0.1" value="0">
+      <label class="switch">
+        <input type="checkbox" id="onlyCurated">
+        <span>Tylko oceny z opinii (bez szacunku z parametrów)</span>
+      </label>
+    </section>
+
+    <section class="f-sec">
+      <div class="f-row">
+        <h3>Państwa</h3>
+        <button type="button" class="link-btn" id="clearC">Wszystkie</button>
+      </div>
+      <div class="chips" id="countries" role="group" aria-label="Państwa"></div>
+    </section>
+
+    <details class="f-sec more">
+      <summary>Więcej filtrów</summary>
+      <div class="f-row">
+        <label class="f-label" for="minTop">Górna stacja, min.</label>
+        <output id="minTopOut" for="minTop">dowolna</output>
+      </div>
+      <input type="range" id="minTop" min="0" max="3500" step="100" value="0">
+      <div class="f-row">
+        <label class="f-label" for="minVert">Przewyższenie, min.</label>
+        <output id="minVertOut" for="minVert">dowolne</output>
+      </div>
+      <input type="range" id="minVert" min="0" max="2500" step="100" value="0">
+      <div class="f-row">
+        <label class="f-label" for="minLifts">Wyciągi, min.</label>
+        <output id="minLiftsOut" for="minLifts">dowolnie</output>
+      </div>
+      <input type="range" id="minLifts" min="0" max="100" step="5" value="0">
+      <label class="switch">
+        <input type="checkbox" id="hideSub">
+        <span>Ukryj ośrodki będące częścią większego systemu (np. Val Gardena w Dolomiti Superski)</span>
+      </label>
+    </details>
+  </aside>
+
+  <main class="results" id="main" tabindex="-1">
+    <div class="toolbar">
+      <button type="button" class="btn open-f" id="openF">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filtry <span class="badge" id="fCount" hidden></span>
+      </button>
+      <div class="seg" role="group" aria-label="Widok">
+        <button type="button" id="vGroup" aria-pressed="true">Według państw</button>
+        <button type="button" id="vFlat" aria-pressed="false">Jedna lista</button>
+      </div>
+      <label class="sortsel">
+        <span>Sortuj</span>
+        <select id="sort"></select>
+      </label>
+      <button type="button" class="icon-btn" id="dir" aria-label="Kierunek sortowania: malejąco" title="Odwróć kierunek">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </button>
+      <button type="button" class="btn ghost" id="copy">Kopiuj CSV</button>
+    </div>
+    <p class="active" id="active"></p>
+    <div id="out" class="out"><p class="empty">Wczytuję listę ośrodków…</p></div>
+
+    <section class="about">
+      <h2>Skąd są dane</h2>
+      <p><strong>Trasy i wyciągi</strong>: OpenSkiMap (dane OpenStreetMap), przeliczone dla każdego ośrodka. Długości to suma zmapowanych odcinków tras zjazdowych, więc mogą różnić się o kilka–kilkanaście procent od liczb w folderach ośrodków (te często liczą inaczej). Zielone = trasy dla początkujących, niebieskie = łatwe, czerwone = średnie, czarne = trudne i eksperckie. Trasy freeride nie wliczają się do sumy. Pominięto obiekty krótsze niż 2 km.</p>
+      <p><strong>Ocena narciarzy</strong> to szacunek w skali 1–5. Dla około 360 najpopularniejszych ośrodków bazuje na ogólnym obrazie opinii narciarzy z serwisów z recenzjami i forów. Pozostałe (oznaczone <span class="est">≈</span>) mają ocenę wyliczoną z parametrów, które w recenzjach najmocniej wpływają na zadowolenie: wielkości terenu, przewyższenia, wysokości (pewność śniegu), różnorodności tras i liczby wyciągów. To nie są oficjalne oceny żadnego serwisu.</p>
+      <p><strong>Mapa tras</strong> otwiera interaktywną mapę OpenSkiMap z każdą trasą i wyciągiem. <strong>Plan</strong> prowadzi do zbioru oficjalnych map ośrodka w skimap.org.</p>
+    </section>
+  </main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>

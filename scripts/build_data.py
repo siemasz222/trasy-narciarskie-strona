@@ -1,0 +1,141 @@
+"""Buduje public/resorts.json z danych OpenSkiMap (ski_areas.geojson).
+
+Użycie: python scripts/build_data.py <ski_areas.geojson> [ratings.json]
+"""
+import json, sys, math, re, os, unicodedata
+from shapely.geometry import shape, Point
+from shapely.strtree import STRtree
+
+EU = set("AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH UA GB GE TR AM".split())
+MIN_KM = 2.0
+# OpenSkiMap przypisuje państwo po pierwszym kraju, którego dotyka obszar; przy granicach bywa to błędne
+COUNTRY_FIX = [(r'cerna hora-pec', 'CZ'), (r'kaunertal', 'AT'), (r'^avoriaz', 'FR'), (r'nassfeld', 'AT'),
+               (r'hochficht', 'AT'), (r'kleinwalsertal', 'AT')]  # ośrodki z mniejszą łączną długością tras pomijamy (pojedyncze orczyki, ośle łączki)
+
+src = sys.argv[1]
+here = os.path.dirname(os.path.abspath(__file__))
+ratings_path = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, '..', 'data', 'ratings.json')
+curated = json.load(open(ratings_path, encoding='utf-8'))
+
+def norm(s):
+    s = s.lower().replace('ł', 'l').replace('ß', 'ss').replace('ı', 'i').replace('ð', 'd').replace('ø', 'o').replace('đ', 'd')
+    return ''.join(ch for ch in unicodedata.normalize('NFKD', s) if not unicodedata.combining(ch))
+
+d = json.load(open(src, encoding='utf-8'))
+items = []
+for f in d['features']:
+    p = f['properties']
+    if p.get('type') != 'skiArea' or p.get('status') not in ('operating', None):
+        continue
+    pl = p.get('places') or []
+    if not pl or pl[0]['iso3166_1Alpha2'] not in EU:
+        continue
+    cc = pl[0]['iso3166_1Alpha2']
+    nn0 = norm(p.get('name') or '')
+    cc = next((c2 for rx, c2 in COUNTRY_FIX if re.search(rx, nn0)), cc)
+    st = p.get('statistics') or {}
+    dh = ((st.get('runs') or {}).get('byActivity') or {}).get('downhill')
+    if not dh:
+        continue
+    bd = dh['byDifficulty']
+    L = lambda *ks: sum((bd.get(k) or {}).get('lengthInKm', 0) for k in ks)
+    g, b, r, k = L('novice'), L('easy'), L('intermediate'), L('advanced', 'expert', 'extreme')
+    fr = L('freeride')
+    tot = g + b + r + k
+    if tot < MIN_KM:
+        continue
+    lon, lat = (p.get('viewportHint') or {}).get('center') or [None, None]
+    geom = shape(f['geometry'])
+    if lon is None:
+        c = geom.centroid; lon, lat = c.x, c.y
+    if cc == 'RU' and lon > 60:  # tylko europejska część Rosji
+        continue
+    lifts = (st.get('lifts') or {}).get('byType') or {}
+    nl = sum(v.get('count', 0) for v in lifts.values())
+    hi = st.get('maxElevation'); lo = st.get('minElevation')
+    skimap = next((s['id'] for s in p.get('sources', []) if s['type'] == 'skimap.org'), None)
+    loc = pl[0]['localized'].get('en') or {}
+    items.append(dict(
+        id=p['id'], n=p['name'] or '(bez nazwy)', c=cc, rg=loc.get('region'),
+        g=round(g, 1), b=round(b, 1), r=round(r, 1), k=round(k, 1), fr=round(fr, 1), t=round(tot, 1),
+        l=nl, hi=round(hi) if hi else None, lo=round(lo) if lo else None,
+        w=(p.get('websites') or [None])[0], sm=skimap,
+        lat=round(lat, 5), lon=round(lon, 5), _geom=geom))
+
+# Duplikaty (ten sam ośrodek zapisany jako punkt i jako obszar): zostawiamy wpis z dłuższymi trasami
+items.sort(key=lambda x: -x['t'])
+kept = []
+for it in items:
+    if any(o['c'] == it['c'] and norm(o['n']) == norm(it['n']) and abs(o['lat'] - it['lat']) < 0.15
+           and abs(o['lon'] - it['lon']) < 0.2 for o in kept):
+        continue
+    kept.append(it)
+items = kept
+
+# Zawieranie: ośrodek wchodzący w skład większego systemu (np. Val Gardena w Dolomiti Superski)
+polys = [it for it in items if it['_geom'].geom_type != 'Point']
+tree = STRtree([it['_geom'] for it in polys])
+for it in items:
+    pt = Point(it['lon'], it['lat'])
+    best = None
+    for idx in tree.query(pt):
+        o = polys[idx]
+        if o is it or o['t'] <= it['t'] * 1.15:
+            continue
+        if o['_geom'].contains(pt) and (best is None or o['t'] < best['t']):
+            best = o
+    it['p'] = best['n'] if best else None
+
+LATIN = re.compile(r'[A-Za-zÀ-ɏ]')
+def clean_name(n):
+    """'Ծաղկաձոր..., Tsaghkadzor Ski resort' -> 'Tsaghkadzor Ski resort';
+    'Kronplatz - Plan de Corones, Kronplatz, Plan de Corones' -> 'Kronplatz - Plan de Corones'."""
+    parts = [x.strip() for x in n.split(', ') if x.strip()]
+    if len(parts) < 2 or any(x.count('(') != x.count(')') for x in parts):
+        return n
+    latin = lambda t: len(LATIN.findall(t)) >= len(re.sub(r'[\W\d_]', '', t)) * 0.6
+    if not latin(parts[0]):
+        lat = [x for x in parts if latin(x)]
+        return lat[0] if lat else parts[0]
+    first = norm(parts[0])
+    if all(all(w in first for w in norm(x).split()) for x in parts[1:]):
+        return parts[0]
+    return n
+
+def model_rating(it):
+    """Szacunek oceny dla ośrodków bez opinii w bazie kuratorskiej.
+    Opiera się na czynnikach, które w recenzjach narciarzy najsilniej korelują z oceną:
+    wielkość terenu, przewyższenie, wysokość (pewność śniegu), różnorodność tras, gęstość wyciągów."""
+    t = it['t']
+    vert = (it['hi'] or 0) - (it['lo'] or 0)
+    size = min(1.0, math.log10(1 + t) / math.log10(1 + 250))           # 0..1
+    vd = min(1.0, max(0, vert) / 1600)                                 # 0..1
+    alt = min(1.0, max(0, (it['hi'] or 0) - 600) / 2400)               # 0..1
+    shares = [it[x] / t for x in 'gbrk']
+    variety = 1 - sum(s * s for s in shares)                           # Gini-Simpson 0..0.75
+    variety = min(1.0, variety / 0.6)
+    lift_density = min(1.0, (it['l'] / max(t, 1)) * 2.5) if it['l'] else 0.3
+    score = 2.7 + 1.0 * size + 0.45 * vd + 0.35 * alt + 0.2 * variety + 0.1 * lift_density
+    return round(min(4.5, max(2.5, score)), 1)
+
+keys = [(re.compile(k['match'], re.I), k) for k in curated]
+for it in items:
+    nn = norm(it['n'])
+    hit = next((k for rx, k in keys if (not k.get('c') or k['c'] == it['c']) and rx.search(nn)), None)
+    if hit:
+        it['s'] = hit['rating']; it['sq'] = 1
+    else:
+        it['s'] = model_rating(it); it['sq'] = 0
+    del it['_geom']
+    cn = {'Bukowina': 'Bukovel'}.get(clean_name(it['n']), clean_name(it['n']))
+    if cn != it['n']:
+        it['a'], it['n'] = it['n'], cn
+    for kk in [kk for kk, v in it.items() if v is None]:
+        del it[kk]
+
+items.sort(key=lambda x: -x['t'])
+out = os.path.join(here, '..', 'public', 'resorts.json')
+with open(out, 'w', encoding='utf-8') as fh:  # jeden ośrodek na linię: czytelne diffy w git
+    fh.write('[\n' + ',\n'.join(json.dumps(i, ensure_ascii=False, separators=(',', ':')) for i in items) + '\n]\n')
+print(len(items), 'ośrodków,', sum(i['sq'] for i in items), 'z oceną kuratorską,',
+      sum(1 for i in items if i.get('p')), 'w ramach większych systemów ->', out)
