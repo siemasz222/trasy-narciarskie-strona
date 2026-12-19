@@ -25,7 +25,22 @@
   "sm": "2014",
   "map": "40139",
   "year": 2025,
-  "title": "Lindvallen (największa część Sälen)"
+  "title": "Lindvallen",
+  "label": "Lindvallen",
+  "extra": [
+   [
+    "Högfjället",
+    "40140"
+   ],
+   [
+    "Tandådalen",
+    "40141"
+   ],
+   [
+    "Hundfjället",
+    "40142"
+   ]
+  ]
  },
  "250cf0ceff7d437de3fef8dbfcde0a8e7f474d9a": {
   "name": "Lindvallen",

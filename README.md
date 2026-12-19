@@ -36,7 +36,7 @@ python3 scripts/fetch_skimaps.py /tmp/ski_areas.geojson   # najnowsze mapy panor
 python3 scripts/build_data.py /tmp/ski_areas.geojson
 ```
 
-Skrypt liczy kilometry tras według trudności (novice → zielone, easy → niebieskie, intermediate → czerwone, advanced/expert → czarne), wykrywa duplikaty i ośrodki leżące w obrębie większych systemów, a następnie zapisuje `public/resorts.json`. `fetch_skimaps.py` dla każdego ośrodka wybiera najnowszą mapę ze skimap.org i zapisuje ją w `data/skimaps.json`. Gdy nazwa się nie zgadza, link otwiera wyszukiwanie grafik zamiast mapy innego ośrodka. Mapy wybrane ręcznie (np. Ski amadé, Stubai, Cortina) są w `data/skimaps_overrides.json` i mają pierwszeństwo.
+Skrypt liczy kilometry tras według trudności (novice → zielone, easy → niebieskie, intermediate → czerwone, advanced/expert → czarne), wykrywa duplikaty i ośrodki leżące w obrębie większych systemów, a następnie zapisuje `public/resorts.json`. `fetch_skimaps.py` dla każdego ośrodka wybiera najnowszą mapę ze skimap.org i zapisuje ją w `data/skimaps.json`. Gdy nazwa się nie zgadza, link otwiera wyszukiwanie grafik zamiast mapy innego ośrodka. Gdy ośrodek nie ma powiązania ze skimap.org, skrypt szuka obszaru w pobliżu, a potem w wyszukiwarce skimap.org (z kontrolą kraju). Ośrodki z kilku części (np. Sälen) dostają mapę każdej części, a części większych systemów mapę całego systemu. Mapy wybrane ręcznie są w `data/skimaps_overrides.json` (konkretna mapa) i `data/skimaps_areas.json` (obszar skimap.org dla ośrodka) i mają pierwszeństwo.
 
 ## Oceny
 

@@ -107,6 +107,18 @@
 "title": "Etna",
 "year": 2026
 },
+"03afb38e0ea197ad18a15fb38a24df3725d8f0ad": {
+"map": "48773",
+"sm": "3785",
+"title": "Diemtigtal",
+"year": 2026
+},
+"03fcc0299c9030bf81bf077f9a94ee0b327040d9": {
+"map": "46796",
+"sm": "1974",
+"title": "Alp 2500",
+"year": 2026
+},
 "04363b99935eba601ebcb4260527765fd732ebd6": {
 "map": "37366",
 "sm": "12960",
@@ -197,6 +209,12 @@
 "title": "Davras",
 "year": 2026
 },
+"066c4b2d821452980329ab1a2fd4aee2d6251231": {
+"map": "36304",
+"sm": "1807",
+"title": "Vallnord",
+"year": 2025
+},
 "0677e3c38460714aee594640a22f2c90a0ae6c0a": {
 "map": "4094",
 "sm": "2617",
@@ -245,6 +263,12 @@
 "title": null,
 "year": 2019
 },
+"075db540453d13b0e660135085f40523940b95ba": {
+"map": "47834",
+"sm": "1079",
+"title": "Les 3 Vallées",
+"year": 2026
+},
 "076ac97cbe83353dbe1443b863343a1c5baf1f2b": {
 "map": "41527",
 "sm": "651",
@@ -274,6 +298,12 @@
 "sm": "3714",
 "title": "Château-d'Oex",
 "year": 2017
+},
+"080bbb67-eefb-5f1e-85ae-16a98bd55a52": {
+"map": "31950",
+"sm": "14490",
+"title": "Buchenberg",
+"year": 2024
 },
 "0818d73e7cba308b78e7a65cb46e01e96837334d": {
 "map": "40782",
@@ -321,6 +351,12 @@
 "map": "48110",
 "sm": "14477",
 "title": "Schwarzenlifte Eschach",
+"year": 2026
+},
+"097fee0cf52b5c5a295f4a2ca1af6e8b261e5da9": {
+"map": "49079",
+"sm": "987",
+"title": "Matterhorn",
 "year": 2026
 },
 "099f3a4d5f89bacff84e72e3e4f45d953fee8464": {
@@ -539,6 +575,12 @@
 "title": "Ebenalp",
 "year": 2024
 },
+"105256b07bfe18016de93fae85d0bf3061522be1": {
+"map": "46918",
+"sm": "2072",
+"title": "Macugnaga",
+"year": 2025
+},
 "106ff779bed3c65a2564741a2aedaba3689390d0": {
 "map": "41674",
 "sm": "19295",
@@ -647,6 +689,12 @@
 "title": "Szwajcaria Bałtowska",
 "year": 2026
 },
+"1336d370cbf1842863ce4e15bdeb29eb9c08ff9e": {
+"map": "50377",
+"sm": "1015",
+"title": "Savognin",
+"year": 2026
+},
 "135482104ba771c344b711ce9c334f15b626c99b": {
 "map": "47747",
 "sm": "2065",
@@ -658,6 +706,19 @@
 "sm": "17103",
 "title": "Corvatsch/Furtschellas",
 "year": 2024
+},
+"13d149d99871da1a68d9c327c075c67f7c5677d3": {
+"extra": [
+[
+"Роза Хутор",
+"29972"
+]
+],
+"label": "Альпика-Сервис",
+"map": "49842",
+"sm": "1947",
+"title": "Альпика-Сервис",
+"year": 2026
 },
 "13e89a4b35899c5870e686d3481b0c3f25892320": {
 "map": "48022",
@@ -719,6 +780,12 @@
 "title": "Rauris",
 "year": 2025
 },
+"15888d0ef4fcd1ea3f67698c9c31d44acae3542b": {
+"map": "22628",
+"sm": "14152",
+"title": "Bublava",
+"year": 2021
+},
 "15e9705d5eb24444f170c8d1d9c9073b5f04afb1": {
 "map": "46099",
 "sm": "731",
@@ -729,6 +796,12 @@
 "map": "43842",
 "sm": "4420",
 "title": "Watles",
+"year": 2024
+},
+"16766c0a18951eaee26a3bb22c6494ceb9d198de": {
+"map": "32077",
+"sm": "591",
+"title": "Hochkar",
 "year": 2024
 },
 "16e0d7a5d5ee1d5431ecb6604417fec0fd7affb6": {
@@ -766,6 +839,12 @@
 "sm": "5117",
 "title": "Ventasso Laghi",
 "year": 2024
+},
+"1790793f96495e1e26aec63418d518690762bcf8": {
+"map": "46115",
+"sm": "768",
+"title": "Les Entremonts",
+"year": 2025
 },
 "17a2aed27cfa6b593c5df9770900555623db6adf": {
 "map": "39655",
@@ -851,6 +930,12 @@
 "title": "Jochgrimm",
 "year": 2024
 },
+"1a132aee8f40c3ea1e676d4c270d212e1f991dc4": {
+"map": "34903",
+"sm": "878",
+"title": "Saint Lary-Soulan",
+"year": 2025
+},
 "1a45c9dbb61e41655ad73588902f20ec217d9e80": {
 "map": "47939",
 "sm": "14035",
@@ -862,6 +947,12 @@
 "sm": "4471",
 "title": "Lurisia - Monte Pigna",
 "year": 2024
+},
+"1aa091a3b95c9c32386a4ffc3f0f7330d8f8578f": {
+"map": "31490",
+"sm": "14692",
+"title": "Skilift Obermutten",
+"year": 2025
 },
 "1af113d4d3e28eb9228bfd145bd8f2abd76d139e": {
 "map": "43689",
@@ -886,6 +977,12 @@
 "sm": "1979",
 "title": "Aramón Cerler",
 "year": 2025
+},
+"1bba0722fca7212bd8f83bb2be93a17087299287": {
+"map": "45977",
+"sm": "631",
+"title": "Kaunertal",
+"year": 2026
 },
 "1bc7dc94a8074f040e021373363c0b95a9dbbd8d": {
 "map": "50686",
@@ -1001,6 +1098,31 @@
 "title": null,
 "year": 2015
 },
+"1f613ad2645c8582f1ed573c05ffde8c53ae8b71": {
+"extra": [
+[
+null,
+"14582"
+],
+[
+"Menzenschwand",
+"39618"
+],
+[
+"Feldberg",
+"31922"
+],
+[
+"Schauinsland",
+"43009"
+]
+],
+"label": "Muggenbrunn",
+"map": "31930",
+"sm": "4577",
+"title": "Muggenbrunn",
+"year": 2024
+},
 "1f678fc700860d86545a42e46a91f1bc1e2cb99c": {
 "map": "31056",
 "sm": "17816",
@@ -1073,6 +1195,12 @@
 "title": "Laajavuori",
 "year": 2026
 },
+"21def33c68a75c001d3342fc3e711e0f1e997637": {
+"map": "48148",
+"sm": "981",
+"title": "Kleinwalsertal / Oberstdorf",
+"year": 2026
+},
 "21eb7dd6ddaebb4b38293d171ded8ec34cd051f7": {
 "map": "16030",
 "sm": "14315",
@@ -1103,6 +1231,12 @@
 "title": "Schlick 2000",
 "year": 2024
 },
+"22addca845e0fd2d6edf8dd888edb38a5a14bc07": {
+"map": "48732",
+"sm": "986",
+"title": "Skiliftkarussell Winterberg",
+"year": 2026
+},
 "22b11fcce2846372ccbaafebb23f9038e105b3e5": {
 "map": "47291",
 "sm": "3116",
@@ -1120,6 +1254,12 @@
 "sm": "2479",
 "title": "Chamois",
 "year": 2014
+},
+"23365b5cea5dad5b58d9ffc5506ff573f96cb70b": {
+"map": "47834",
+"sm": "1079",
+"title": "Les 3 Vallées",
+"year": 2026
 },
 "239029707dd273883c3c504cc7d84ebcfb201631": {
 "map": "7632",
@@ -1139,6 +1279,12 @@
 "title": "Krasiya - КРАСИЯ",
 "year": 2020
 },
+"23c1a9b146ff58421d4b6432b5378d29cbebc621": {
+"map": "41601",
+"sm": "621",
+"title": "Lachtal",
+"year": 2025
+},
 "24067706846ece5b2d1bd5041e16746cb329951d": {
 "map": "34765",
 "sm": "13534",
@@ -1149,6 +1295,12 @@
 "map": "23583",
 "sm": "14562",
 "title": "Riihivuori",
+"year": 2022
+},
+"240c7e43ad56fac07b4bfcba01023cb5796fc372": {
+"map": "39816",
+"sm": "12928",
+"title": "Salla",
 "year": 2022
 },
 "2443e6d5755d0c52af63db1476e83f4f6dee52ac": {
@@ -1181,6 +1333,12 @@
 "title": "Sinaia",
 "year": 2023
 },
+"24ab41e1438aff639aa8ef5ad91c3e187e2f8585": {
+"map": "49631",
+"sm": "1857",
+"title": "Trysil",
+"year": 2026
+},
 "24db8df994d93f7726a7cdc5a3361604c1b7bc68": {
 "map": "48398",
 "sm": "16610",
@@ -1199,6 +1357,12 @@
 "title": "Dalvík",
 "year": 2023
 },
+"24f59b1d-f55c-571f-99fc-2a64bcd29dd8": {
+"map": "49724",
+"sm": "2078",
+"title": "Monte Cimone",
+"year": 2026
+},
 "24f59dc2213e299c317658baf182d6660df5ef42": {
 "map": "33021",
 "sm": "14433",
@@ -1210,6 +1374,12 @@
 "sm": "14343",
 "title": "Jolster",
 "year": 2021
+},
+"250cf0ceff7d437de3fef8dbfcde0a8e7f474d9a": {
+"map": "40139",
+"sm": "2014",
+"title": "Lindvallen/​Högfjället",
+"year": 2025
 },
 "2511accbf1fb9e9c658f2e7d45baf9894e97fa99": {
 "map": "32627",
@@ -1295,6 +1465,12 @@
 "title": "Ratzi",
 "year": 2017
 },
+"27a930db3d838e9aa8ce0d4da3ada523dd4ce740": {
+"map": "48148",
+"sm": "981",
+"title": "Kleinwalsertal / Oberstdorf",
+"year": 2026
+},
 "27c943529e7f72139a749bd67b1a0b621a66840f": {
 "map": "27698",
 "sm": "3828",
@@ -1355,6 +1531,12 @@
 "title": "Oppdal",
 "year": 2026
 },
+"29248afecbb89253d31145bb08025956c1bfb71a": {
+"map": "41514",
+"sm": "627",
+"title": "Ski Arlberg",
+"year": 2025
+},
 "293ceddf2ced898a483558519740f4f0dee9225f": {
 "map": "49440",
 "sm": "685",
@@ -1365,6 +1547,12 @@
 "map": "49929",
 "sm": "4835",
 "title": "Les Paccots",
+"year": 2024
+},
+"295243daa73cd4e67622e770a9eaa5c18a2d6358": {
+"map": "35036",
+"sm": "2614",
+"title": "Buscat / Băișoara",
 "year": 2024
 },
 "2978620ae32b4b09d3fe9e8926fe27a04204701e": {
@@ -1379,11 +1567,23 @@
 "title": "Benecko",
 "year": 2019
 },
+"299e9ea8bd0f034033dc3ee0f97d0b8edb71e072": {
+"map": "34363",
+"sm": "4458",
+"title": "Ussita - Frontignano",
+"year": 2024
+},
 "29a21c611a7eb93baa974e66092665b94c508427": {
 "map": "21189",
 "sm": "2481",
 "title": "Val Gerola",
 "year": 2017
+},
+"29b30f99e12f6399919a7bbd34ab3ad948bf6ede": {
+"map": "47436",
+"sm": "2073",
+"title": "Madonna di Campiglio / Folgarida-Marilleva / Pinzolo",
+"year": 2026
 },
 "29f3c8064a8a521656127c68e52b3b7ec31e5f9a": {
 "map": "22021",
@@ -1487,6 +1687,12 @@
 "title": "Heumöserlift",
 "year": 2024
 },
+"2cbe407409b5340a8a35266314043918b4f7526f": {
+"map": "50377",
+"sm": "1015",
+"title": "Savognin",
+"year": 2026
+},
 "2cdca111b19e861f629c0ddf652016a48e9a2a26": {
 "map": "34390",
 "sm": "4203",
@@ -1498,6 +1704,12 @@
 "sm": "2124",
 "title": "Skálafell",
 "year": 2021
+},
+"2d05530b7aa5658d531c06a0d6db9fb749b208bd": {
+"map": "47747",
+"sm": "2065",
+"title": "Cortina d'Ampezzo",
+"year": 2025
 },
 "2d308f2b6ddfb603c6b111dc262101d85561bd5e": {
 "map": "31928",
@@ -1600,6 +1812,12 @@
 "sm": "12314",
 "title": "Werfenweng",
 "year": 2026
+},
+"2ffef07b31c2da268f4cedbbac676de9fc5e6f8d": {
+"map": "11518",
+"sm": "5401",
+"title": null,
+"year": 1995
 },
 "303fa1bee41d54b4efd2f4699b3f7fcd31819e5d": {
 "map": "47619",
@@ -1739,6 +1957,12 @@
 "title": "Präbichl/Vordernberg",
 "year": 2024
 },
+"35a6ed0e1f5424feddcbc15b62e84b1b97f07624": {
+"map": "43807",
+"sm": "2096",
+"title": "Via Lattea - Montgenèvre",
+"year": 2026
+},
 "35f2773d2b582e0fae33444d7f1964d9c95766ec": {
 "map": "48177",
 "sm": "14569",
@@ -1757,10 +1981,22 @@
 "title": "Kals - GG Resorts Kals-Matrei",
 "year": 2025
 },
+"36ad81f41071f89cb8f2dda631b35cf5bcd71bc5": {
+"map": "47747",
+"sm": "2065",
+"title": "Cortina d'Ampezzo",
+"year": 2025
+},
 "36bc358d431cb7fd632426431496f57bdda76df9": {
 "map": "46865",
 "sm": "2727",
 "title": "Schetteregg",
+"year": 2026
+},
+"36caeeb99dd1cc8a496f145ee01dbaeb1635545b": {
+"map": "48148",
+"sm": "981",
+"title": "Kleinwalsertal / Oberstdorf",
 "year": 2026
 },
 "36da32b0d64a237aaef78a50ac4ec789c3b89477": {
@@ -1786,6 +2022,12 @@
 "sm": "4187",
 "title": "Jaunpass",
 "year": 2025
+},
+"37d45663d79ce1f32acb7ac14362de6210de3bbb": {
+"map": "46150",
+"sm": "840",
+"title": "Domaine de Balme",
+"year": 2026
 },
 "37ee9c6ba5b44864ba844f804938a8b815f8b717": {
 "map": "49344",
@@ -1853,6 +2095,12 @@
 "title": "Messila",
 "year": 2024
 },
+"3a47b82d85b0253cfe4ee7f14743d03076a7c32a": {
+"map": "43104",
+"sm": "993",
+"title": "Saastal",
+"year": 2025
+},
 "3a7825318074a6cf80651dc5d976e66241982c9a": {
 "map": "30055",
 "sm": "4670",
@@ -1870,6 +2118,12 @@
 "sm": "2728",
 "title": "Sonnenkopf",
 "year": 2025
+},
+"3ab7375c4734163405f0f77a7c5a6afdfd600b73": {
+"map": "47834",
+"sm": "1079",
+"title": "Les 3 Vallées",
+"year": 2026
 },
 "3ac13a2774ea4e6a954a62bf2177d1fb484e194b": {
 "map": "33126",
@@ -1973,6 +2227,12 @@
 "title": "Świeradów Zdrój",
 "year": 2026
 },
+"3d906e9e3cf61468cda79bf77bc9126ef4ef2321": {
+"map": "41397",
+"sm": "14607",
+"title": "Ravna planina, Pale",
+"year": 2025
+},
 "3e20f766fc2ce57abce32da939e53839491fb1ad": {
 "map": "16800",
 "sm": "4494",
@@ -2025,6 +2285,18 @@
 "map": "49759",
 "sm": "2478",
 "title": "Valchiavenna",
+"year": 2026
+},
+"403c8d67ddd348bfa3f7d02c6c21163479964926": {
+"map": "49368",
+"sm": "1009",
+"title": "Davos-Klosters",
+"year": 2026
+},
+"4061fa811727fdb41a320ed9b89bc1516574fbcd": {
+"map": "49645",
+"sm": "1986",
+"title": "Alto Campoo",
 "year": 2026
 },
 "412da978bd725beea63f221bf17bcdabbbff7939": {
@@ -2213,11 +2485,23 @@
 "title": "Les Brasses",
 "year": 2026
 },
+"45c1ed53a5c947daeb9df201306473ac8b059788": {
+"map": "46198",
+"sm": "857",
+"title": "Espace Cambre d'Aze",
+"year": 2026
+},
 "45d0f9aea9eb43a1fa74bbeb6b57c613b09a8f82": {
 "map": "33154",
 "sm": "1988",
 "title": "Valgrande-Pajares",
 "year": 2024
+},
+"460ec79a25db5d4f4d274a2fbeb274810a25a490": {
+"map": "34394",
+"sm": "2089",
+"title": "Prato Nevoso - Frabosa - Artesina",
+"year": 2023
 },
 "46148538bc746b16fb6cfe32916026c23e16d738": {
 "map": "46929",
@@ -2272,6 +2556,12 @@
 "sm": "16120",
 "title": "Rejdice",
 "year": 2021
+},
+"47343ef37690e3cf7819878f17502e18490560cb": {
+"map": "30702",
+"sm": "1186",
+"title": "Bakuriani",
+"year": 2024
 },
 "474d15f1961aea8938dc62bcd90ef80838189912": {
 "map": "49892",
@@ -2549,6 +2839,12 @@
 "title": "Jaun",
 "year": 2024
 },
+"4ec7517ac64d334bd8902b5f795510ff1cfab932": {
+"map": "32658",
+"sm": "18223",
+"title": "Heumöserlift",
+"year": 2024
+},
 "4edcd52d7911f4845f13e55a657f96f1c5257d86": {
 "map": "14576",
 "sm": "13556",
@@ -2597,6 +2893,12 @@
 "title": null,
 "year": 2018
 },
+"50fde6201d44abc28b7fb507385622ce82d763f3": {
+"map": "38257",
+"sm": "18247",
+"title": "Kronberg",
+"year": 2025
+},
 "516bab490035b2ec5b8cf843a4c2929e4028642d": {
 "map": "30514",
 "sm": "1813",
@@ -2620,6 +2922,12 @@
 "sm": "14549",
 "title": null,
 "year": 2006
+},
+"52277e01edf68d8aacf785f76f486b8ebd4aa56d": {
+"map": "47656",
+"sm": "793",
+"title": "Saint-François-Longchamp / Valmorel",
+"year": 2026
 },
 "5249651128dbc9cd483aa1d30a3a6891e9dceb76": {
 "map": "15361",
@@ -2669,6 +2977,12 @@
 "title": "Saariselka",
 "year": 2025
 },
+"53445ea8881d49f189ffc1df25003e7fbc082ce5": {
+"map": "15947",
+"sm": "2012",
+"title": "Hovfjället",
+"year": 2019
+},
 "534530805814dea3640ab85f879f4d122fec8aac": {
 "map": "45232",
 "sm": "670",
@@ -2698,6 +3012,35 @@
 "sm": "14226",
 "title": "Roháče - Spálená",
 "year": 2024
+},
+"53a8bb068ae7f82160a4c6e2df63ee3a724b62dd": {
+"extra": [
+[
+"Snow Space Salzburg",
+"30063"
+],
+[
+"Hochkönig",
+"31168"
+],
+[
+"Ramsau am Dachstein / Dachstein Gletscher / Rittisberg",
+"50420"
+],
+[
+"Filzmoos",
+"40938"
+],
+[
+"Buchberg - Goldegg",
+"25595"
+]
+],
+"label": "Ski Gastein",
+"map": "45953",
+"sm": "597",
+"title": "Ski Gastein",
+"year": 2026
 },
 "53f4b6a165702d6bc2c202bec6d35df2edcc2f62": {
 "map": "16075",
@@ -2729,6 +3072,12 @@
 "title": "Dachstein West",
 "year": 2026
 },
+"54cbebf7-8cb6-5db5-be9b-54490ce3c922": {
+"map": "38351",
+"sm": "1956",
+"title": "Starý Smokovec",
+"year": 2023
+},
 "5555921b8c5f05339b61e805ae079312892f4f16": {
 "map": "34527",
 "sm": "4468",
@@ -2757,6 +3106,19 @@
 "map": "43842",
 "sm": "2284",
 "title": "Pfelders",
+"year": 2024
+},
+"56ced770e47a5aac3bdafb41d79e72cee854d586": {
+"extra": [
+[
+"San Vito di Cadore",
+"30158"
+]
+],
+"label": "Misurina",
+"map": "34152",
+"sm": "4484",
+"title": "Misurina",
 "year": 2024
 },
 "56e0ec7dcc0d6d29f5fc11779075ee1132b8b009": {
@@ -2866,6 +3228,12 @@
 "sm": "13548",
 "title": "Simmelsberg",
 "year": 2018
+},
+"59d4e1dfdffd83d31578d19a47f3af38fb7f1e3e": {
+"map": "39560",
+"sm": "3708",
+"title": "Sainte-Croix/Les Rasses",
+"year": 2024
 },
 "59daf3cc15cc3c231203bce41e59f1258093568a": {
 "map": "49917",
@@ -3035,6 +3403,12 @@
 "title": "Plateau de Retord",
 "year": 2026
 },
+"5fc67ab8ef1154d50e4e174ac5fcf65592438a69": {
+"map": "9089",
+"sm": "2034",
+"title": null,
+"year": 2000
+},
 "5ffd86e2374dc98261a846de36bfc510ab758dfc": {
 "map": "47649",
 "sm": "4209",
@@ -3053,11 +3427,38 @@
 "title": "Pamporovo",
 "year": 2023
 },
+"60ae6a4bd373c7647711eb17afff52e8ade2ac05": {
+"map": "47588",
+"sm": "1005",
+"title": "Engelberg",
+"year": 2026
+},
 "60b6c3587cb9094ca8bdb03ce188a1b150e168c6": {
 "map": "31096",
 "sm": "3728",
 "title": "Tschappina Heinzenberg",
 "year": 2020
+},
+"60bf2e0677cb20240633a22d4f82730130629872": {
+"extra": [
+[
+"Schlick 2000",
+"30626"
+],
+[
+"11ER Lifte",
+"29141"
+],
+[
+"Stubaier Gletscher",
+"46692"
+]
+],
+"label": "Serlesbahnen Mieders",
+"map": "50714",
+"sm": "17180",
+"title": "Serlesbahnen Mieders",
+"year": 2026
 },
 "611c5f306d193965d569b1d45fd531b4b4a6e14b": {
 "map": "49516",
@@ -3077,11 +3478,23 @@
 "title": "Stryn",
 "year": 2021
 },
+"6188b040922df2ed99ef3762659adf5cb67149b0": {
+"map": "46904",
+"sm": "2060",
+"title": "Campo Felice - Rocca di Cambio",
+"year": 2026
+},
 "61eece1b3e857b9bc291c9e00cc8112b352beb90": {
 "map": "34038",
 "sm": "1937",
 "title": "Охта-Парк",
 "year": 2023
+},
+"636c4d1947c51ee23af41624b0e4ef5d22f2f0ea": {
+"map": "36394",
+"sm": "17207",
+"title": "Grindelwald First",
+"year": 2025
 },
 "638d54f591d510c91bddc8babe0e355551479b19": {
 "map": "25781",
@@ -3185,6 +3598,12 @@
 "title": "Glungezer (Tulfes)",
 "year": 2025
 },
+"66e672470add74c3e6a2bd8d4c1bb07cc4721728": {
+"map": "41514",
+"sm": "627",
+"title": "Ski Arlberg",
+"year": 2025
+},
 "6706227f52c321acb67f28aea019d52a65fdbeb0": {
 "map": "48760",
 "sm": "1000",
@@ -3257,6 +3676,12 @@
 "title": "Arette-La Pierre St. Martin",
 "year": 2024
 },
+"69931ad5166c6a605bdbc8cb48fde87b78117576": {
+"map": "44169",
+"sm": "12306",
+"title": "Hochzillertal-Hochfügen",
+"year": 2026
+},
 "69b1e3b095418695c76caa6b2d9c093b55fe969a": {
 "map": "15725",
 "sm": "14164",
@@ -3298,6 +3723,25 @@
 "sm": "17807",
 "title": null,
 "year": 2024
+},
+"6ba2dc0dcd1457fd7014eb8e6e3c0cf21a1e3704": {
+"extra": [
+[
+"Lindvallen/​Högfjället",
+"40139"
+]
+],
+"label": "Tandådalen/Hundfjället",
+"map": "40141",
+"sm": "2027",
+"title": "Tandådalen/Hundfjället",
+"year": 2025
+},
+"6bce0c5b4378d80172a8f1e44252244e65530be2": {
+"map": "47436",
+"sm": "2073",
+"title": "Madonna di Campiglio / Folgarida-Marilleva / Pinzolo",
+"year": 2026
 },
 "6bf3bc3c072614f9516e18f26c1ad951ad140f3f": {
 "map": "31789",
@@ -3473,6 +3917,12 @@
 "title": "Евразия (Euroasia)",
 "year": 2021
 },
+"6ff3d800655f463f2ea8d24980630b01000c8c49": {
+"map": "41420",
+"sm": "1832",
+"title": "Levi",
+"year": 2025
+},
 "6ff57b9fc9073c238cb59e44b5b24b6b0aba269d": {
 "map": "49888",
 "sm": "4261",
@@ -3503,11 +3953,23 @@
 "title": "Гора Ежовая",
 "year": 2022
 },
+"7036b9fe238261d7e99de4b4c318a6221e80a537": {
+"map": "47607",
+"sm": "5140",
+"title": "Le Reposoir",
+"year": 2026
+},
 "708bda2b9bf13cc00fe05c8cfc43518a94aafdbe": {
 "map": "28690",
 "sm": "16128",
 "title": "Malenovice",
 "year": 2023
+},
+"7090b53f143db22fb28d1a39b3c4dd80363e682a": {
+"map": "33052",
+"sm": "18295",
+"title": "Seeberg Seewisen (Turnau)",
+"year": 2022
 },
 "70a53f98c72e7076084008d5099fad2743b711ef": {
 "map": "11128",
@@ -3587,6 +4049,12 @@
 "title": "Imbergbahn (Steibis)",
 "year": 2025
 },
+"71c073dc36516a01f114c98708db04e208feafd1": {
+"map": "30063",
+"sm": "612",
+"title": "Snow Space Salzburg",
+"year": 2024
+},
 "71cf9958c639247ae6cac4a3bec2eb9137937e60": {
 "map": "31578",
 "sm": "17936",
@@ -3628,6 +4096,12 @@
 "sm": "12596",
 "title": "Małe Ciche",
 "year": 2020
+},
+"7277bf74f039a04436b31319dea2f6d3ee519172": {
+"map": "38835",
+"sm": "3788",
+"title": "Gantrisch",
+"year": 2025
 },
 "729325c8f4c2fc43ce10e54f63a079089116196b": {
 "map": "23026",
@@ -3695,6 +4169,12 @@
 "title": "Bánkút síklub",
 "year": 2023
 },
+"73f95ebc-4d63-53ef-ad40-a5b06f53808a": {
+"map": "46921",
+"sm": "2075",
+"title": "Monte Amiata",
+"year": 2026
+},
 "740e90b5fa286df0e669e3b548dc98ab4633bc76": {
 "map": "41998",
 "sm": "14185",
@@ -3731,6 +4211,12 @@
 "title": "Turracher Höhe",
 "year": 2026
 },
+"7512fc8f0f012bbc88e7e68cb48fdf60b8053429": {
+"map": "48760",
+"sm": "1000",
+"title": "Gstaad Mountain Rides",
+"year": 2026
+},
 "752b2fef101084a85bf2049a0b88c8428407f298": {
 "map": "35033",
 "sm": "1875",
@@ -3749,6 +4235,19 @@
 "title": "Eriz",
 "year": 2024
 },
+"7617186c8f3c9ee816ec5a24285942c23d0579d4": {
+"extra": [
+[
+"Ždiar - Deny",
+"48834"
+]
+],
+"label": "Bachledka",
+"map": "47999",
+"sm": "14256",
+"title": "Bachledka",
+"year": 2026
+},
 "762b89da8079d90c4380d4485562dd313605bc5a": {
 "map": "32110",
 "sm": "4450",
@@ -3760,6 +4259,12 @@
 "sm": "1919",
 "title": "Semenic",
 "year": 2019
+},
+"766a9546cbf8003f6293803277f6b9940490a50c": {
+"map": "37725",
+"sm": "3725",
+"title": "Amden",
+"year": 2025
 },
 "7671147d78933eab52cb426f7b13a3246ac334b2": {
 "map": "34392",
@@ -3893,6 +4398,12 @@
 "title": "Kötschach-Mauthen",
 "year": 2025
 },
+"7a42f72190d06f8d408c53508e7a21576cd32e2d": {
+"map": "32846",
+"sm": "2710",
+"title": "Hochhäderich Alpenarena",
+"year": 2024
+},
 "7a94010a711896ce4a3187bea91b462aa3191780": {
 "map": "42255",
 "sm": "19362",
@@ -3903,6 +4414,12 @@
 "map": "42063",
 "sm": "3143",
 "title": "Tarvisio",
+"year": 2025
+},
+"7b744a5c7f2824af2b0b614555f5cd06eddb90af": {
+"map": "43104",
+"sm": "993",
+"title": "Saastal",
 "year": 2025
 },
 "7bbe4370de755694437795af4d89234c73ed73d4": {
@@ -4007,10 +4524,28 @@
 "title": "Tandådalen/Hundfjället",
 "year": 2025
 },
+"7f293fdd1091ea96836de3d9f9772056587e5b60": {
+"map": "42658",
+"sm": "931",
+"title": "Les Rousses",
+"year": 2025
+},
 "7f751dfebffc7eddaf3655f964dbe273d9c25835": {
 "map": "34203",
 "sm": "1950",
 "title": "Золотая Долина",
+"year": 2025
+},
+"7f9cb5d62a394e9ef3f71449dc88ca24ef4b5e2a": {
+"map": "11193",
+"sm": "4488",
+"title": "Scanno",
+"year": 2014
+},
+"7fda1758b582daf60bb505e31bc3b7d5e4ce009b": {
+"map": "46694",
+"sm": "992",
+"title": "Val d'Anniviers",
 "year": 2025
 },
 "7fe85ba44070dd4fa6803515587c7acb285f5151": {
@@ -4018,6 +4553,12 @@
 "sm": "18469",
 "title": "Stâna de Vale",
 "year": 2022
+},
+"80242516bc3deb8d5ba853079eed7f3d3f418f00": {
+"map": "47834",
+"sm": "1079",
+"title": "Les 3 Vallées",
+"year": 2026
 },
 "808a29cc985bed7129079ff09f058237fa602ae8": {
 "map": "39109",
@@ -4115,6 +4656,12 @@
 "title": "Lemonsjo Alpinsenter",
 "year": 2021
 },
+"82939fab28fc47fd580a4c3c9125b013d28717fe": {
+"map": "47560",
+"sm": "4573",
+"title": "Todtnauberg",
+"year": 2026
+},
 "82a0812ebad8ad4f78cd5d850dc5cc456370c88f": {
 "map": "25470",
 "sm": "1823",
@@ -4125,6 +4672,12 @@
 "map": "49883",
 "sm": "4217",
 "title": "Santa Caterina Valfurva",
+"year": 2026
+},
+"832501429324467c9e75359846177def5f5208e5": {
+"map": "47844",
+"sm": "2700",
+"title": "Damüls-Mellau",
 "year": 2026
 },
 "834f9604484c697de27d33b23224b5a4bef46f1e": {
@@ -4144,6 +4697,12 @@
 "sm": "14567",
 "title": "Tyin-Filefjell",
 "year": 2024
+},
+"83d8a114e6644d948ee9aa0cb376fd71b277d378": {
+"map": "27030",
+"sm": "18444",
+"title": "Achenkirch Sonnberglifte",
+"year": 1985
 },
 "83e87ebe8a1f1de9592841d5a224edcb53916952": {
 "map": "27699",
@@ -4179,6 +4738,12 @@
 "map": "34525",
 "sm": "2077",
 "title": "Montecampione",
+"year": 2024
+},
+"8556f7c962b73f8cca10ac4ef41b9e40a5d5ae23": {
+"map": "31795",
+"sm": "993",
+"title": "Saastal",
 "year": 2024
 },
 "855727cb379bd3c8ce0bff6e60dababc7fa51053": {
@@ -4227,6 +4792,12 @@
 "map": "47548",
 "sm": "4485",
 "title": "Campocatino",
+"year": 2020
+},
+"864c0e04218bbd3cb1017d671a620cb0e5a81c2b": {
+"map": "21238",
+"sm": "3140",
+"title": "Passo Brocon",
 "year": 2020
 },
 "86bcf2b373dc8f9f43326bebbcb4b5207eaaead4": {
@@ -4283,6 +4854,12 @@
 "title": "Dobrinishte",
 "year": 2019
 },
+"882b24fcf0e5d062c513a00cf717a49bf23c9965": {
+"map": "22273",
+"sm": "2010",
+"title": "Hemavan",
+"year": 2021
+},
 "8864d970d17b89a2c072dccb0d8ff2a55147ae54": {
 "map": "48628",
 "sm": "14677",
@@ -4307,6 +4884,12 @@
 "title": "Kleinwalsertal / Oberstdorf",
 "year": 2026
 },
+"8a63343a3b61d2fd5cafa8525e017c62d3bfdece": {
+"map": "39404",
+"sm": "19147",
+"title": null,
+"year": 2025
+},
 "8a6c3e7a08037c2bb3faf46b984bfa87ddde5b27": {
 "map": "32788",
 "sm": "14350",
@@ -4323,6 +4906,12 @@
 "map": "49471",
 "sm": "855",
 "title": "Cauterets",
+"year": 2026
+},
+"8ab6f8a4372774042033a0721b21c2fbb8df2c9c": {
+"map": "49485",
+"sm": "4389",
+"title": "Abondance",
 "year": 2026
 },
 "8af93a64c41b59fca4705d30c106ef29fb24e042": {
@@ -4354,6 +4943,12 @@
 "sm": "4421",
 "title": "Schöneben - Haideralm",
 "year": 2024
+},
+"8bb290b2b2e6a40a08840a6d10edd1843d8c78de": {
+"map": "44882",
+"sm": "12473",
+"title": "Železná Ruda",
+"year": 2025
 },
 "8bc747789f707f0342b2f046100b2a3b15b99d9a": {
 "map": "30339",
@@ -4469,6 +5064,18 @@
 "title": "Nauders",
 "year": 2025
 },
+"8ebbe708c3f7b24aac9cd9d3293dc3b53d405f92": {
+"map": "45953",
+"sm": "597",
+"title": "Ski Gastein",
+"year": 2026
+},
+"8ed77005f27348ef87ec0e622cd67eaf2692d5a4": {
+"map": "32064",
+"sm": "583",
+"title": "Innerkrems",
+"year": 2024
+},
 "8ed780a048377fa824a6473c49bb2552a9472e12": {
 "map": "43089",
 "sm": "707",
@@ -4497,6 +5104,12 @@
 "map": "37720",
 "sm": "4230",
 "title": "Vigo di Fassa - Pera - Ciampedie",
+"year": 2025
+},
+"90012468db553ab22f972280531633ec1ca8a948": {
+"map": "45980",
+"sm": "633",
+"title": "Lienz",
 "year": 2025
 },
 "909c929f27f561c88333b30236655357d8b91d21": {
@@ -4595,6 +5208,12 @@
 "title": "Matthias-Schmidt-Berg",
 "year": 2024
 },
+"946bd0ecf988b2e103bf4adbd39dce81665b0624": {
+"map": "50118",
+"sm": "2968",
+"title": "Rigi",
+"year": 2026
+},
 "94a0f07cbc6591aa34fe575a16264667d2821934": {
 "map": "50022",
 "sm": "646",
@@ -4667,6 +5286,12 @@
 "title": "Hoch-Ybrig",
 "year": 2025
 },
+"96f96948c612f42736d58a6f611ca1e3a35648cb": {
+"map": "49480",
+"sm": "988",
+"title": "Les Portes du Soleil",
+"year": 2026
+},
 "9770f4b343a8cbb6ba0ca2595230c09d1db115e8": {
 "map": "31334",
 "sm": "999",
@@ -4678,6 +5303,12 @@
 "sm": "14594",
 "title": "Slavske - Zahar Berkut",
 "year": 2020
+},
+"97a14cedc5b0e781e9bd9857df1426b9376c7462": {
+"map": "26004",
+"sm": "14929",
+"title": "Megève Véry",
+"year": 1968
 },
 "97e9df8fc8d999cf9e62628866e49af00598fba0": {
 "map": "47588",
@@ -4701,6 +5332,12 @@
 "map": "47455",
 "sm": "4300",
 "title": "Ochsenkopf",
+"year": 2026
+},
+"989d5aae8c00edda3ff072decccdba8c17251be0": {
+"map": "47227",
+"sm": "1014",
+"title": "Andermatt + Sedrun + Disentis",
 "year": 2026
 },
 "98c30b097659e6ac54de536da05bb775c7c6c526": {
@@ -4764,10 +5401,10 @@
 "year": 2024
 },
 "9b2093b6f51e5451ed93006189f00a937cefc2c6": {
-"map": "37720",
-"sm": "2061",
-"title": "Val di Fassa - Canazei",
-"year": 2025
+"map": "48991",
+"sm": "4231",
+"title": "Pozza di Fassa - Buffaure",
+"year": 2026
 },
 "9b2e119addfc0afa49b11fa80970374732521abb": {
 "map": "44999",
@@ -4811,6 +5448,12 @@
 "title": "La Clusaz / Manigod",
 "year": 2025
 },
+"9cc1615c249cfe3cbf395aa4857f1c91f750ab2c": {
+"map": "50118",
+"sm": "2968",
+"title": "Rigi",
+"year": 2026
+},
 "9d0b2c5e0fcac9deba9c727a834cac4b43a5d2c9": {
 "map": "49444",
 "sm": "693",
@@ -4822,6 +5465,18 @@
 "sm": "6116",
 "title": "Новинки (Novinki)",
 "year": 2015
+},
+"9d79e5920594df28c0b7622a17041a3c9bad89aa": {
+"map": "31879",
+"sm": "994",
+"title": "Leysin",
+"year": 2024
+},
+"9e00e72809ffc15563763518cdab85c73f9eccfa": {
+"map": "33153",
+"sm": "1989",
+"title": "San Isidro",
+"year": 2025
 },
 "9e5e96e84cf42e0b3f8cc21f938ffe3ce5239fc9": {
 "map": "43976",
@@ -4882,6 +5537,12 @@
 "sm": "13542",
 "title": "Kreuzberg",
 "year": 2024
+},
+"a00459ece894425bfa699cada452e149ce22f7f1": {
+"map": "15427",
+"sm": "2038",
+"title": "Sarıkamış",
+"year": 2019
 },
 "a005d05d07127924ceabfd883cef8041c3432356": {
 "map": "43217",
@@ -4985,11 +5646,23 @@
 "title": "Ovronnaz",
 "year": 2023
 },
+"a2e86393f511a6d3f79885631d2bce3dda17f484": {
+"map": "28938",
+"sm": "12745",
+"title": "Borsec",
+"year": 2023
+},
 "a2f9671181ef85b1249d05539a016a62b30a50d7": {
 "map": "32519",
 "sm": "2623",
 "title": "Parâng",
 "year": 2019
+},
+"a2fed1f3149f7c9e4f9ccaac4b8e29f0bfccd632": {
+"map": "41928",
+"sm": "868",
+"title": "Les Angles",
+"year": 2025
 },
 "a31ce92fc6adcf1aaa1cf1677a650cc9040aa9b1": {
 "map": "48550",
@@ -5026,6 +5699,12 @@
 "sm": "1814",
 "title": "Bjelasnica",
 "year": 2025
+},
+"a4ab6152ad856758bbac95daa5cf3fdd077aea0f": {
+"map": "48148",
+"sm": "981",
+"title": "Kleinwalsertal / Oberstdorf",
+"year": 2026
 },
 "a52b30a524e35adb64e78425a0a8e62dad0f0006": {
 "map": "34765",
@@ -5093,6 +5772,12 @@
 "title": "Tignes – Val d’Isère",
 "year": 2026
 },
+"a710407367bee5d3a51e5dec4c2c6acc0ea5e432": {
+"map": "35820",
+"sm": "2568",
+"title": "Pitztaler Gletscher / Rifflsee",
+"year": 2025
+},
 "a73915aea3f13e82e57ea7fdd357654697af7ded": {
 "map": "47125",
 "sm": "2387",
@@ -5117,6 +5802,12 @@
 "title": "Golte",
 "year": 2024
 },
+"a82f34f376325886d7e9645f44a5f0e20084e78f": {
+"map": "43807",
+"sm": "2096",
+"title": "Via Lattea - Montgenèvre",
+"year": 2026
+},
 "a845fb2261191273386cf08eff8ab7ed82fb52ef": {
 "map": "31920",
 "sm": "13554",
@@ -5128,6 +5819,12 @@
 "sm": "13093",
 "title": "Marmolada/Malga",
 "year": 2024
+},
+"a89501dc1c17184fcd731ef1b7a1596e4101aa0f": {
+"map": "49651",
+"sm": "2015",
+"title": "Idre Fjall",
+"year": 2026
 },
 "a91c4401f9acd187b31bc6d43b6ada6963af7865": {
 "map": "22884",
@@ -5237,6 +5934,12 @@
 "title": "Arabba - Marmolada",
 "year": 2025
 },
+"ab812531a8b565196d5d6af17d237c49a8c0ac9f": {
+"map": "50239",
+"sm": "1010",
+"title": "Arosa Lenzerheide",
+"year": 2026
+},
 "abaab70cb7f26d6c3e906a438b94adebba1ea5d3": {
 "map": "32394",
 "sm": "17155",
@@ -5333,6 +6036,23 @@
 "title": "Zinkenlifte Bad Dürrnberg",
 "year": 2026
 },
+"ae637e469a9c9b8ecc7ed8724f9d5a29abcbf99c": {
+"extra": [
+[
+"Val di Fassa - Canazei",
+"37720"
+],
+[
+"Dolomiti Superski",
+"47740"
+]
+],
+"label": "Alba di Canazei - Ciampac",
+"map": "48991",
+"sm": "4224",
+"title": "Alba di Canazei - Ciampac",
+"year": 2026
+},
 "ae66e4c79fc90c872aa7c3e63ddceb4761e5c793": {
 "map": "48732",
 "sm": "19634",
@@ -5369,6 +6089,12 @@
 "title": "Ebnat-Kappel",
 "year": 2022
 },
+"b0280114b1356e634938b8466c1f479bade260d5": {
+"map": "33153",
+"sm": "1989",
+"title": "San Isidro",
+"year": 2025
+},
 "b0474b173deabca7cc8c3b5e9070b881220db472": {
 "map": "32625",
 "sm": "2136",
@@ -5380,6 +6106,12 @@
 "sm": "16085",
 "title": "Praděd",
 "year": 2021
+},
+"b0a93ffd62df6dae4750a71875f77e24250d4169": {
+"map": "28952",
+"sm": "586",
+"title": "Bad Kleinkirchheim",
+"year": 2022
 },
 "b0bddc47ef4ca3986252ef0f2a22daa242427f15": {
 "map": "26949",
@@ -5403,6 +6135,12 @@
 "map": "49646",
 "sm": "1996",
 "title": "Valdezcaray",
+"year": 2026
+},
+"b1a655113e872a26a397061747cc833b8a6932b2": {
+"map": "43807",
+"sm": "2096",
+"title": "Via Lattea - Montgenèvre",
 "year": 2026
 },
 "b253b1283c1d06a015d07ec4f2d4211858ed3edb": {
@@ -5537,6 +6275,12 @@
 "title": "Skalka",
 "year": 2025
 },
+"b59adc2cb12937bcc452818a9d3c6ae2ad4fb815": {
+"map": "31316",
+"sm": "3792",
+"title": "Wolzenalp",
+"year": 2024
+},
 "b5d42c08170b48914906f35cac5bf4bd65116902": {
 "map": "29628",
 "sm": "14402",
@@ -5555,6 +6299,12 @@
 "title": "Villars-Gryon / Les Diablerets / Glacier 3000 / Bex",
 "year": 2024
 },
+"b66cd0bd82cf0860c0b65dbe7ba26066f8463554": {
+"map": "47834",
+"sm": "1079",
+"title": "Les 3 Vallées",
+"year": 2026
+},
 "b686d21df23198b98fbe267d82627d683d1ab6e1": {
 "map": "15677",
 "sm": "14262",
@@ -5566,6 +6316,12 @@
 "sm": "14237",
 "title": "Králičák",
 "year": 2021
+},
+"b6b13fdcf2309d393d1de3f774fa865e4f351ade": {
+"map": "45953",
+"sm": "597",
+"title": "Ski Gastein",
+"year": 2026
 },
 "b7443d19e7d96e34523f321fcfd44bddd0d9aca4": {
 "map": "47771",
@@ -5591,11 +6347,29 @@
 "title": "Spiazzi di Gromo",
 "year": 2026
 },
+"b85ed4089d26f2edac6ea2ee44d0c49ff5172866": {
+"map": "41125",
+"sm": "4605",
+"title": "La Colmiane",
+"year": 2025
+},
+"b9dc9702b0595480837d45098fa72c625df05c55": {
+"map": "34765",
+"sm": "623",
+"title": "Schladming",
+"year": 2025
+},
 "baad45b9124f4fc5173e03a59f5b945aa1c20480": {
 "map": "12086",
 "sm": "6119",
 "title": "Хабарское",
 "year": 2015
+},
+"bb224ef16ede59ec7a913d61dd9dc6dc2cf43fe6": {
+"map": "49724",
+"sm": "2078",
+"title": "Monte Cimone",
+"year": 2026
 },
 "bb859b4269eb6f934c05064197bbc9b80c57185f": {
 "map": "37959",
@@ -5643,6 +6417,12 @@
 "map": "37149",
 "sm": "3790",
 "title": "Stoos",
+"year": 2025
+},
+"bc121868801b1bf35c89bb33cceb92e915664994": {
+"map": "47517",
+"sm": "4273",
+"title": "Forni di Sopra - Sauris",
 "year": 2025
 },
 "bc598778a7edce71a84951849febf0e9e22af877": {
@@ -5723,6 +6503,12 @@
 "title": "Maniva",
 "year": 2024
 },
+"bf17dce5ea10b00f4cc89cb480fe532b7900287d": {
+"map": "48760",
+"sm": "1000",
+"title": "Gstaad Mountain Rides",
+"year": 2026
+},
 "bf3fe5e4df519f1f010feefc476572e9ef3e7246": {
 "map": "33076",
 "sm": "14587",
@@ -5777,6 +6563,12 @@
 "title": "Harpefossen",
 "year": 2015
 },
+"c0b8ef92970ec6f328b75bb9266d9be1eacb400b": {
+"map": "9089",
+"sm": "2034",
+"title": null,
+"year": 2000
+},
 "c0dec51b1498c75d43a55e894b5a7bd5f7e07fb2": {
 "map": "32081",
 "sm": "594",
@@ -5800,6 +6592,12 @@
 "sm": "2097",
 "title": "Rosskopf (Vipiteno)",
 "year": 2025
+},
+"c1ae8c3b7620eecf6bc1981c79ded91aaa1ae568": {
+"map": "49368",
+"sm": "1009",
+"title": "Davos-Klosters",
+"year": 2026
 },
 "c1bb41346278aa404c3e62769608553e1d22d149": {
 "map": "30063",
@@ -5939,6 +6737,12 @@
 "title": "Wexl Arena",
 "year": 2026
 },
+"c70830347c781dd30d3c692a920fc0ecc6354bb0": {
+"map": "31946",
+"sm": "985",
+"title": "Willingen",
+"year": 2024
+},
 "c7414a087bac9aeaa09bde63c030c4372d7a458d": {
 "map": "32535",
 "sm": "4398",
@@ -6011,6 +6815,12 @@
 "title": "Davos-Klosters",
 "year": 2025
 },
+"c8a21c0d291c6d6ac4f1f805b7edc5793ca0f8d5": {
+"map": "46929",
+"sm": "2082",
+"title": "San Martino di Castrozza",
+"year": 2025
+},
 "c8df10ba59b2c80f2302566b5b0b9958292c8075": {
 "map": "34542",
 "sm": "4214",
@@ -6070,6 +6880,18 @@
 "sm": "12887",
 "title": "Soriška Planina",
 "year": 2020
+},
+"cb17ba3f010488194237ab23a00c94f211bf46da": {
+"map": "41637",
+"sm": "850",
+"title": "Ax 3 Domaines",
+"year": 2025
+},
+"cb33e8a24970287d50b90c1871433c93164de4e3": {
+"map": "38258",
+"sm": "1848",
+"title": "Narvik",
+"year": 2025
 },
 "cb461faaed3fbddd289cb3d86c6d8a7bbb4649bd": {
 "map": "43057",
@@ -6197,6 +7019,18 @@
 "title": "Hohe Winde",
 "year": 2022
 },
+"d011cfc746e834321d4c8f8fd4ffdb21ce106805": {
+"map": "38835",
+"sm": "3788",
+"title": "Gantrisch",
+"year": 2025
+},
+"d09876081e42349fefcd79d88991e34820af2a16": {
+"map": "48732",
+"sm": "986",
+"title": "Skiliftkarussell Winterberg",
+"year": 2026
+},
 "d10f2f21ec726d6ca8de5886b078f40426870c4b": {
 "map": "33153",
 "sm": "1989",
@@ -6209,17 +7043,58 @@
 "title": "Straja",
 "year": 2020
 },
+"d134dedf981a206dc73049f1efbaa71d98b35cf7": {
+"map": "31295",
+"sm": "3788",
+"title": "Gantrisch",
+"year": 2024
+},
 "d1461ce2116ba9b078e74d8ce16ad06fb98967f7": {
 "map": "47067",
 "sm": "2289",
 "title": "Siglufjordur",
 "year": 2026
 },
+"d1b585cc584728f3323f76415a632f783c4ac52f": {
+"extra": [
+[
+"Val Cenis",
+"49973"
+],
+[
+"Bessans",
+"48893"
+],
+[
+"Bonneval sur Arc",
+"49969"
+],
+[
+"La Norma",
+"46140"
+],
+[
+"Aussois",
+"36345"
+]
+],
+"label": "Valfréjus",
+"map": "30700",
+"sm": "789",
+"title": "Valfréjus",
+"year": 2023
+},
 "d1f942a0d25cf870d73b4c116dd685fb728620e0": {
 "map": "15406",
 "sm": "14048",
 "title": null,
 "year": 2018
+},
+"d210749c7adc4fdc852aac0e3b69530791dfbe77": {
+"map": "49480",
+"sm": "988",
+"title": "Les Portes du Soleil",
+"year": 2026
 },
 "d2de2dd1c9e06d406793bb0db84c4741f19fe088": {
 "map": "31937",
@@ -6238,6 +7113,12 @@
 "sm": "882",
 "title": "Ballon d'Alsace",
 "year": 2024
+},
+"d3c7b897d3dac0b590961eb352677d3070e52fe1": {
+"map": "23521",
+"sm": "839",
+"title": "Thollon-les-Memises",
+"year": 2022
 },
 "d3d69f021189f84fe11396cd2078f905ebd0beb9": {
 "map": "49485",
@@ -6281,6 +7162,12 @@
 "title": "Kupres",
 "year": 2013
 },
+"d4475742159d10369d9fead55b18bb36ae781ad8": {
+"map": "39086",
+"sm": "4444",
+"title": "Prali",
+"year": 2026
+},
 "d45b83e0e69c153a4880dd640f9e6c00a53401a7": {
 "map": "46898",
 "sm": "2057",
@@ -6304,6 +7191,12 @@
 "sm": "14116",
 "title": null,
 "year": 2018
+},
+"d54a7899a76181e766fba54c7b3ef6d4c1b783e3": {
+"map": "49918",
+"sm": "4418",
+"title": "Ahrntal Ski World",
+"year": 2026
 },
 "d586a3a5c1452154378cb9835175fa3f35ce4727": {
 "map": "28709",
@@ -6365,6 +7258,12 @@
 "title": "Golm",
 "year": 2026
 },
+"d6582b43907eabfba13b7f54f9c96dc569d64e62": {
+"map": "46694",
+"sm": "992",
+"title": "Val d'Anniviers",
+"year": 2025
+},
 "d65b8a911624174102aa0b72b8fea278c1d53982": {
 "map": "34378",
 "sm": "2477",
@@ -6393,6 +7292,14 @@
 "map": "48596",
 "sm": "17915",
 "title": "Skilift Heiden",
+"year": 2026
+},
+"d720e3ed313444de056ebba8a74932c3039c941b": {
+"extra": [],
+"label": null,
+"map": "47651",
+"sm": "19688",
+"title": null,
 "year": 2026
 },
 "d7a1340b104edf73827525c56925c83e4a7d0733": {
@@ -6593,6 +7500,12 @@
 "title": null,
 "year": 2021
 },
+"ddf90738007ffd43816f8add6a5eef59733f7de5": {
+"map": "50658",
+"sm": "1946",
+"title": "Эльбрус (Elbrus)",
+"year": 2026
+},
 "de350ad7968df87ff7ca6ef38f27963ca0c2ec2a": {
 "map": "49973",
 "sm": "788",
@@ -6610,6 +7523,12 @@
 "sm": "1808",
 "title": "Grand Valira",
 "year": 2026
+},
+"de62da63231c90907f454ddbd3d8f4a280e219d4": {
+"map": "46885",
+"sm": "995",
+"title": "Villars-Gryon / Les Diablerets / Glacier 3000 / Bex",
+"year": 2024
 },
 "dec537b602584db89d89ab114a619f1ae356398e": {
 "map": "47902",
@@ -6670,6 +7589,12 @@
 "sm": "725",
 "title": "La Motte-d'Aveillans",
 "year": 2022
+},
+"df9a26b589d512af30d78fa6ad55e745a3a677e3": {
+"map": "30181",
+"sm": "766",
+"title": "Les Aillons",
+"year": 2024
 },
 "dfcdb4604fa1b2df7a54fa37d5e3a3dac691097e": {
 "map": "42095",
@@ -6797,6 +7722,12 @@
 "title": "Serfaus Fiss Ladis",
 "year": 2026
 },
+"e5a7477e0bc6980443754129c9fc92321862f456": {
+"map": "15417",
+"sm": "12896",
+"title": "Goderdzi",
+"year": 2019
+},
 "e5aebd95738452e2967b4b9cce0a50b1822a6dde": {
 "map": "47140",
 "sm": "2551",
@@ -6867,6 +7798,12 @@
 "map": "41041",
 "sm": "13533",
 "title": "Fanningberg",
+"year": 2025
+},
+"e794ef310804f84f9fadf4fefa5ef01435845413": {
+"map": "47732",
+"sm": "2055",
+"title": "Bardonecchia",
 "year": 2025
 },
 "e7b48a2da073f01026eb5ac8ab16cf259090eebf": {
@@ -6947,6 +7884,12 @@
 "title": "Belalp",
 "year": 2026
 },
+"e9db6a1814c7a0ef68420aad334a2a5f6f2de862": {
+"map": "48773",
+"sm": "3785",
+"title": "Diemtigtal",
+"year": 2026
+},
 "ea5e1db10acd465a5a09ce63b0b5895cac5a8425": {
 "map": "16063",
 "sm": "14482",
@@ -6970,6 +7913,12 @@
 "sm": "2011",
 "title": "Isaberg (Hestra)",
 "year": 2026
+},
+"eb5ec1ee952234e9b1f63b3082d85617b129523a": {
+"map": "44882",
+"sm": "12473",
+"title": "Železná Ruda",
+"year": 2025
 },
 "eb8b39985d3b86ba64e37642f8f8b20ef86ebfb3": {
 "map": "49016",
@@ -7006,6 +7955,12 @@
 "sm": "2089",
 "title": "Prato Nevoso - Frabosa - Artesina",
 "year": 2023
+},
+"eca584f2dff15b85832e337cf8e9e93259bb060e": {
+"map": "34768",
+"sm": "1008",
+"title": "Hoch-Ybrig",
+"year": 2025
 },
 "eca9675beb234d219763dd324641fda72768f5db": {
 "map": "46005",
@@ -7067,6 +8022,12 @@
 "title": "Obersalzberg",
 "year": 2024
 },
+"ee641621de5a919b160ac4c3ab756713ff8876ba": {
+"map": "47977",
+"sm": "14180",
+"title": "Malá Úpa",
+"year": 2026
+},
 "eeb720a1e20318020f1ff9aa99b07182e4e8b163": {
 "map": "42987",
 "sm": "19427",
@@ -7096,6 +8057,19 @@
 "sm": "805",
 "title": "Grand Massif",
 "year": 2025
+},
+"efcb8ce39fdff9fbf1d8918742699b95077bbca0": {
+"extra": [
+[
+"Коласпортланд",
+"5715"
+]
+],
+"label": "Большой Вудъявр",
+"map": "49634",
+"sm": "1951",
+"title": "Большой Вудъявр",
+"year": 2026
 },
 "eff3c7c671d2a85838ae69b9e282f04bdf663d44": {
 "map": "47869",
@@ -7283,10 +8257,22 @@
 "title": "Čierny Balog",
 "year": 2019
 },
+"f5a337e7d6c0c1fbcb7e18fcc9c27da5384917fb": {
+"map": "50655",
+"sm": "1828",
+"title": "Špindlerův Mlýn",
+"year": 2026
+},
 "f5e99787b95fb54e755a884d6a37fad100e44d72": {
 "map": "48370",
 "sm": "16153",
 "title": "Čertovica - STIV",
+"year": 2026
+},
+"f5f2c00bd39ea5b35e0c6a65ce696b312c94e0c6": {
+"map": "47227",
+"sm": "1014",
+"title": "Andermatt + Sedrun + Disentis",
 "year": 2026
 },
 "f5fcc0e543cfb0e4d50280c286081c27d975697f": {
@@ -7319,6 +8305,12 @@
 "title": "Weinebene",
 "year": 2024
 },
+"f6bd4222e297e614f61284c0b8bed442dd7bad3b": {
+"map": "36430",
+"sm": "1009",
+"title": "Davos-Klosters",
+"year": 2025
+},
 "f6c2f95dbe679fbdec4de0ded872d4754750dc6b": {
 "map": "31626",
 "sm": "17946",
@@ -7330,6 +8322,12 @@
 "sm": "15864",
 "title": "Feforbakken",
 "year": 2022
+},
+"f6faf99488990e64ba15017512e03b1b8634abf8": {
+"map": "32577",
+"sm": "1995",
+"title": "Valdelinares",
+"year": 2025
 },
 "f701c21276cd116589764b4deda1dbb5e8383c61": {
 "map": "16323",
@@ -7439,6 +8437,12 @@
 "title": null,
 "year": 2021
 },
+"f9a7b501ed966ed140fc2b5290e472c0a825d9be": {
+"map": "49471",
+"sm": "855",
+"title": "Cauterets",
+"year": 2026
+},
 "f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02": {
 "map": "46292",
 "sm": "1011",
@@ -7493,6 +8497,12 @@
 "title": "Красное озеро",
 "year": 2026
 },
+"fa8f51d67361f1f061ca121436161053ded52692": {
+"map": "35835",
+"sm": "637",
+"title": "Sankt Jakob im Defereggental",
+"year": 2024
+},
 "fa9477e20c9caa871737f7a1348b911870394799": {
 "map": "50674",
 "sm": "989",
@@ -7529,6 +8539,12 @@
 "title": "Trafoi",
 "year": 2024
 },
+"fc0a0ee6366baaedb270640554fea238d6586075": {
+"map": "47721",
+"sm": "12471",
+"title": "Sankt Englmar",
+"year": 2025
+},
 "fc29dc943652ee283066ab19aa9eb0a74e5ef8e9": {
 "map": "49445",
 "sm": "703",
@@ -7559,6 +8575,19 @@
 "title": "Füssener Jochle",
 "year": 2024
 },
+"fc5c595e1d019acccb554e126e719c2fed6f0502": {
+"extra": [
+[
+"Tanvaldský Špičák",
+"49118"
+]
+],
+"label": "Severák",
+"map": "22809",
+"sm": "14193",
+"title": "Severák",
+"year": 2021
+},
 "fc76f378a2f19efc5228c60d97c895dde82ac2c5": {
 "map": "49079",
 "sm": "987",
@@ -7571,11 +8600,23 @@
 "title": "Neusell",
 "year": 2026
 },
+"fc89413ef26e4479473070112eb1e72e15b3d23f": {
+"map": "45953",
+"sm": "597",
+"title": "Ski Gastein",
+"year": 2026
+},
 "fca6e2a27977f0cdca3016e8e9c4a9a643d53f2b": {
 "map": "49885",
 "sm": "2095",
 "title": "Val Gardena / Gröden",
 "year": 2026
+},
+"fccf85ab-ab6a-5b7c-abfe-778ccf65b797": {
+"map": "28965",
+"sm": "15340",
+"title": "Entracque",
+"year": 2023
 },
 "fcd4d9275ab1a1cfe7ff97d37de5cd9531c53430": {
 "map": "30855",
@@ -7636,6 +8677,12 @@
 "sm": "1858",
 "title": "Meråker",
 "year": 2021
+},
+"fe130c8741a8da90ab3610e3496167feea4cd7ef": {
+"map": "44882",
+"sm": "12473",
+"title": "Železná Ruda",
+"year": 2025
 },
 "fe1e21b02c464e43da869b5820981918453bfec6": {
 "map": "16004",

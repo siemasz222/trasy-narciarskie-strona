@@ -45,7 +45,7 @@ function prep(d) {
     for (const k of ['g','b','r','k','e']) x['p' + k] = x.t ? x[k] / x.t * 100 : 0;
     x.v = (x.hi && x.lo) ? x.hi - x.lo : 0;
     x.l = x.l || 0;
-    x._f = fold(`${x.n} ${x.a || ''} ${x.rg || ''} ${cname(x.c)} ${x.p || ''}`);
+    x._f = fold(`${x.n} ${x.a || ''} ${x.ml || ''} ${(x.mx || []).map(m => m[0]).join(' ')} ${x.rg || ''} ${cname(x.c)} ${x.p || ''}`);
   }
   return d;
 }
@@ -169,7 +169,8 @@ function row(x) {
   return `<tr>
     <td class="nm"><b translate="no">${esc(x.n)}</b>${sub ? `<small>${sub}</small>` : ''}
       <div class="lk">
-      <a class="main" href="${esc(pl)}" target="_blank" rel="noopener" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras</a>
+      <a class="main" href="${esc(pl)}" target="_blank" rel="noopener" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras${x.ml ? `: ${esc(x.ml)}` : ''}</a>
+      ${(x.mx || []).filter(m => /^https:\/\//.test(m[1])).map(m => `<a class="main" href="${esc(m[1])}" target="_blank" rel="noopener" title="Mapa tras: ${esc(m[0])}">${ICON.plan}${esc(m[0])}</a>`).join('')}
       ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
       <a href="${esc(mapUrl(x))}" target="_blank" rel="noopener" title="Interaktywna mapa tras i wyciągów (OpenSkiMap)">${ICON.map}Interaktywna</a>
     </div></td>

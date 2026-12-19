@@ -137,14 +137,29 @@ for it in items:
     sk = skimaps.get(it['id'])
     if sk:
         it['sm'], it['mi'], it['my'] = sk['sm'], f"https://skimap.org/skimaps/view/{sk['map']}", sk.get('year')
+        if sk.get('extra'):  # ośrodek z kilku części: etykieta głównej mapy i mapy pozostałych części
+            it['ml'] = sk.get('label')
+            it['mx'] = [[lab, f"https://skimap.org/skimaps/view/{mid}"] for lab, mid in sk['extra']]
     elif skimaps:
         it['sm'] = None  # brak pewnej mapy: aplikacja pokaże wyszukiwanie grafik zamiast mapy innego ośrodka
     del it['_geom']
-    cn = {'Bukowina': 'Bukovel'}.get(clean_name(it['n']), clean_name(it['n']))
+    tidy = lambda n: {'Bukowina': 'Bukovel'}.get(clean_name(n), clean_name(n))
+    cn = tidy(it['n'])
     if cn != it['n']:
         it['a'], it['n'] = it['n'], cn
+    if it.get('p'):
+        it['p'] = tidy(it['p'])
     for kk in [kk for kk, v in it.items() if v is None]:
         del it[kk]
+
+# Część większego systemu bez własnej mapy: mapa całego systemu
+by_name = {i['n']: i for i in items}
+for it in items:
+    par = by_name.get(it.get('p'))
+    if 'mi' not in it and par and 'mi' in par:
+        it['mi'], it['ml'] = par['mi'], par['n']
+        if par.get('my'):
+            it['my'] = par['my']
 
 items.sort(key=lambda x: -x['t'])
 out = os.path.join(here, '..', 'public', 'resorts.json')
