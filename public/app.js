@@ -17,10 +17,15 @@ const SORTS = [
 const ALIAS = [[/Kotelnica Białczańska/, 'Białka Tatrzańska'], [/Zermatt/, 'Matterhorn Cervinia']];
 const HOME = {name:'Białystok', lat:53.1325, lon:23.1688};
 const ASC = new Set(['n','d','dt']);  // klucze sortowane domyślnie rosnąco
+// ulubione ośrodki (identyfikatory) trzymane osobno, żeby „Wyczyść filtry” ich nie kasowało
+const FAV_STORE = 'trasy-narciarskie:ulubione';
+let FAV = new Set();
+try { FAV = new Set(JSON.parse(localStorage.getItem(FAV_STORE)) || []); } catch (e) {}
+const saveFav = () => { try { localStorage.setItem(FAV_STORE, JSON.stringify([...FAV])); } catch (e) {} };
 const PAGE_GROUP = 15, PAGE_FLAT = 100, STORE = 'trasy-narciarskie:v1';
 
 const fresh = () => ({q:'', pick:null, km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, cs:[],
-  bot:0, top:0, vert:0, lifts:0, comfy:0, hideSub:false, view:'group', sort:'t', dir:-1, from:'Białystok', dmax:0, tmax:0});
+  fav:false, bot:0, top:0, vert:0, lifts:0, comfy:0, hideSub:false, view:'group', sort:'t', dir:-1, from:'Białystok', dmax:0, tmax:0});
 
 
 const $ = id => document.getElementById(id);
@@ -82,6 +87,7 @@ function passes(x, s, skipCountry) {
   if (s.dmax && x.d > s.dmax) return false;
   if (s.tmax && x.dt > s.tmax * 60) return false;
   if (s.hideSub && x.p) return false;
+  if (s.fav && !FAV.has(x.id)) return false;
   const m = s.mix;
   if (s.combine) { if (x.pe < m.e) return false; }
   else { if (x.pg < m.g || x.pb < m.b) return false; }
@@ -146,6 +152,7 @@ function outputs() {
   $('dir').querySelector('path').setAttribute('d', state.dir < 0 ? 'M12 5v14M6 13l6 6 6-6' : 'M12 19V5M6 11l6-6 6 6');
   $('vGroup').setAttribute('aria-pressed', state.view === 'group');
   $('vFlat').setAttribute('aria-pressed', state.view === 'flat');
+  favUi();
 }
 
 /* ---------- opis aktywnych filtrów ---------- */
@@ -165,6 +172,7 @@ function activeList() {
   if (s.dmax) a.push(`dojazd z Białegostoku ≤ ${nf0.format(s.dmax)} km`);
   if (s.tmax) a.push(`czas jazdy ≤ ${s.tmax} h`);
   if (s.hideSub) a.push('bez części większych systemów');
+  if (s.fav) a.push('tylko ulubione');
   return a;
 }
 
@@ -202,6 +210,12 @@ function liftList(x) {
   const tip = `Razem ${x.l} wyciągów` + (x.lt ? `, w tym ${x.lt} taśm dla dzieci` : '');
   return `<ul class="lf" title="${tip}">${LIFTS.map(([k, ic, lab, full]) => `<li class="${x[k] ? '' : 'z'}" data-l="${lab}" title="${full}: ${x[k] || 0}">${ICON[ic]}<b>${x[k] || 0}</b></li>`).join('')}</ul>`;
 }
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6s-7.4-4.5-9.4-9.1C1.1 8.1 3.2 4.4 6.8 4.4c2.1 0 3.6 1.2 5.2 3.1 1.6-1.9 3.1-3.1 5.2-3.1 3.6 0 5.7 3.7 4.2 7.1-2 4.6-9.4 9.1-9.4 9.1z"/></svg>';
+const favBtn = x => { const on = FAV.has(x.id); return `<button type="button" class="fav" data-fav="${esc(x.id)}" aria-pressed="${on}" aria-label="${on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}: ${esc(x.n)}" title="${on ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'}">${HEART}</button>`; };
+function favUi() {
+  $('favOnly').setAttribute('aria-pressed', state.fav);
+  $('favN').textContent = FAV.size;
+}
 function row(x) {
   const sub = [x.rg, x.p ? `część: ${x.p}` : ''].filter(Boolean).map(esc).join(' · ');
   const w = webUrl(x), pl = planUrl(x);
@@ -209,7 +223,7 @@ function row(x) {
   const barTip = ['g','b','r','k'].map(k => `${MIX[k]} ${Math.round(x['p' + k])}%`).join(', ');
   const easy = state.combine ? `<small class="u">łatwe ${Math.round(x.pe)}%</small>` : '';
   return `<tr>
-    <td class="nm"><b translate="no">${esc(x.n)}</b>${sub ? `<small>${sub}</small>` : ''}
+    <td class="nm"><div class="nmh"><b translate="no">${esc(x.n)}</b>${favBtn(x)}</div>${sub ? `<small>${sub}</small>` : ''}
       <div class="lk">
       <a class="main" href="${esc(viaMap(pl))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras${x.ml ? `: ${esc(x.ml)}` : ''}</a>
       ${(x.mx || []).filter(m => /^https:\/\//.test(m[1])).map(m => `<a class="main" href="${esc(viaMap(m[1]))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="Mapa tras: ${esc(m[0])}">${ICON.plan}${esc(m[0])}</a>`).join('')}
@@ -336,6 +350,7 @@ function render() {
 
   const out = $('out');
   if (!rows.length) {
+    if (s.fav && !FAV.size) { out.innerHTML = `<div class="empty"><p>Nie masz jeszcze ulubionych ośrodków. Kliknij serduszko przy nazwie ośrodka, żeby go dodać.</p><button type="button" class="btn" data-act="favoff">Pokaż wszystkie ośrodki</button></div>`; return; }
     out.innerHTML = `<div class="empty"><p>Żaden ośrodek nie spełnia wszystkich warunków naraz. Obniż najbardziej wymagający próg albo zacznij od nowa.</p><button type="button" class="btn" data-act="reset">Wyczyść filtry</button></div>`;
     return;
   }
@@ -472,6 +487,11 @@ function bind() {
   $('dir').addEventListener('click', () => { state.dir *= -1; update(); });
   $('vGroup').addEventListener('click', () => { state.view = 'group'; update(); });
   $('vFlat').addEventListener('click', () => { state.view = 'flat'; update(); });
+  $('favOnly').addEventListener('click', () => {
+    state.fav = !state.fav;
+    if (state.fav && (state.q || state.pick)) { state.q = typedQ = ''; state.pick = null; sugg = []; $('q').value = ''; showSugg(false); }
+    update();
+  });
   $('out').addEventListener('click', e => {
     const sb = e.target.closest('[data-sort]');
     if (sb) {
@@ -479,7 +499,19 @@ function bind() {
       if (state.sort === k) state.dir *= -1; else { state.sort = k; state.dir = ASC.has(k) ? 1 : -1; }
       $('sort').value = state.sort; update(); return;
     }
+    const fb = e.target.closest('[data-fav]');
+    if (fb) {
+      const id = fb.dataset.fav, on = !FAV.has(id);
+      on ? FAV.add(id) : FAV.delete(id); saveFav();
+      if (state.fav && !on) { render(); return; }
+      const x = DATA.find(r => r.id === id);
+      document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach(b => b.outerHTML = favBtn(x));
+      favUi();
+      toast(on ? `Dodano do ulubionych: ${x.n}` : `Usunięto z ulubionych: ${x.n}`);
+      return;
+    }
     const a = e.target.closest('[data-act]'); if (!a) return;
+    if (a.dataset.act === 'favoff') { state.fav = false; update(); }
     if (a.dataset.act === 'reset') reset();
     if (a.dataset.act === 'more') { flatShown += PAGE_FLAT; render(); }
     if (a.dataset.act === 'grp') {
