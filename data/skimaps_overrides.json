@@ -55,5 +55,33 @@
   "map": "47834",
   "year": 2026,
   "title": "Les 3 Vallées (z Courchevel)"
+ },
+ "2db723cabb351f174a1553f78349bd048eef5841": {
+  "name": "Björnrike",
+  "sm": "2029",
+  "map": "40145",
+  "year": 2025,
+  "title": "Björnrike (Vemdalen)"
+ },
+ "f5d90b41611cc3be054334192fd94b69ae2cf280": {
+  "name": "Hochkeil",
+  "sm": "602",
+  "map": "29132",
+  "year": 2024,
+  "title": "Hochkönig (z Mühlbach i Hochkeil)"
+ },
+ "44e5bfbfe3e11ad75d642cc4225aaab79a936d91": {
+  "name": "Torgon",
+  "sm": "988",
+  "map": "49480",
+  "year": 2026,
+  "title": "Les Portes du Soleil",
+  "label": "Portes du Soleil",
+  "extra": [
+   [
+    "Sektor Torgon (2013)",
+    "8033"
+   ]
+  ]
  }
 }
