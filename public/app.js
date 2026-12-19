@@ -201,7 +201,8 @@ function row(x) {
     <td class="tot">${km1(x.t)} <span class="u">km</span></td>
     <td class="bar-c"><div class="bar" role="img" aria-label="${barTip}" title="${barTip}">${bar}</div>${easy}</td>
     ${kmCell(x,'g')}${kmCell(x,'b')}${kmCell(x,'r')}${kmCell(x,'k')}
-    <td class="lifts"><span class="ln">${x.l || '–'}</span>${x.hi ? `<small>${nf0.format(x.lo || 0)}–${nf0.format(x.hi)} m</small>` : ''}</td>
+    <td class="lifts"><span class="ln">${x.l || '–'}</span>${x.hi ? `<small>górna ${nf0.format(x.hi)} m</small>` : ''}</td>
+    <td class="lo">${x.lo ? `${nf0.format(x.lo)} <span class="u">m</span>` : '–'}</td>
     ${distCell(x)}
 
   </tr>`;
@@ -223,11 +224,11 @@ function head() {
   const col = (k, label, sw, full) => {
     const on = state.sort === k;
     const aria = on ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : '';
-    return `<th scope="col"${aria}><button type="button" data-sort="${k}"${full ? ` title="${full}, km" aria-label="${full}, km"` : ''}>${sw ? `<span class="sw" style="background:var(--${sw})"></span>` : ''}${label}<span class="arr" aria-hidden="true">${on ? (state.dir < 0 ? '↓' : '↑') : ''}</span></button></th>`;
+    return `<th scope="col"${aria}><button type="button" data-sort="${k}"${full ? ` title="${full}" aria-label="${full}"` : ''}>${sw ? `<span class="sw" style="background:var(--${sw})"></span>` : ''}${label}<span class="arr" aria-hidden="true">${on ? (state.dir < 0 ? '↓' : '↑') : ''}</span></button></th>`;
   };
-  return `<thead><tr>${col('n','Ośrodek')}${col('s','Ocena')}${col('t','Łącznie')}${state.combine ? col('pe','Łatwe %') : '<th class="static" scope="col">Proporcje</th>'}
-    ${col('g','Ziel.','green','Zielone')}${col('b','Nieb.','blue','Niebieskie')}${col('r','Czerw.','red','Czerwone')}${col('k','Czarne','black-bar','Czarne')}
-    ${col('l','Wyciągi', null, 'Liczba wyciągów; pod spodem wysokość dolnej i górnej stacji, m n.p.m.')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
+  return `<thead><tr>${col('n','Ośrodek')}${col('s','Ocena')}${col('t','Łącznie')}${state.combine ? col('pe','Łatwe %').replace('<th ', '<th class="bc" ') : '<th class="static bc" scope="col">Proporcje</th>'}
+    ${col('g','Ziel.','green','Zielone, km')}${col('b','Nieb.','blue','Niebieskie, km')}${col('r','Czerw.','red','Czerwone, km')}${col('k','Czarne','black-bar','Czarne, km')}
+    ${col('l','Wyciągi', null, 'Liczba wyciągów; pod spodem wysokość górnej stacji, m n.p.m.')}${col('lo','Dolna st.', null, 'Wysokość dolnej stacji, m n.p.m.')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
 }
 function table(rows) {
   return `<div class="scroll"><table>${head()}<tbody>${rows.map(row).join('')}</tbody></table></div>`;
