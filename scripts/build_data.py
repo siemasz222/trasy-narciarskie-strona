@@ -52,13 +52,20 @@ for f in d['features']:
         continue
     lifts = (st.get('lifts') or {}).get('byType') or {}
     nl = sum(v.get('count', 0) for v in lifts.values())
+    LC = lambda *ks: sum((lifts.get(k) or {}).get('count', 0) for k in ks)
+    # kanapy (krzesełkowe); gondole z kolejkami kabinowymi, kombinowanymi i terenowymi;
+    # orczyki z talerzykami i wyrwirączkami; taśmy (magic carpet) osobno
+    nk = LC('chair_lift')
+    ng = LC('gondola', 'cable_car', 'mixed_lift', 'funicular', 'railway')
+    nd = LC('drag_lift', 't-bar', 'j-bar', 'platter', 'rope_tow')
+    nt = LC('magic_carpet')
     hi = st.get('maxElevation'); lo = st.get('minElevation')
     skimap = next((s['id'] for s in p.get('sources', []) if s['type'] == 'skimap.org'), None)
     loc = pl[0]['localized'].get('en') or {}
     items.append(dict(
         id=p['id'], n=p['name'] or '(bez nazwy)', c=cc, rg=loc.get('region'),
         g=round(g, 1), b=round(b, 1), r=round(r, 1), k=round(k, 1), fr=round(fr, 1), t=round(tot, 1),
-        l=nl, hi=round(hi) if hi else None, lo=round(lo) if lo else None,
+        l=nl, lk=nk, lg=ng, ld=nd, lt=nt, hi=round(hi) if hi else None, lo=round(lo) if lo else None,
         w=(p.get('websites') or [None])[0], sm=skimap,
         lat=round(lat, 5), lon=round(lon, 5), _geom=geom))
 

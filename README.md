@@ -8,6 +8,7 @@ Wyszukiwarka ośrodków narciarskich w Europie (1556 ośrodków w 38 państwach,
 - Minimalny udział procentowy tras zielonych, niebieskich, czerwonych i czarnych. Zielone i niebieskie można łączyć w jedną grupę „łatwe”, liczoną jako udział w całości.
 - Minimalna ocena narciarzy w skali 1–5, z jednym miejscem po przecinku.
 - Wyszukiwarka ośrodka po fragmencie nazwy (na górze strony): pokazuje listę pasujących ośrodków do wyboru i na czas szukania wyłącza filtry.
+- Wyciągi z podziałem na kanapy, gondole i orczyki (z ikonami), filtr minimalnej liczby kanap i gondoli.
 - Państwa, wysokość dolnej i górnej stacji, przewyższenie, liczba wyciągów, ukrywanie ośrodków wchodzących w skład większych systemów.
 - Tabela pogrupowana według państw albo jedna wspólna lista. Każda kolumna sortuje się po kliknięciu nagłówka (km albo %).
 - Przy każdym ośrodku: **Mapa tras** (najnowsza oficjalna mapa panoramiczna jako grafika, ze skimap.org) i strona ośrodka.

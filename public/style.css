@@ -152,7 +152,8 @@ th:first-child button{justify-content:flex-start}
 th button:hover{background:var(--card);color:var(--ink)}
 th button:focus-visible{outline:3px solid var(--focus)}
 th[aria-sort] button{color:var(--accent)}
-th .arr{width:10px;display:inline-block}
+th .arr{display:inline-block}
+th .arr:empty{display:none}
 th.static{padding:6px 8px;color:var(--muted);font-family:var(--head)}
 th .sw{display:inline-block;width:10px;height:10px;border-radius:2px;box-shadow:0 0 0 1px light-dark(transparent,#6b7f8a)}
 td{padding:12px 6px;text-align:right;vertical-align:middle;white-space:nowrap}
@@ -167,8 +168,18 @@ td.nm{text-align:left;white-space:normal;min-width:186px;max-width:340px}
 .nm small{color:var(--muted);font-size:13px;display:block;line-height:1.3}
 td.tot{font-weight:600;font-size:17px}
 td.lifts{line-height:1.2}
-td.lifts small{display:block;font-size:12.5px;color:var(--muted)}
+.lf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px;align-items:flex-end}
+.lf li{display:flex;align-items:center;gap:4px;font-size:14px}
+.lf li b{font-weight:600;min-width:2ch;text-align:right}
+.lf li.z{opacity:.35}
+.lft{width:18px;height:18px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lft .f{fill:var(--accent);stroke:none}
+.lft .b{stroke-width:2.6}
 td.lo{font-weight:600}
+td.lo .st{display:inline-flex;align-items:center}
+td.lo .st + .st{margin-left:6px}
+td.lo .st .u{margin-left:3px}
+td.lo .st .alt{width:15px;height:15px;margin-right:1px}
 .alt{width:17px;height:17px;flex:none;vertical-align:-3px;margin-right:4px;stroke-linecap:round;stroke-linejoin:round}
 .alt .m{fill:light-dark(#7aa7c9,#3f6d8f)}
 .alt.up .m{fill:light-dark(#0a5d98,#4fa9de)}
@@ -178,8 +189,6 @@ td.lo{font-weight:600}
 .alt .gr{fill:none;stroke:light-dark(#2f9e5b,#4cc27d);stroke-width:2}
 .alt .hut{fill:var(--sun);stroke:light-dark(#7a5b00,#ffe08a);stroke-width:1}
 .alt .ar{fill:none;stroke:light-dark(#2f9e5b,#4cc27d);stroke-width:2.2}
-td.lifts small.hi{display:flex;align-items:center;justify-content:flex-end;gap:0}
-td.lifts small.hi .alt{width:16px;height:16px;margin-right:3px}
 th button .alt{width:15px;height:15px;margin-right:2px}
 .lab-i{display:flex;align-items:center;gap:2px}
 .lab-i .alt{width:20px;height:20px}
@@ -247,17 +256,16 @@ td.km.zero{color:var(--muted)}
   td.rt .s{width:64px;height:12px;-webkit-mask-size:13px 12px;mask-size:13px 12px}
   td.tot{grid-column:1/4;grid-row:2;align-self:center}
   td.tot::after{content:" tras";font-size:13px;color:var(--muted);font-weight:400}
-  td.lifts{grid-column:1/-1;font-size:14px;display:flex;gap:12px;align-items:baseline}
-  td.lifts small{font-size:14px}
+  td.lifts{grid-column:1/-1}
+  .lf{flex-direction:row;flex-wrap:wrap;gap:4px 14px;align-items:center}
+  .lf li[data-l]::after{content:attr(data-l);color:var(--muted)}
   td.dist{grid-column:1/-1}
   .dw{justify-content:flex-start}
   .dv{text-align:left;display:flex;gap:10px;align-items:baseline}
   a.route{width:44px;height:44px;order:-1}
-  td.lifts .ln::after{content:" wyciągów";color:var(--muted)}
-  td.lo{grid-column:1/-1;font-size:14px;font-weight:400}
-  td.lo::before{content:"dolna stacja ";color:var(--muted)}
-  td.lifts small.hi{display:inline;color:var(--ink)}
-  td.lifts small.hi::before{content:"górna stacja ";color:var(--muted)}
+  td.lo{grid-column:1/-1;font-size:15px}
+  td.lo::before{content:"stacje ";color:var(--muted);font-weight:400}
+
   td.bar-c{grid-column:1/-1}
   .bar{width:100%;margin:0}
   tbody tr td.km{font-size:14px;padding-left:8px;border-left:3px solid}
