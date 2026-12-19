@@ -10,7 +10,7 @@ EU = set("AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI L
 MIN_KM = 2.0
 # OpenSkiMap przypisuje państwo po pierwszym kraju, którego dotyka obszar; przy granicach bywa to błędne
 COUNTRY_FIX = [(r'cerna hora-pec', 'CZ'), (r'kaunertal', 'AT'), (r'^avoriaz', 'FR'), (r'nassfeld', 'AT'),
-               (r'hochficht', 'AT'), (r'kleinwalsertal', 'AT')]  # ośrodki z mniejszą łączną długością tras pomijamy (pojedyncze orczyki, ośle łączki)
+               (r'hochficht', 'AT'), (r'kleinwalsertal', 'AT'), (r'^soszow$', 'PL'), (r'^stozek$', 'PL')]  # ośrodki z mniejszą łączną długością tras pomijamy (pojedyncze orczyki, ośle łączki)
 
 src = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))

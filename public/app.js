@@ -14,7 +14,16 @@ const SORTS = [
   ['pg','Zielone, %'],['pb','Niebieskie, %'],['pe','Łatwe (ziel.+nieb.), %'],['pr','Czerwone, %'],['pk','Czarne, %'],
   ['l','Liczba wyciągów'],['lk','Kanapy (krzesełkowe)'],['lg','Gondole i kolejki'],['ld','Orczyki'],['lkg','Kanapy + gondole'],['lo','Wysokość dolnej stacji'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku']];
 // dodatkowe nazwy, pod którymi ludzie szukają ośrodków
-const ALIAS = [[/Kotelnica Białczańska/, 'Białka Tatrzańska'], [/Zermatt/, 'Matterhorn Cervinia']];
+const ALIAS = [
+  [/Kotelnica Białczańska/, 'Białka Tatrzańska'], [/Zermatt/, 'Matterhorn Cervinia'],
+  [/^Jasna/, 'Chopok Jasná Nízke Tatry Demänovská dolina'], [/Tatranská Lomnica/, 'Skalnaté pleso Lomnický štít Łomnica'],
+  [/^(Kasprowy Wierch|Harenda|Stacja narciarska Małe Ciche)$/, 'Zakopane'], [/^(Soszów|Stożek)$/, 'Wisła'],
+  [/^(Jaworzyna Krynicka|Słotwiny)/, 'Krynica Zdrój'], [/^KitzSki$/, 'Kitzbühel Kirchberg'],
+  [/Campiglio Dolomiti di Brenta/, 'Madonna di Campiglio'], [/^Les Trois Vallées$/, '3 Vallées Courchevel Méribel Val Thorens'],
+  [/^Les Deux Alpes$/, 'Les 2 Alpes'], [/^Corviglia$/, 'St. Moritz Sankt Moritz Engadin'], [/^Parsenn$/, 'Davos Klosters'],
+  [/^Pec pod Sněžkou$/, 'Sněžka Śnieżka'], [/^(Dolomiti Superski|Val Gardena|Alta Badia|Arabba)/, 'Sella Ronda'],
+  [/^(Montgenèvre|Sauze D'Oulx|Claviere|Sansicario|Sestriere)$/, 'Via Lattea Vialattea'],
+];
 const HOME = {name:'Białystok', lat:53.1325, lon:23.1688};
 const ASC = new Set(['n','d','dt']);  // klucze sortowane domyślnie rosnąco
 // ulubione ośrodki (identyfikatory) trzymane osobno, żeby „Wyczyść filtry” ich nie kasowało
