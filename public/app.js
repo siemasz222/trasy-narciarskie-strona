@@ -176,6 +176,8 @@ const ICON = {
 const planUrl = x => x.mi && /^https:\/\//.test(x.mi) ? x.mi
   : x.sm ? `https://skimap.org/skiareas/view/${encodeURIComponent(x.sm)}`
   : `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(x.n + ' piste map')}`;
+// link do mapy przez pośrednika bez Referer (patrz map.html)
+const viaMap = u => /^https:\/\/(files\.)?skimap\.org\//.test(u) ? `map.html?u=${encodeURIComponent(u)}` : u;
 const webUrl = x => x.w && /^https?:\/\//i.test(x.w) ? x.w : null;
 
 function stars(x) {
@@ -196,8 +198,8 @@ function row(x) {
   return `<tr>
     <td class="nm"><b translate="no">${esc(x.n)}</b>${sub ? `<small>${sub}</small>` : ''}
       <div class="lk">
-      <a class="main" href="${esc(pl)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras${x.ml ? `: ${esc(x.ml)}` : ''}</a>
-      ${(x.mx || []).filter(m => /^https:\/\//.test(m[1])).map(m => `<a class="main" href="${esc(m[1])}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="Mapa tras: ${esc(m[0])}">${ICON.plan}${esc(m[0])}</a>`).join('')}
+      <a class="main" href="${esc(viaMap(pl))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras${x.ml ? `: ${esc(x.ml)}` : ''}</a>
+      ${(x.mx || []).filter(m => /^https:\/\//.test(m[1])).map(m => `<a class="main" href="${esc(viaMap(m[1]))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="Mapa tras: ${esc(m[0])}">${ICON.plan}${esc(m[0])}</a>`).join('')}
       ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
     </div></td>
     <td class="rt">${stars(x)}</td>
