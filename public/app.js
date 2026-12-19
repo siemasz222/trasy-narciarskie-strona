@@ -87,7 +87,6 @@ function passes(x, s, skipCountry) {
   if (s.dmax && x.d > s.dmax) return false;
   if (s.tmax && x.dt > s.tmax * 60) return false;
   if (s.hideSub && x.p) return false;
-  if (s.fav && !FAV.has(x.id)) return false;
   const m = s.mix;
   if (s.combine) { if (x.pe < m.e) return false; }
   else { if (x.pg < m.g || x.pb < m.b) return false; }
@@ -172,7 +171,6 @@ function activeList() {
   if (s.dmax) a.push(`dojazd z Białegostoku ≤ ${nf0.format(s.dmax)} km`);
   if (s.tmax) a.push(`czas jazdy ≤ ${s.tmax} h`);
   if (s.hideSub) a.push('bez części większych systemów');
-  if (s.fav) a.push('tylko ulubione');
   return a;
 }
 
@@ -326,11 +324,16 @@ function render() {
   outputs();
   const s = state;
   const searching = !!(s.q || s.pick);
-  $('filters').classList.toggle('muted', searching); $('fNote').hidden = !searching;
+  const favMode = !searching && s.fav;
+  $('filters').classList.toggle('muted', searching || favMode); $('fNote').hidden = !(searching || favMode);
+  $('fNoteT').textContent = searching ? 'Wyszukiwanie po nazwie pomija filtry. Zmień dowolny filtr, a wyszukiwanie się wyłączy.'
+    : 'Ulubione pokazują się wszystkie, bez filtrów. Zmień dowolny filtr, a widok ulubionych się wyłączy.';
+  $('fNoteB').textContent = searching ? 'Wyczyść wyszukiwanie' : 'Pokaż wszystkie ośrodki';
+  $('fNoteB').dataset.act = searching ? 'qclear' : 'favoff';
   $('qClear').hidden = !searching;
   if (searching) { renderSearch(); return; }
-  const base = DATA.filter(x => passes(x, s, true));
-  const rows = base.filter(x => !s.cs.length || s.cs.includes(x.c)).sort(sorter(s.sort, s.dir));
+  const base = favMode ? DATA.filter(x => FAV.has(x.id)) : DATA.filter(x => passes(x, s, true));
+  const rows = (favMode ? base : base.filter(x => !s.cs.length || s.cs.includes(x.c))).sort(sorter(s.sort, s.dir));
   lastRows = rows;
 
   // liczniki przy państwach (bez filtra państw)
@@ -345,8 +348,9 @@ function render() {
   const countries = new Set(rows.map(x => x.c));
   $('kpi').innerHTML = `<b>${nf0.format(rows.length)}</b> ${plural(rows.length,'ośrodek','ośrodki','ośrodków')} · ${countries.size} ${plural(countries.size,'państwo','państwa','państw')}`;
   const act = activeList();
-  $('active').textContent = act.length ? `Filtry: ${act.join(' · ')}` : `Wszystkie ośrodki w Europie z co najmniej 2 km tras (${resorts(DATA.length)}).`;
-  $('fCount').hidden = !act.length; $('fCount').textContent = act.length;
+  $('active').textContent = favMode ? `Twoje ulubione ośrodki (${FAV.size}). Filtry nie działają, dopóki włączone są Ulubione.`
+    : act.length ? `Filtry: ${act.join(' · ')}` : `Wszystkie ośrodki w Europie z co najmniej 2 km tras (${resorts(DATA.length)}).`;
+  $('fCount').hidden = favMode || !act.length; $('fCount').textContent = act.length;
 
   const out = $('out');
   if (!rows.length) {
@@ -443,13 +447,16 @@ function bind() {
   $('qClear').addEventListener('click', () => { prevQ = null; clearSearch(true); });
   // zmiana dowolnego filtra kończy wyszukiwanie po nazwie i od razu stosuje filtry
   const endSearch = e => {
-    if (!(state.q || state.pick) || e.target.closest('[data-act="qclear"], .close-f, #from')) return;
+    if (!(state.q || state.pick || state.fav) || e.target.closest('[data-act="qclear"], [data-act="favoff"], .close-f, #from')) return;
     if (e.type === 'click' && !e.target.closest('button')) return;
-    state.q = typedQ = ''; state.pick = null; sugg = []; suggAt = -1; qIn.value = ''; showSugg(false);
-    toast('Wyszukiwanie wyłączone, teraz działają filtry.');
+    if (state.q || state.pick) {
+      state.q = typedQ = ''; state.pick = null; sugg = []; suggAt = -1; qIn.value = ''; showSugg(false);
+      toast('Wyszukiwanie wyłączone, teraz działają filtry.');
+    } else { state.fav = false; toast('Ulubione wyłączone, teraz działają filtry.'); }
   };
   for (const ev of ['input', 'change', 'click']) $('filters').addEventListener(ev, endSearch, true);
   document.addEventListener('click', e => {
+    if (e.target.closest('#filters [data-act="favoff"]')) { state.fav = false; update(); return; }
     const a = e.target.closest('[data-act="qclear"],[data-act="qback"]'); if (!a) return;
     if (a.dataset.act === 'qclear') clearSearch(true);
     else { state.pick = null; state.q = qIn.value = typedQ; sugg = search(typedQ); render(); qIn.focus(); showSugg(true); }
