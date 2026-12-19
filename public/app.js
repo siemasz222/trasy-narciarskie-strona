@@ -275,7 +275,7 @@ function showSugg(open) {
 }
 function pick(x) {
   state.pick = x.id; state.q = x.n; $('q').value = x.n; suggAt = -1;
-  showSugg(false); render();
+  showSugg(false); render(); $('q').blur();
   $('main')?.scrollIntoView({block:'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 }
 function clearSearch(focus) {
@@ -377,7 +377,7 @@ function bind() {
   qIn.addEventListener('input', () => {
     clearTimeout(qt);
     qt = setTimeout(() => {
-      state.q = typedQ = qIn.value.trim(); state.pick = null; suggAt = -1;
+      prevQ = null; state.q = typedQ = qIn.value.trim(); state.pick = null; suggAt = -1;
       sugg = state.q ? search(state.q) : [];
       render(); showSugg(true);
     }, 120);
@@ -399,11 +399,28 @@ function bind() {
       if (!box.hidden) { e.stopPropagation(); showSugg(false); } else if (qIn.value) clearSearch(true);
     }
   });
-  qIn.addEventListener('focus', () => { if (state.q && !state.pick) showSugg(true); });
-  qIn.addEventListener('blur', () => setTimeout(() => showSugg(false), 120));
+  // nowe wyszukiwanie zaczyna się od pustego pola; jeśli nic nie wpiszesz, wraca poprzedni tekst
+  let prevQ = null;
+  const startNew = () => { if (qIn.value && prevQ === null) { prevQ = qIn.value; qIn.value = ''; } };
+  qIn.addEventListener('focus', startNew);
+  qIn.addEventListener('click', () => { if (state.pick) startNew(); });
+  qIn.addEventListener('blur', () => {
+    if (prevQ !== null && !qIn.value && (state.q || state.pick)) qIn.value = prevQ;
+    prevQ = null;
+    setTimeout(() => showSugg(false), 120);
+  });
   $('sugg').addEventListener('mousedown', e => e.preventDefault());
   $('sugg').addEventListener('click', e => { const li = e.target.closest('[data-i]'); if (li) pick(sugg[+li.dataset.i]); });
-  $('qClear').addEventListener('click', () => clearSearch(true));
+  $('qClear').addEventListener('mousedown', e => e.preventDefault());
+  $('qClear').addEventListener('click', () => { prevQ = null; clearSearch(true); });
+  // zmiana dowolnego filtra kończy wyszukiwanie po nazwie i od razu stosuje filtry
+  const endSearch = e => {
+    if (!(state.q || state.pick) || e.target.closest('[data-act="qclear"], .close-f, #from')) return;
+    if (e.type === 'click' && !e.target.closest('button')) return;
+    state.q = typedQ = ''; state.pick = null; sugg = []; suggAt = -1; qIn.value = ''; showSugg(false);
+    toast('Wyszukiwanie wyłączone, teraz działają filtry.');
+  };
+  for (const ev of ['input', 'change', 'click']) $('filters').addEventListener(ev, endSearch, true);
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-act="qclear"],[data-act="qback"]'); if (!a) return;
     if (a.dataset.act === 'qclear') clearSearch(true);

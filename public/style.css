@@ -68,7 +68,7 @@ h1,h2{text-wrap:balance}
 .sg-more{padding:8px 12px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);margin-top:4px}
 .f-note{margin:4px 0 10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--sun) 22%,var(--card));font-size:14px;line-height:1.4}
 .f-note .link-btn{padding:4px 0;display:block}
-.filters.muted > :not(.f-head):not(.f-note){opacity:.4}
+.filters.muted > :not(.f-head):not(.f-note){opacity:.6}
 .active .link-btn{padding:2px 0}
 .kpi{margin:0;font-family:var(--head);font-size:20px;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:6px 16px;border-radius:999px;backdrop-filter:blur(4px)}
 .kpi b{color:var(--sun);font-size:26px}
