@@ -47,6 +47,7 @@ let DATA = [], state = fresh(), expanded = new Set(), flatShown = PAGE_FLAT, las
 
 function load() {
   try { const s = JSON.parse(localStorage.getItem(STORE)); if (s) state = Object.assign(fresh(), s, {mix:Object.assign(fresh().mix, s.mix)}); } catch (e) {}
+  state.tmax = Math.min(state.tmax || 0, 30);
 }
 function save() { try { localStorage.setItem(STORE, JSON.stringify({...state, q:'', pick:null})); } catch (e) {} }
 
