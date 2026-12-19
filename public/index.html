@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trasy narciarskie</title>
 <meta name="claude:search" content="Wyszukiwarka ośrodków narciarskich w Europie: filtrowanie po łącznej długości tras, udziale procentowym tras zielonych, niebieskich, czerwonych i czarnych oraz ocenie narciarzy. Wyniki w tabeli pogrupowanej według państw, z sortowaniem po każdej kolumnie i linkami do stron ośrodków oraz map tras i wyciągów. Przypomina porównywarkę ośrodków typu skiresort finder.">
-<meta name="theme-color" content="#0e4f5c">
+<meta name="theme-color" content="#0a3d6b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,10 +20,24 @@
     <path class="snow" d="M300 22 L330 38 L312 36 L296 46 L285 32 Z M690 10 L725 30 L705 28 L688 40 L672 26 Z M1080 18 L1112 36 L1094 34 L1078 44 L1066 30 Z"/>
   </svg>
   <div class="wrap top-in">
-    <div>
-      <h1>Trasy narciarskie</h1>
-      <p class="lede">Znajdź ośrodek w Europie, który pasuje do Twoich umiejętności: ustaw długość tras, proporcje kolorów i minimalną ocenę.</p>
-    </div>
+    <h1 class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb4e6"/><stop offset="1" stop-color="#0b5fa0"/></linearGradient>
+          <clipPath id="lgClip"><rect width="64" height="64" rx="16"/></clipPath>
+        </defs>
+        <g clip-path="url(#lgClip)">
+          <rect width="64" height="64" fill="url(#lgSky)"/>
+          <circle cx="47" cy="17" r="7.5" fill="#ffc93c"/>
+          <path d="M-2 52 L18 22 L27 34 L36 20 L66 54 L66 66 L-2 66Z" fill="#0a3a63"/>
+          <path d="M18 22 L24.5 31.5 L21 30 L18 33 L15 29.5Z M36 20 L44 29 L40 27.5 L37 31 L33 27 L31 27.5Z" fill="#fff"/>
+          <path d="M-2 66 L-2 50 C14 44 30 46 66 40 L66 66Z" fill="#f4fbff"/>
+          <path d="M40 41 C30 45 34 50 24 53 C17 55 18 60 10 63" fill="none" stroke="#e23b3b" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+          <path d="M40 41 C30 45 34 50 24 53 C17 55 18 60 10 63" fill="none" stroke="#0b5fa0" stroke-width="1.6" stroke-linecap="round" transform="translate(3 0)"/>
+        </g>
+      </svg>
+      <span class="word"><span class="w1">Trasy</span><span class="w2">narciarskie</span></span>
+    </h1>
     <p class="kpi" id="kpi" aria-live="polite">Wczytuję dane…</p>
   </div>
 </header>
