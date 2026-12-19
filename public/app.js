@@ -233,7 +233,7 @@ const dirUrl = x => {
 function distCell(x) {
   const home = fromHome();
   const km = !home ? '' : x.nr ? 'brak dojazdu drogą' : `${x.dka ? '≈' : ''}${nf0.format(x.dk)} km`;
-  const time = home && !x.nr ? `<span class="tm">${x.dta ? '≈' : 'ok. '}${hm(x.dt)}</span>` : '';
+  const time = home && !x.nr ? `<span class="tm">${x.dta ? '≈' : '<span class="ok">ok. </span>'}${hm(x.dt)}</span>` : '';
   const tip = `Trasa dojazdu samochodem z: ${state.from || HOME.name} (Google Maps)`;
   return `<td class="dist"><div class="dw"><div class="dv">${km ? `<b>${esc(km)}</b>` : ''}${time}</div>`
     + `<a class="route" href="${esc(dirUrl(x))}" target="_blank" rel="noopener" title="${esc(tip)}" aria-label="${esc(tip)}">${ICON.route}</a></div></td>`;
