@@ -12,7 +12,7 @@ const SORTS = [
   ['t','Łączna długość tras'],['s','Ocena narciarzy'],['n','Nazwa'],
   ['g','Zielone, km'],['b','Niebieskie, km'],['e','Łatwe (ziel.+nieb.), km'],['r','Czerwone, km'],['k','Czarne, km'],
   ['pg','Zielone, %'],['pb','Niebieskie, %'],['pe','Łatwe (ziel.+nieb.), %'],['pr','Czerwone, %'],['pk','Czarne, %'],
-  ['l','Liczba wyciągów'],['lk','Kanapy (krzesełkowe)'],['lg','Gondole i kolejki'],['ld','Orczyki'],['lkg','Kanapy + gondole'],['lo','Wysokość dolnej stacji'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku']];
+  ['l','Liczba wyciągów'],['lk','Kanapy (krzesełkowe)'],['lg','Gondole i kolejki'],['ld','Orczyki'],['lkg','Kanapy + gondole'],['lo','Wysokość dolnej stacji'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku'],['pd','Cena karnetu dziennego']];
 // dodatkowe nazwy, pod którymi ludzie szukają ośrodków
 const ALIAS = [
   [/Kotelnica Białczańska/, 'Białka Tatrzańska'], [/Zermatt/, 'Matterhorn Cervinia'],
@@ -25,7 +25,7 @@ const ALIAS = [
   [/^(Montgenèvre|Sauze D'Oulx|Claviere|Sansicario|Sestriere)$/, 'Via Lattea Vialattea'],
 ];
 const HOME = {name:'Białystok', lat:53.1325, lon:23.1688};
-const ASC = new Set(['n','d','dt']);  // klucze sortowane domyślnie rosnąco
+const ASC = new Set(['n','d','dt','pd']);  // klucze sortowane domyślnie rosnąco
 // ulubione ośrodki (identyfikatory) trzymane osobno, żeby „Wyczyść filtry” ich nie kasowało
 const FAV_STORE = 'trasy-narciarskie:ulubione';
 let FAV = new Set();
@@ -41,6 +41,8 @@ const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nf1 = new Intl.NumberFormat('pl-PL',{minimumFractionDigits:1,maximumFractionDigits:1});
 const nf0 = new Intl.NumberFormat('pl-PL',{maximumFractionDigits:0});
+const nf2 = new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const nf4 = new Intl.NumberFormat('pl-PL',{minimumFractionDigits:4,maximumFractionDigits:4});
 const km1 = v => v >= 100 ? nf0.format(v) : nf1.format(v);
 const plural = (n, one, few, many) => {
   const d = n % 10, h = n % 100;
@@ -57,6 +59,7 @@ function haversine(a, b) {
 const hm = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${String(m % 60).padStart(2, '0')} min` : ''}`;
 const fromHome = () => fold(state.from || '') === fold(HOME.name);
 
+let PRICES = null;  // ceny karnetów (prices.json) i kursy NBP
 let DATA = [], state = fresh(), expanded = new Set(), flatShown = PAGE_FLAT, lastRows = [];
 
 function load() {
@@ -83,6 +86,43 @@ function prep(d) {
   return d;
 }
 
+/* ---------- ceny karnetów ---------- */
+const CUR = {EUR:'€', CHF:'CHF', CZK:'Kč', SEK:'kr', NOK:'kr', PLN:'zł'};
+const money = (v, c) => `${nf2.format(v).replace(/,00$/, '')} ${CUR[c] || c}`;
+// przelicza ceny na złote po kursach z PRICES.rates i dopisuje je do ośrodków
+function applyPrices() {
+  if (!PRICES || !DATA.length) return;
+  const r = c => c === 'PLN' ? 1 : PRICES.rates[c];
+  for (const x of DATA) {
+    const q = PRICES.p[x.id];
+    if (!q || !r(q[0])) { x.pd = x.ph = null; continue; }
+    const [c, d, h, hl, note, si] = q;
+    x.pd = Math.round(d * r(c)); x.ph = h ? Math.round(h * r(c)) : null; x.phl = hl;
+    x.pc = c; x.po = d; x.pho = h; x.pn = note; x.pu = PRICES.src[si];
+  }
+}
+function priceTip(x) {
+  const rate = x.pc === 'PLN' ? '' : ` · kurs NBP ${nf4.format(PRICES.rates[x.pc])} zł${PRICES.ratesDate ? ` z ${PRICES.ratesDate.split('-').reverse().join('.')}` : ''}`;
+  return `Karnet dzienny ${money(x.po, x.pc)}${x.pho ? `, ${x.phl}: ${money(x.pho, x.pc)}` : ''}${rate}. Dorosły, sezon ${PRICES.season}, cena w kasie w sezonie wysokim${x.pn ? ` (${x.pn})` : ''}. Online bywa taniej.`;
+}
+function priceCell(x) {
+  if (x.pd == null) return `<td class="kr none"><span class="u" title="Brak ceny karnetu w danych">–</span></td>`;
+  const tip = esc(priceTip(x));
+  return `<td class="kr" title="${tip}">${ICON.ticket}<a class="k" href="${esc(x.pu)}" target="_blank" rel="noopener"><span class="kd"><b>${nf0.format(x.pd)} zł</b><small> dzień</small></span>`
+    + `${x.ph ? `<span class="kh"><b>${nf0.format(x.ph)} zł</b><small> ${esc(x.phl)}</small></span>` : ''}</a>`
+    + `<a class="src" href="${esc(x.pu)}" target="_blank" rel="noopener" aria-label="Źródło ceny karnetu: ${esc(x.n)}">źródło</a></td>`;
+}
+// kursy NBP na dziś; gdy się nie uda, zostają kursy zapisane w prices.json
+function liveRates() {
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 5000);
+  fetch('https://api.nbp.pl/api/exchangerates/tables/A/?format=json', {signal: ctl.signal})
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(([t]) => {
+      for (const q of t.rates) if (q.code in PRICES.rates) PRICES.rates[q.code] = q.mid;
+      PRICES.ratesDate = t.effectiveDate; if (DATA.length) { applyPrices(); render(); }
+    }).catch(() => {});
+}
+
 /* ---------- filtrowanie i sortowanie ---------- */
 function passes(x, s, skipCountry) {
   if (x.t < KM_STEPS[s.km]) return false;
@@ -104,6 +144,7 @@ function passes(x, s, skipCountry) {
   return true;
 }
 function sorter(key, dir) {
+  if (key === 'pd') return (a, b) => (a.pd == null) - (b.pd == null) || dir * ((a.pd || 0) - (b.pd || 0)) || (b.t - a.t);
   if (key === 'n') return (a, b) => dir * -1 * a.n.localeCompare(b.n, 'pl');
   return (a, b) => (dir * ((a[key] || 0) - (b[key] || 0))) || (b.t - a.t);
 }
@@ -185,6 +226,7 @@ function activeList() {
 
 /* ---------- renderowanie ---------- */
 const ICON = {
+  ticket:'<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6.5v11" stroke-dasharray="2 2"/></svg>',
   chair:'<svg class="lft" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 6.4 22.5 2.6M12 4.5V8M5 8h14M5 8v10.6h14.2"/><circle cx="9.8" cy="11.2" r="1.7" class="f"/><circle cx="15" cy="11.2" r="1.7" class="f"/><path class="b" d="M9.8 13.8v4.8M15 13.8v4.8M9.8 18.6v3M15 18.6v3"/></svg>',
   gond:'<svg class="lft" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.6 22.5 1.8M12 3.7V7.6"/><rect x="5.5" y="7.6" width="13" height="13.6" rx="3.2"/><path d="M5.5 13.4h13M10.3 7.6v5.8M13.7 7.6v5.8"/></svg>',
   drag:'<svg class="lft" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.5 1.8 13.6 12.6"/><circle cx="8.6" cy="4.2" r="2.1" class="f"/><path class="b" d="M8.4 7.6 7.3 13.2l4.3 3.1-.3 4.4M8.3 9.4l5.1 3"/><path d="M4.2 18.4l13.6 3.9"/></svg>',
@@ -242,6 +284,7 @@ function row(x) {
     ${kmCell(x,'g')}${kmCell(x,'b')}${kmCell(x,'r')}${kmCell(x,'k')}
     <td class="lifts">${liftList(x)}</td>
     <td class="lo"><span class="st" title="Dolna stacja">${ICON.dn}${x.lo ? nf0.format(x.lo) : '–'}</span><span class="st hi" title="Górna stacja">${ICON.up}${x.hi ? nf0.format(x.hi) : '–'}<span class="u"> m</span></span></td>
+    ${priceCell(x)}
     ${distCell(x)}
 
   </tr>`;
@@ -263,11 +306,11 @@ function head() {
   const col = (k, label, sw, full) => {
     const on = state.sort === k;
     const aria = on ? ` aria-sort="${state.dir < 0 ? 'descending' : 'ascending'}"` : '';
-    return `<th scope="col"${aria}><button type="button" data-sort="${k}"${full ? ` title="${full}" aria-label="${full}"` : ''}>${sw ? `<span class="sw" style="background:var(--${sw})"></span>` : ''}${label}<span class="arr" aria-hidden="true">${on ? (state.dir < 0 ? '↓' : '↑') : ''}</span></button></th>`;
+    return `<th scope="col"${aria}><button type="button" data-sort="${k}"${full ? ` title="${full}" aria-label="${full}"` : ''}>${sw ? `<span class="sw" style="background:var(--${sw})"></span><span class="cl">${label}</span>` : label}<span class="arr" aria-hidden="true">${on ? (state.dir < 0 ? '↓' : '↑') : ''}</span></button></th>`;
   };
   return `<thead><tr>${col('n','Ośrodek')}${col('s','Ocena')}${col('t','Łącznie')}${state.combine ? col('pe','Łatwe %').replace('<th ', '<th class="bc" ') : '<th class="static bc" scope="col">Proporcje</th>'}
     ${col('g','Ziel.','green','Zielone, km')}${col('b','Nieb.','blue','Niebieskie, km')}${col('r','Czerw.','red','Czerwone, km')}${col('k','Czarne','black-bar','Czarne, km')}
-    ${col('l','Wyciągi', null, 'Kanapy, gondole i orczyki (sortuj po łącznej liczbie; po każdym typie w polu Sortuj)')}${col('lo', 'Stacje', null, 'Wysokość górnej i dolnej stacji, m n.p.m. (sortuj po dolnej)')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
+    ${col('l','Wyciągi', null, 'Kanapy, gondole i orczyki (sortuj po łącznej liczbie; po każdym typie w polu Sortuj)')}${col('lo', 'Stacje', null, 'Wysokość górnej i dolnej stacji, m n.p.m. (sortuj po dolnej)')}${col('pd', 'Karnet', null, 'Cena karnetu dziennego w zł: dorosły, sezon wysoki, przeliczona po kursie NBP (sortuj)')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
 }
 function table(rows) {
   return `<div class="scroll"><table>${head()}<tbody>${rows.map(row).join('')}</tbody></table></div>`;
@@ -406,10 +449,10 @@ function update() {
 
 /* ---------- CSV ---------- */
 function csv(rows) {
-  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Dojazd z Białegostoku km','Czas jazdy','Szerokość','Długość','Trasa dojazdu','Mapa tras','Strona'];
+  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Dojazd z Białegostoku km','Czas jazdy','Karnet dzienny zł','Karnet krótszy zł','Cena w walucie','Szerokość','Długość','Trasa dojazdu','Mapa tras','Strona'];
   const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? `"${t.replace(/"/g,'""')}"` : t; };
   const lines = rows.map(x => [cname(x.c), x.n, x.rg, x.p, nf1.format(x.s), x.sq ? 'tak' : 'szacunek', km1(x.t), nf1.format(x.g), nf1.format(x.b), nf1.format(x.r), nf1.format(x.k),
-    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, x.nr ? '' : (x.dka ? '~' : '') + x.dk, x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), x.lat, x.lon, dirUrl(x), planUrl(x), webUrl(x)].map(q).join(';'));
+    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, x.nr ? '' : (x.dka ? '~' : '') + x.dk, x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), x.pd ?? '', x.ph ? `${x.ph} (${x.phl})` : '', x.pd != null ? money(x.po, x.pc) : '', x.lat, x.lon, dirUrl(x), planUrl(x), webUrl(x)].map(q).join(';'));
   return [h.join(';'), ...lines].join('\n');
 }
 function toast(msg) {
@@ -612,6 +655,9 @@ function touchSliders() {
 
 buildSort(); syncControls(); bind(); touchSliders();
 fetch('resorts.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = prep(d); render(); })
+  .then(d => { DATA = prep(d); applyPrices(); render(); })
   .catch(err => { $('out').innerHTML = `<div class="empty"><p>Nie udało się wczytać danych ośrodków (${esc(err.message)}). Odśwież stronę.</p></div>`; $('kpi').textContent = ''; });
+fetch('prices.json').then(r => r.ok ? r.json() : Promise.reject())
+  .then(p => { PRICES = p; if (DATA.length) { applyPrices(); render(); } liveRates(); })
+  .catch(() => {});
 }
