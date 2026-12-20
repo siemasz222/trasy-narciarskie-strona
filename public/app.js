@@ -565,7 +565,47 @@ function bind() {
 
 /* ---------- start ---------- */
 load();
-buildSort(); syncControls(); bind();
+/* ---------- suwaki na ekranie dotykowym ----------
+   Przewijanie palcem góra–dół nie może przestawiać suwaków. Na ekranach dotykowych
+   suwak nie reaguje na sam dotyk: wartość zmienia się dopiero, gdy palec wyraźnie
+   przesuwa się w bok. Ruch w pionie zawsze przewija panel. */
+function touchSliders() {
+  const coarse = matchMedia('(pointer: coarse)');
+  const apply = () => document.documentElement.classList.toggle('touch-r', coarse.matches);
+  apply(); coarse.addEventListener?.('change', apply);
+  const f = $('filters'); let d = null;
+  const hit = (x, y) => [...f.querySelectorAll('input[type=range]')].find(r => {
+    const b = r.getBoundingClientRect();
+    return !r.disabled && b.width && x >= b.left - 12 && x <= b.right + 12 && y >= b.top - 8 && y <= b.bottom + 8;
+  });
+  f.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch' || !coarse.matches) return;
+    const r = hit(e.clientX, e.clientY);
+    d = r ? { r, id: e.pointerId, x: e.clientX, y: e.clientY, v: +r.value, on: false } : null;
+  });
+  f.addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.on) {
+      if (Math.abs(dx) < 10 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      d.on = true; d.x = e.clientX; d.r.classList.add('drag');
+      try { f.setPointerCapture(e.pointerId); } catch {}
+      return;
+    }
+    const r = d.r, min = +r.min, max = +r.max, step = +r.step || 1, w = r.getBoundingClientRect().width || 1;
+    let v = d.v + (e.clientX - d.x) / w * (max - min);
+    v = Math.min(max, Math.max(min, +(Math.round((v - min) / step) * step + min).toFixed(4)));
+    if (v !== +r.value) { r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }
+  });
+  const end = e => {
+    if (!d || e.pointerId !== d.id) return;
+    if (d.on) { d.r.classList.remove('drag'); d.r.dispatchEvent(new Event('change', { bubbles: true })); }
+    d = null;
+  };
+  f.addEventListener('pointerup', end); f.addEventListener('pointercancel', end);
+}
+
+buildSort(); syncControls(); bind(); touchSliders();
 fetch('resorts.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => { DATA = prep(d); render(); })
   .catch(err => { $('out').innerHTML = `<div class="empty"><p>Nie udało się wczytać danych ośrodków (${esc(err.message)}). Odśwież stronę.</p></div>`; $('kpi').textContent = ''; });

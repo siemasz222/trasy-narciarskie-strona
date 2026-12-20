@@ -90,6 +90,9 @@ output{font-variant-numeric:tabular-nums;font-weight:600;color:var(--muted);whit
 .hint{margin:6px 0 0;font-size:13px;color:var(--muted)}
 input[type=search]{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--field);font-size:16px}
 input[type=range]{width:100%;min-height:32px;accent-color:var(--accent);cursor:pointer}
+.touch-r .filters{touch-action:pan-y pinch-zoom}
+.touch-r .filters input[type=range]{pointer-events:none}
+.touch-r .filters input[type=range].drag{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 55%,transparent))}
 .switch{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer;font-size:15px;line-height:1.35}
 .switch input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--accent)}
 .mix-row{display:grid;grid-template-columns:14px minmax(0,1fr) auto;align-items:center;gap:4px 10px;margin-top:6px}
