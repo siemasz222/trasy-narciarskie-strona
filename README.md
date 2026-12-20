@@ -1,6 +1,6 @@
 # Trasy narciarskie
 
-Wyszukiwarka ośrodków narciarskich w Europie (1556 ośrodków w 38 państwach, każdy z co najmniej 2 km tras).
+Wyszukiwarka ośrodków narciarskich w Europie (1557 ośrodków w 38 państwach, każdy z co najmniej 2 km tras).
 
 ## Co potrafi
 
@@ -8,7 +8,7 @@ Wyszukiwarka ośrodków narciarskich w Europie (1556 ośrodków w 38 państwach,
 - Minimalny udział procentowy tras zielonych, niebieskich, czerwonych i czarnych. Zielone i niebieskie można łączyć w jedną grupę „łatwe”, liczoną jako udział w całości.
 - Minimalna ocena narciarzy w skali 1–5, z jednym miejscem po przecinku.
 - Ulubione: serduszko przy ośrodku i przycisk „Ulubione”, który pokazuje tylko zaznaczone (zapamiętywane w przeglądarce).
-- Ceny karnetów (dzienny i krótszy, 4 lub 3 godziny) dla ok. 80 popularnych ośrodków, przeliczone na złote po kursie NBP; sortowanie po cenie. Ceny są w `scripts/ceny_karnetow.tsv`, plik `public/prices.json` buduje `python3 scripts/build_prices.py`.
+- Ceny karnetu dziennego dla ok. 1340 ośrodków (dla kilku też krótszego, 4 lub 3 godziny), przeliczone na złote po kursie NBP; sortowanie po cenie. Ok. 80 cen zebranych ręcznie jest w `scripts/ceny_karnetow.tsv`, resztę pobiera z skiresort.com `python3 scripts/skiresort_prices.py` (do `scripts/ceny_skiresort.tsv`), a plik `public/prices.json` buduje `python3 scripts/build_prices.py`.
 - Wyszukiwarka ośrodka po fragmencie nazwy (na górze strony): pokazuje listę pasujących ośrodków do wyboru i na czas szukania wyłącza filtry.
 - Wyciągi z podziałem na kanapy, gondole i orczyki (z ikonami), filtr minimalnej liczby kanap i gondoli.
 - Państwa, wysokość dolnej i górnej stacji, przewyższenie, liczba wyciągów, ukrywanie ośrodków wchodzących w skład większych systemów.

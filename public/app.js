@@ -17,6 +17,7 @@ const SORTS = [
 const ALIAS = [
   [/Kotelnica Białczańska/, 'Białka Tatrzańska'], [/Zermatt/, 'Matterhorn Cervinia'],
   [/^Chopok/, 'Jasna Low Tatras Demänovská dolina'], [/Tatranská Lomnica/, 'Skalnaté pleso Lomnický štít Łomnica'],
+  [/^Salamandra/, 'Bańska Szczawnica Banska Stiavnica Štiavnické Bane Hodruša'],
   [/^(Kasprowy Wierch|Harenda|Stacja narciarska Małe Ciche)$/, 'Zakopane'], [/^(Soszów|Stożek)$/, 'Wisła'],
   [/^(Jaworzyna Krynicka|Słotwiny)/, 'Krynica Zdrój'], [/^KitzSki$/, 'Kitzbühel Kirchberg'],
   [/Campiglio Dolomiti di Brenta/, 'Madonna di Campiglio'], [/^Les Trois Vallées$/, '3 Vallées Courchevel Méribel Val Thorens'],
@@ -87,7 +88,7 @@ function prep(d) {
 }
 
 /* ---------- ceny karnetów ---------- */
-const CUR = {EUR:'€', CHF:'CHF', CZK:'Kč', SEK:'kr', NOK:'kr', PLN:'zł'};
+const CUR = {EUR:'€', CHF:'CHF', CZK:'Kč', GBP:'£', PLN:'zł'};
 const money = (v, c) => `${nf2.format(v).replace(/,00$/, '')} ${CUR[c] || c}`;
 // przelicza ceny na złote po kursach z PRICES.rates i dopisuje je do ośrodków
 function applyPrices() {

@@ -8,6 +8,8 @@ from shapely.strtree import STRtree
 
 EU = set("AL AD AT BY BE BA BG HR CY CZ DK EE FI FR DE GR HU IS IE IT XK LV LI LT LU MT MD MC ME NL MK NO PL PT RO RU SM RS SK SI ES SE CH UA GB GE TR AM".split())
 MIN_KM = 2.0
+# ośrodki dodane mimo krótszych tras w OpenSkiMap (na prośbę): Salamandra Resort, Banská Štiavnica
+FORCE_INCLUDE = {'2e3019414240a25dd7791828eb157be7e824e376'}
 # OpenSkiMap przypisuje państwo po pierwszym kraju, którego dotyka obszar; przy granicach bywa to błędne
 COUNTRY_FIX = [(r'cerna hora-pec', 'CZ'), (r'kaunertal', 'AT'), (r'^avoriaz', 'FR'), (r'nassfeld', 'AT'),
                (r'hochficht', 'AT'), (r'kleinwalsertal', 'AT'), (r'^soszow$', 'PL'), (r'^stozek$', 'PL')]  # ośrodki z mniejszą łączną długością tras pomijamy (pojedyncze orczyki, ośle łączki)
@@ -42,7 +44,7 @@ for f in d['features']:
     g, b, r, k = L('novice'), L('easy'), L('intermediate'), L('advanced', 'expert', 'extreme')
     fr = L('freeride')
     tot = g + b + r + k
-    if tot < MIN_KM:
+    if tot < MIN_KM and p.get('id') not in FORCE_INCLUDE:
         continue
     lon, lat = (p.get('viewportHint') or {}).get('center') or [None, None]
     geom = shape(f['geometry'])
@@ -150,7 +152,7 @@ for it in items:
     elif skimaps:
         it['sm'] = None  # brak pewnej mapy: aplikacja pokaże wyszukiwanie grafik zamiast mapy innego ośrodka
     del it['_geom']
-    RENAME = {'Bukowina': 'Bukovel', 'Jasna Low Tatras': 'Chopok (Jasná Nízke Tatry)'}
+    RENAME = {'Bukowina': 'Bukovel', 'Jasna Low Tatras': 'Chopok (Jasná Nízke Tatry)', 'Salamandra Resort': 'Salamandra (Banská Štiavnica)'}
     tidy = lambda n: RENAME.get(clean_name(n), clean_name(n))
     cn = tidy(it['n'])
     if cn != it['n']:
