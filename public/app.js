@@ -105,12 +105,22 @@ function priceTip(x) {
   const rate = x.pc === 'PLN' ? '' : ` · kurs NBP ${nf4.format(PRICES.rates[x.pc])} zł${PRICES.ratesDate ? ` z ${PRICES.ratesDate.split('-').reverse().join('.')}` : ''}`;
   return `Karnet dzienny ${money(x.po, x.pc)}${x.pho ? `, ${x.phl}: ${money(x.pho, x.pc)}` : ''}${rate}. Dorosły, sezon ${PRICES.season}, cena w kasie w sezonie wysokim${x.pn ? ` (${x.pn})` : ''}. Online bywa taniej.`;
 }
+// widoczna linijka szczegółów (na telefonie, gdzie dymek po przytrzymaniu się nie pokazuje)
+function priceInfo(x) {
+  const parts = [];
+  if (x.pc !== 'PLN') {
+    parts.push(`${money(x.po, x.pc)}${x.pho ? `, ${x.phl} ${money(x.pho, x.pc)}` : ''}`);
+    parts.push(`kurs NBP ${nf4.format(PRICES.rates[x.pc])} zł${PRICES.ratesDate ? ` z ${PRICES.ratesDate.split('-').reverse().join('.')}` : ''}`);
+  }
+  if (x.pn) parts.push(x.pn);
+  return parts.length ? `<span class="kx">${esc(parts.join(' · '))}</span>` : '';
+}
 function priceCell(x) {
   if (x.pd == null) return `<td class="kr none"><span class="u" title="Brak ceny karnetu w danych">–</span></td>`;
   const tip = esc(priceTip(x));
   return `<td class="kr" title="${tip}">${ICON.ticket}<a class="k" href="${esc(x.pu)}" target="_blank" rel="noopener"><span class="kd"><b>${nf0.format(x.pd)} zł</b><small> dzień</small></span>`
     + `${x.ph ? `<span class="kh"><b>${nf0.format(x.ph)} zł</b><small> ${esc(x.phl)}</small></span>` : ''}</a>`
-    + `<a class="src" href="${esc(x.pu)}" target="_blank" rel="noopener" aria-label="Źródło ceny karnetu: ${esc(x.n)}">źródło</a></td>`;
+    + `<a class="src" href="${esc(x.pu)}" target="_blank" rel="noopener" aria-label="Źródło ceny karnetu: ${esc(x.n)}">źródło</a>${priceInfo(x)}</td>`;
 }
 // kursy NBP na dziś; gdy się nie uda, zostają kursy zapisane w prices.json
 function liveRates() {
