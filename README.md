@@ -9,6 +9,7 @@ Wyszukiwarka ośrodków narciarskich w Europie (1557 ośrodków w 38 państwach,
 - Minimalna ocena narciarzy w skali 1–5, z jednym miejscem po przecinku.
 - Ulubione: serduszko przy ośrodku i przycisk „Ulubione”, który pokazuje tylko zaznaczone (zapamiętywane w przeglądarce).
 - Ceny karnetu dziennego dla ok. 1340 ośrodków (dla kilku też krótszego, 4 lub 3 godziny), przeliczone na złote po kursie NBP; sortowanie po cenie. Ok. 80 cen zebranych ręcznie jest w `scripts/ceny_karnetow.tsv`, resztę pobiera z skiresort.com `python3 scripts/skiresort_prices.py` (do `scripts/ceny_skiresort.tsv`), a plik `public/prices.json` buduje `python3 scripts/build_prices.py`.
+- Na telefonie można dodać stronę do ekranu głównego (menu przeglądarki, „Dodaj do ekranu głównego” lub „Zainstaluj aplikację”): ma własną ikonę i otwiera się na pełnym ekranie jak aplikacja.
 - Wyszukiwarka ośrodka po fragmencie nazwy (na górze strony): pokazuje listę pasujących ośrodków do wyboru i na czas szukania wyłącza filtry.
 - Wyciągi z podziałem na kanapy, gondole i orczyki (z ikonami), filtr minimalnej liczby kanap i gondoli.
 - Państwa, wysokość dolnej i górnej stacji, przewyższenie, liczba wyciągów, ukrywanie ośrodków wchodzących w skład większych systemów.
