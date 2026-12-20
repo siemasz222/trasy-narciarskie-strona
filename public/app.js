@@ -329,6 +329,9 @@ function renderSearch() {
     : `<div class="empty"><p>Nie ma ośrodka, którego nazwa zawiera „${esc(s.q)}”. Sprawdź pisownię albo wpisz krótszy fragment.</p><button type="button" class="btn" data-act="qclear">Wyczyść wyszukiwanie</button></div>`;
 }
 
+// liczba ośrodków spełniających filtry, obok nagłówka „Filtry”
+function hits(n) { $('fHits').textContent = `${nf0.format(n)} ${plural(n,'ośrodek','ośrodki','ośrodków')}`; }
+
 function render() {
   outputs();
   const s = state;
@@ -340,10 +343,12 @@ function render() {
   $('fNoteB').textContent = searching ? 'Wyczyść wyszukiwanie' : 'Pokaż wszystkie ośrodki';
   $('fNoteB').dataset.act = searching ? 'qclear' : 'favoff';
   $('qClear').hidden = !searching;
-  if (searching) { renderSearch(); return; }
+  const nHits = (searching || favMode) ? DATA.filter(x => passes(x, s, true) && (!s.cs.length || s.cs.includes(x.c))).length : 0;
+  if (searching) { hits(nHits); renderSearch(); return; }
   const base = favMode ? DATA.filter(x => FAV.has(x.id)) : DATA.filter(x => passes(x, s, true));
   const rows = (favMode ? base : base.filter(x => !s.cs.length || s.cs.includes(x.c))).sort(sorter(s.sort, s.dir));
   lastRows = rows;
+  hits(favMode ? nHits : rows.length);
 
   // liczniki przy państwach (bez filtra państw)
   const cnt = {};

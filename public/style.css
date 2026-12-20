@@ -80,7 +80,9 @@ h1,h2{text-wrap:balance}
 .layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;padding-block:20px 48px}
 .filters{position:sticky;top:12px;align-self:start;max-height:calc(100dvh - 24px);overflow:auto;background:var(--panel);border-radius:16px;padding:16px 18px 20px;overscroll-behavior:contain;box-shadow:var(--shadow);border-top:4px solid var(--sun)}
 .f-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.f-head h2{font-size:24px;flex:1}
+.f-head h2{font-size:24px;flex:1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
+.f-hits{font:600 14px/1 Barlow,system-ui,sans-serif;letter-spacing:0;background:light-dark(#e1f0fa,#12364d);color:var(--accent);border-radius:999px;padding:6px 10px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.filters.muted .f-hits{opacity:.6}
 .f-sec{padding-block:14px;border-top:1px solid var(--line)}
 .f-head + .f-sec{border-top:0}
 .f-sec h3{font-size:17px;font-weight:600;margin-bottom:8px}
