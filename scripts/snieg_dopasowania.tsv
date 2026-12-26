@@ -1,0 +1,99 @@
+# Dodatkowe dopasowania do raportów śniegowych skiresort.com (ośrodki spoza ceny_skiresort.tsv); czyta je scripts/snow.py
+# id ośrodka	nazwa w adresie skiresort.com	nazwa u nas
+23365b5cea5dad5b58d9ffc5506ff573f96cb70b	les-3-vallees-val-thorens-les-menuires-meribel-courchevel	Courchevel
+e13d9d82f727b3101571e54b9aeeb900a8286337	les-3-vallees-val-thorens-les-menuires-meribel-courchevel	Méribel
+d5ff708ce6a4ab382afaeb81310e7317494b6fbb	laax-flims-falera	Laax
+c5107fc2eb3f59b23211a3251a229b06d36f765c	st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg	Lech/Zürs
+075db540453d13b0e660135085f40523940b95ba	les-3-vallees-val-thorens-les-menuires-meribel-courchevel	Les Ménuires
+96f96948c612f42736d58a6f611ca1e3a35648cb	les-portes-du-soleil-morzine-avoriaz-les-gets-chatel-morgins-champery	Les Gets-Morzine
+d210749c7adc4fdc852aac0e3b69530791dfbe77	les-portes-du-soleil-morzine-avoriaz-les-gets-chatel-morgins-champery	Champéry – Les Crosets – Champoussin – Morgins
+1825ccefe05db9e39217cb2e2bdc8aa4a6aeac94	les-portes-du-soleil-morzine-avoriaz-les-gets-chatel-morgins-champery	Avoriaz
+42e7619de4170fbbc68d4be51114f7cf54fb0d30	adelboden-lenk-chuenisbaergli-silleren-hahnenmoos-metsch	Adelboden - Lenk
+5ffd86e2374dc98261a846de36bfc510ab758dfc	alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski	Monterosa Ski
+9b2093b6f51e5451ed93006189f00a937cefc2c6	belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa	Val di Fassa
+f94a892361e284e65c670fa761f010ba207ff189	gurgl-obergurgl-hochgurgl	Obergurgl-Hochgurgl
+f9beaf4e37ef88b422b9ee4aa2ae9224f10afd02	st-moritz-corviglia	Corviglia
+b1a655113e872a26a397061747cc833b8a6932b2	via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre	Montgenèvre
+a82f34f376325886d7e9645f44a5f0e20084e78f	via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre	Sauze D'Oulx
+7512fc8f0f012bbc88e7e68cb48fdf60b8053429	rinderberg-saanersloch-horneggli-zweisimmen-saanenmoeser-schoenried-st-stephan	Schönried - Saanenmöser - Zweisimmen - St. Stephan
+05ec7627488328fb30e0d502b021045a348af622	espace-lumiere-pra-loup-val-dallos	Val d'Allos - La Foux
+8209eb8445fb31f73b7de8b2a3c022ea8d2cdf3b	brandnertal-brand-buerserberg	Brandnertal – Brand/​Bürserberg
+29248afecbb89253d31145bb08025956c1bfb71a	st-anton-st-christoph-stuben-lech-zuers-warth-schroecken-ski-arlberg	Warth-Schröcken
+2cbe407409b5340a8a35266314043918b4f7526f	savognin	Savognin
+97e9df8fc8d999cf9e62628866e49af00598fba0	titlis-engelberg	Engelberg Titlis
+13756027a3c85c2f3e1b8742865baa4f2469a277	corvatsch-furtschellas	Corvatsch-Furtschellas
+5c965369d0727ccd79ab98ae91909542a33c7fe6	via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre	Claviere
+36da32b0d64a237aaef78a50ac4ec789c3b89477	idre-fjaell	Idre Fjäll
+bd7b3458f542e69b67d1aadb4d474ffe5f5aa157	via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre	Sansicario
+b0bddc47ef4ca3986252ef0f2a22daa242427f15	hinterstoder-hoess	Skigebiet Hinterstoder
+696bb1ffa7c5cbea2123abdb0821791dfaaad100	chaeserrugg-unterwasser-alt-st-johann-toggenburg	Chäserrugg-Alt St. Johann
+b9dc9702b0595480837d45098fa72c625df05c55	schladming-planai-hochwurzen-hauser-kaibling-reiteralm-4-berge-skischaukel	Hauser Kaibling
+bb224ef16ede59ec7a913d61dd9dc6dc2cf43fe6	cimone-montecreto-sestola-le-polle	Cimone, Area sciistica Monte Cimone
+3441d53144d19fbaf25194064618ba30a2b4e854	gaustablikk-rjukan	Gausta skisenter
+d6419e857f84da3c06e3c910a1f0122eb3f8fba1	golm	Golm
+08c17237e63893cd6cda8ad038a3cd30c0796ea0	gargellen	Gargellen
+6f191d7d668cc5585e972733711d6b72ca99b5db	elsigen-metsch-frutigen	Elsigenalp
+5f7de23fab06265e451f0b12f9336071f2f5fbec	schladming-planai-hochwurzen-hauser-kaibling-reiteralm-4-berge-skischaukel	Reiteralm
+097fee0cf52b5c5a295f4a2ca1af6e8b261e5da9	zermatt-breuil-cervinia-valtournenche-matterhorn	Valtournenche
+9ebf3503311da1c2e8d04a89c04e678a0d347367	ruka	Rukatunturi
+0e26601b28e950ea854b8e85adb5aa0a51ecc97f	grossglockner-heiligenblut	Großglockner Heiligenblut
+27209349e8b427e3a4a93cd1022e3a392cb08c18	wurzeralm-spital-am-pyhrn	Wurzeralm
+44e5bfbfe3e11ad75d642cc4225aaab79a936d91	les-portes-du-soleil-morzine-avoriaz-les-gets-chatel-morgins-champery	Torgon
+13ba869607d22e177654c6366ae9dc746b8db0f2	les-3-vallees-val-thorens-les-menuires-meribel-courchevel	Orelle
+16766c0a18951eaee26a3bb22c6494ceb9d198de	hochkar-goestling	Hochkar
+076ac97cbe83353dbe1443b863343a1c5baf1f2b	hochficht	Hochficht-Böhmerwald
+39d7d65463d79bff2f3267daa678c3cce9a0e1d7	hochkoessen-unterberghorn-koessen	Hochkössen - Unterberghorn
+48f49671caa110fdb9c9cc7bd29b42ff16e43a1e	bellwald	Bellwald
+2efc8d2bd391f45727850bda54d8c8ae4acb6f12	argentera	Argentera
+c0dec51b1498c75d43a55e894b5a7bd5f7e07fb2	oetscher-lackenhof-gaming	Lackenhof - Ötscher
+cb8c6de1ef0955c0dc5db93eeea711855c0a2ac0	lac-blanc	Lac Blanc
+74b11097056348d4cf78c158c5ecec65a67ed4c6	engstligenalp-adelboden	Engstligenalp
+bbee996f84713640d893567e421ca931d1130f76	annaberg	Annaberg
+763f564071c847b24b7be54dd713dff54ed3d95a	semenic	Semenic
+81e980bbf87fcc3426b0a95e073459f959de3bf8	moenichkirchen-mariensee	Mönichkirchen - Mariensee
+1563f296e90c481517071fb4d6413ab5325bb620	monte-avena	Monte Avena
+055e65808fd94a94664687ba58391620fe0fe435	palumbosila	Villaggio Palumbo
+a2f9671181ef85b1249d05539a016a62b30a50d7	parang	Parâng
+7f9cb5d62a394e9ef3f71449dc88ca24ef4b5e2a	scanno-monte-rotondo	Scanno
+bd9b1d2857bf12958ff893763d15526a460500d4	gaberl-plankogel-salla-maria-lankowitz	Gaberl
+4a5493d0eb8061c13a15502d8bf830ce4b66c65f	monte-baldo-malcesine-pra-alpesina	Prà Alpesina
+7617186c8f3c9ee816ec5a24285942c23d0579d4	bachledova-jezersko-frankova	Bachledova dolina
+3cd13c16cd6bf432a6ae1b11938049b41bb0c9b7	paljakka	Paljakan matkailu- ja hiihtokeskus
+5dcafeafceda52c433e1ab827ea0801d364bf752	etna-south-nicolosi	Etna Sud/Nicolosi
+00f4e89f9a85eb2d4b489c7cd34ba08421a87486	vallefura-pescocostanzo	Valle Fura
+be185e2b11d121bfd9ed2576cb77a36b33b6255b	pratospilla	Area Sciistica Pratospilla
+43e455eb40db7f626048b23819e1657b6956fa0e	mont-ventoux-sud	Chalet Reynard (Mont Ventoux)
+535d5286b8d9d759e97c4727467dd9ad3f1ec13b	goulier	Goulier-Neige
+9cc1615c249cfe3cbf395aa4857f1c91f750ab2c	rigi-scheidegg-burggeist	Rigi-Scheidegg
+8ff1caab0ddcecd2427374f53dd219f7f3b9bbba	selvarotonda-cittareale	Selvarotonda
+08ca2a8dc86697492635aaa4a3766595862e24d6	vatra-dornei	Vatra Dornei
+154c765a068a98792894f1ad278635af19d5a3fb	kristberg-silbertal	Kristberg-Silbertal
+5e43be6d6f357120b3833e3e8774b66be917e7b1	vranca	Nový Hrozenkov - Vranča
+70a53f98c72e7076084008d5099fad2743b711ef	caldirola-monte-gropa	Caldirola
+8e82973a2b3a395ad08cb004a2ac40a3d86a61c2	arabichl-kirchberg-am-wechsel	Arabichl
+e1bdf59b92710072c1fa86ea76bee3f07cad6904	skaidi	Skaidi
+864c0e04218bbd3cb1017d671a620cb0e5a81c2b	passo-godi-scanno	Passo Godi di Scanno
+9636ab95c9f53ed6fe5f99e1e25a495ac811eb69	colle-di-joux	Colle di Joux
+f959273518ba72d7f047c7a6e5d468b2de464321	kaberlaba	Kaberlaba
+78161fbb0860e6518de26e9eb9b3644015570144	soelen-ulvaaberget	(bez nazwy)
+4ee7b3e755f3308450199558c5f110a7313a48c5	skalanka-zwardon	Skalanka
+5b0f380400a75659ef69f348f5aef2f5f3d3df41	saint-urcize	Saint-Urcize
+d4b64239e05cb37babe0fe5ab3db515add59104c	hirtenteich-essingen-lauterburg-aalen	Hirtenteich
+17e448fea557b09ea192ecd4bb1d9c1d0bcec21d	piano-battaglia	Piano Battaglia
+5555921b8c5f05339b61e805ae079312892f4f16	monte-prata-castelsantangelo-sul-nera	Monte Prata
+4c98f3488a84a7fd37656e3a94b4289d4a720448	les-bagenelles-sainte-marie-aux-mines	Le Col des Bagenelles
+4d52234e1c8f4fa9e3a3f06b8ccaada5f5904fa8	passo-san-leonardo	Passo San Leonardo
+080bbb67-eefb-5f1e-85ae-16a98bd55a52	halblech	(bez nazwy)
+2c0994f023f0441b4983abd0a1548674883991b3	monte-piselli-san-giacomo	Monte Piselli
+99d3030bb7634dc0ccdb536364bb6d97b22b0524	rarau-campulung-moldovenesc	Pârtia de schi Rarău, Rarău Ski Resort
+0f7c3e8e41594732c575bf9d9d006ca90143a35e	meix-musy-pierre-a-feu-val-de-morteau	Site du Meix Musy
+f1ca6291419f1727c30f8e108e9a5cc72c389c7e	rusin-ski-bukowina-tatrzanska	Rusiń-Ski
+1f3729895d037c3a4af172f9e14af0f4d55604d1	gura-humorului	Gura Humorului
+c27cb608-5672-5fda-bf83-1e8cde381694	karsee-wangen-im-allgaeu	(bez nazwy)
+15888d0ef4fcd1ea3f67698c9c31d44acae3542b	lisak-stribrna	Stříbrná - Lišák
+1b197618f5a80d4086f93d68118e149df79f3f49	piekna-gora-goldap	Piękna Góra
+21dd6141a9cbcca88faf456634b7e5d3b9affbcd	luna-ses	Luna Şes
+564cfc0909387b9f2f2acf3237034a47bb49089e	marela-kisovec-zagorje-ob-savi	Marela
+477166f7-f6cb-5c01-b179-73d708a847e5	hohe-acht-jammelshofen-kaltenborn	(bez nazwy)
+a2e86393f511a6d3f79885631d2bce3dda17f484	borsec	Borsec
+4edcd52d7911f4845f13e55a657f96f1c5257d86	schulenberg-skialpinum	Ski-Alpinum Schulenberg

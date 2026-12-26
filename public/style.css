@@ -201,6 +201,8 @@ td.lo{font-weight:600}
 td.lo .st{display:inline-flex;align-items:center}
 td.lo .st + .st{margin-left:6px}
 td.lo .st .u{margin-left:3px}
+td.lo .snow{margin-left:4px;color:var(--accent);font-weight:600;white-space:nowrap;text-decoration:none}
+td.lo .snow:hover{text-decoration:underline}
 td.lo .st .alt{width:15px;height:15px;margin-right:1px}
 .alt{width:17px;height:17px;flex:none;vertical-align:-3px;margin-right:4px;stroke-linecap:round;stroke-linejoin:round}
 .alt .m{fill:light-dark(#7aa7c9,#3f6d8f)}
@@ -311,6 +313,7 @@ td.kr .kx{display:none}
   .dv{text-align:left;display:flex;gap:10px;align-items:baseline}
   a.route{width:44px;height:44px;order:-1}
   td.lo{grid-column:1/-1;font-size:15px}
+  td.lo .snow{padding:6px 0}
   td.lo::before{content:"stacje ";color:var(--muted);font-weight:400}
 
   td.bar-c{grid-column:1/-1}
@@ -325,3 +328,4 @@ td.kr .kx{display:none}
 @media (min-width:1251px) and (max-width:1400px){.layout{grid-template-columns:240px minmax(0,1fr)}}
 @media (min-width:901px){th .sw{width:14px;height:14px;border-radius:4px}th .cl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media (min-width:901px) and (max-width:1060px){th.bc,td.bar-c{display:none}td.nm{min-width:130px}}
+@media (min-width:901px){td.lo .st{display:flex;justify-content:flex-end}td.lo .st + .st{margin-left:0}}

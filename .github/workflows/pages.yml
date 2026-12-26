@@ -1,11 +1,13 @@
 name: GitHub Pages
 
 # Po każdej zmianie na main kopiuje katalog public/ na gałąź gh-pages,
-# z której GitHub Pages serwuje stronę.
+# z której GitHub Pages serwuje stronę. Codziennie rano robi to samo ze świeżą grubością śniegu.
 on:
   push:
     branches: [main]
     paths: ['public/**']
+  schedule:
+    - cron: '17 5 * * *'   # 6:17 zimą, czas polski
   workflow_dispatch:
 
 permissions:
@@ -20,6 +22,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Pobierz grubość śniegu
+        run: |
+          python3 scripts/snow.py && exit 0
+          echo "::warning::Nie udało się pobrać śniegu, zostają dane z ostatniego wdrożenia"
+          curl -sf -o /tmp/snow.json "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/snow.json" \
+            && python3 -m json.tool /tmp/snow.json /dev/null && cp /tmp/snow.json public/snow.json || true
       - name: Wypchnij public/ na gh-pages
         run: |
           cd public

@@ -134,6 +134,16 @@ function liveRates() {
     }).catch(() => {});
 }
 
+/* ---------- pokrywa śnieżna ---------- */
+let SNOW = null;  // snow.json: {updated: data pobrania, s: {id: [dół cm, góra cm, nazwa w adresie skiresort.com]}}
+const SNOW_MAX_DAYS = 7;  // starszych danych nie pokazujemy
+function applySnow() {
+  if (!SNOW || !DATA.length) return;
+  const ok = (Date.now() - Date.parse(SNOW.updated)) / 864e5 <= SNOW_MAX_DAYS;
+  for (const x of DATA) [x.sl, x.sh, x.su] = ok && SNOW.s[x.id] || [null, null, null];
+}
+const snowTag = (x, v, where) => v == null ? '' : ` <a class="snow" href="https://www.skiresort.com/en/ski-resort/${esc(x.su)}/snow-report/" target="_blank" rel="noopener" title="Pokrywa śniegu przy ${where} stacji: ${v} cm. Stan z ${SNOW.updated.split('-').reverse().join('.')}, źródło: skiresort.com">(${v} cm)</a>`;
+
 /* ---------- filtrowanie i sortowanie ---------- */
 function passes(x, s, skipCountry) {
   if (x.t < KM_STEPS[s.km]) return false;
@@ -294,7 +304,7 @@ function row(x) {
     <td class="bar-c"><div class="bar" role="img" aria-label="${barTip}" title="${barTip}">${bar}</div>${easy}</td>
     ${kmCell(x,'g')}${kmCell(x,'b')}${kmCell(x,'r')}${kmCell(x,'k')}
     <td class="lifts">${liftList(x)}</td>
-    <td class="lo"><span class="st" title="Dolna stacja">${ICON.dn}${x.lo ? nf0.format(x.lo) : '–'}</span><span class="st hi" title="Górna stacja">${ICON.up}${x.hi ? nf0.format(x.hi) : '–'}<span class="u"> m</span></span></td>
+    <td class="lo"><span class="st" title="Dolna stacja">${ICON.dn}${x.lo ? nf0.format(x.lo) : '–'}${x.sl == null ? '' : '<span class="u"> m</span>'}${snowTag(x, x.sl, 'dolnej')}</span><span class="st hi" title="Górna stacja">${ICON.up}${x.hi ? nf0.format(x.hi) : '–'}<span class="u"> m</span>${snowTag(x, x.sh, 'górnej')}</span></td>
     ${priceCell(x)}
     ${distCell(x)}
 
@@ -321,7 +331,7 @@ function head() {
   };
   return `<thead><tr>${col('n','Ośrodek')}${col('s','Ocena')}${col('t','Łącznie')}${state.combine ? col('pe','Łatwe %').replace('<th ', '<th class="bc" ') : '<th class="static bc" scope="col">Proporcje</th>'}
     ${col('g','Ziel.','green','Zielone, km')}${col('b','Nieb.','blue','Niebieskie, km')}${col('r','Czerw.','red','Czerwone, km')}${col('k','Czarne','black-bar','Czarne, km')}
-    ${col('l','Wyciągi', null, 'Kanapy, gondole i orczyki (sortuj po łącznej liczbie; po każdym typie w polu Sortuj)')}${col('lo', 'Stacje', null, 'Wysokość górnej i dolnej stacji, m n.p.m. (sortuj po dolnej)')}${col('pd', 'Karnet', null, 'Cena karnetu dziennego w zł: dorosły, sezon wysoki, przeliczona po kursie NBP (sortuj)')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
+    ${col('l','Wyciągi', null, 'Kanapy, gondole i orczyki (sortuj po łącznej liczbie; po każdym typie w polu Sortuj)')}${col('lo', 'Stacje', null, 'Wysokość dolnej i górnej stacji, m n.p.m.; w nawiasie grubość pokrywy śniegu w cm (sortuj po dolnej)')}${col('pd', 'Karnet', null, 'Cena karnetu dziennego w zł: dorosły, sezon wysoki, przeliczona po kursie NBP (sortuj)')}${col('d', 'Dojazd', null, 'Odległość drogowa z Białegostoku (sortuj); czas jazdy sortujesz w polu Sortuj')}</tr></thead>`;
 }
 function table(rows) {
   return `<div class="scroll"><table>${head()}<tbody>${rows.map(row).join('')}</tbody></table></div>`;
@@ -460,10 +470,10 @@ function update() {
 
 /* ---------- CSV ---------- */
 function csv(rows) {
-  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Dojazd z Białegostoku km','Czas jazdy','Karnet dzienny zł','Karnet krótszy zł','Cena w walucie','Szerokość','Długość','Trasa dojazdu','Mapa tras','Strona'];
+  const h = ['Państwo','Ośrodek','Region','Część systemu','Ocena','Ocena z opinii','Łącznie km','Zielone km','Niebieskie km','Czerwone km','Czarne km','Zielone %','Niebieskie %','Czerwone %','Czarne %','Wyciągi','Dolna stacja m','Górna stacja m','Śnieg na dole cm','Śnieg na górze cm','Dojazd z Białegostoku km','Czas jazdy','Karnet dzienny zł','Karnet krótszy zł','Cena w walucie','Szerokość','Długość','Trasa dojazdu','Mapa tras','Strona'];
   const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? `"${t.replace(/"/g,'""')}"` : t; };
   const lines = rows.map(x => [cname(x.c), x.n, x.rg, x.p, nf1.format(x.s), x.sq ? 'tak' : 'szacunek', km1(x.t), nf1.format(x.g), nf1.format(x.b), nf1.format(x.r), nf1.format(x.k),
-    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, x.nr ? '' : (x.dka ? '~' : '') + x.dk, x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), x.pd ?? '', x.ph ? `${x.ph} (${x.phl})` : '', x.pd != null ? money(x.po, x.pc) : '', x.lat, x.lon, dirUrl(x), planUrl(x), webUrl(x)].map(q).join(';'));
+    Math.round(x.pg), Math.round(x.pb), Math.round(x.pr), Math.round(x.pk), x.l, x.lo, x.hi, x.sl ?? '', x.sh ?? '', x.nr ? '' : (x.dka ? '~' : '') + x.dk, x.nr ? '' : (x.dta ? '~' : '') + hm(x.dt), x.pd ?? '', x.ph ? `${x.ph} (${x.phl})` : '', x.pd != null ? money(x.po, x.pc) : '', x.lat, x.lon, dirUrl(x), planUrl(x), webUrl(x)].map(q).join(';'));
   return [h.join(';'), ...lines].join('\n');
 }
 function toast(msg) {
@@ -666,9 +676,12 @@ function touchSliders() {
 
 buildSort(); syncControls(); bind(); touchSliders();
 fetch('resorts.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = prep(d); applyPrices(); render(); })
+  .then(d => { DATA = prep(d); applyPrices(); applySnow(); render(); })
   .catch(err => { $('out').innerHTML = `<div class="empty"><p>Nie udało się wczytać danych ośrodków (${esc(err.message)}). Odśwież stronę.</p></div>`; $('kpi').textContent = ''; });
 fetch('prices.json').then(r => r.ok ? r.json() : Promise.reject())
   .then(p => { PRICES = p; if (DATA.length) { applyPrices(); render(); } liveRates(); })
+  .catch(() => {});
+fetch('snow.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject())
+  .then(p => { SNOW = p; if (DATA.length) { applySnow(); render(); } })
   .catch(() => {});
 }
