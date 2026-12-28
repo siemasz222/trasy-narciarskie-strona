@@ -676,7 +676,7 @@ function touchSliders() {
 
 buildSort(); syncControls(); bind(); touchSliders();
 fetch('resorts.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = prep(d); applyPrices(); applySnow(); render(); })
+  .then(d => { DATA = prep(d); applyPrices(); applySnow(); render(); offReady(); })
   .catch(err => { $('out').innerHTML = `<div class="empty"><p>Nie udało się wczytać danych ośrodków (${esc(err.message)}). Odśwież stronę.</p></div>`; $('kpi').textContent = ''; });
 fetch('prices.json').then(r => r.ok ? r.json() : Promise.reject())
   .then(p => { PRICES = p; if (DATA.length) { applyPrices(); render(); } liveRates(); })
@@ -684,4 +684,200 @@ fetch('prices.json').then(r => r.ok ? r.json() : Promise.reject())
 fetch('snow.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reject())
   .then(p => { SNOW = p; if (DATA.length) { applySnow(); render(); } })
   .catch(() => {});
+
+/* ---------- oferty biur ----------
+   offers.json buduje codziennie scripts/oferty.py. Oferta: i – identyfikator, b – biuro, n – nazwa, d1/d2 – pierwszy i ostatni dzień,
+   loc – miejsce, r – id ośrodka z naszej listy (rn: to tylko najbliższy), p – cena za osobę w zł, po – cena przed obniżką, p2 – cena za 2 osoby, u – adres,
+   t – dojazd, tp – dopłaty do dojazdu, ski – skipass w cenie (null = nie wiadomo), sz – wielkości pokoi, st – full/few,
+   lm – last minute według biura, mt – biuro ma też inne terminy, rt/rc – ocena i liczba opinii, h – historia cen [data, cena] (w euro, gdy jest pe) */
+let OFF = null, offErr = '', offShown = 0, offList = [], offTab = false;
+const OFF_PAGE = 40, OFF_STORE = 'trasy-narciarskie:oferty', TRK_STORE = 'trasy-narciarskie:sledzone', LM_DAYS = 30, DAY = 864e5;
+const TRANS = {bus:'Autokar', air:'Samolot', own:'Dojazd własny', tr:'Transfer z lotniska'};
+const offFresh = () => ({kind:'', a:'', z:'', min:0, max:0, t:[], ski:'', ppl:0, q:'', ag:[], full:false, trk:false, sort:'d'});
+let of = offFresh();
+try { of = {...of, ...JSON.parse(localStorage.getItem(OFF_STORE) || '{}'), q:'', trk:false}; } catch (e) {}
+// śledzone: o – wyjazdy z ostatnio widzianą ceną, b – biura z migawką cen wszystkich ofert {id: cena}
+let TRK = {o:{}, b:{}};
+try { const t = JSON.parse(localStorage.getItem(TRK_STORE)); if (t && t.o && t.b) TRK = t; } catch (e) {}
+const saveTrk = () => { try { localStorage.setItem(TRK_STORE, JSON.stringify(TRK)); } catch (e) { toast('Przeglądarka nie pozwoliła zapisać śledzenia'); } };
+const saveOff = () => { try { localStorage.setItem(OFF_STORE, JSON.stringify(of)); } catch (e) {} };
+const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const dFmt = (s, year) => day(s).toLocaleDateString('pl-PL', {day:'numeric', month:'numeric', ...(year ? {year:'numeric'} : {})});
+const dSpan = o => `${day(o.d1).toLocaleDateString('pl-PL', {weekday:'short'})} ${dFmt(o.d1)} – ${day(o.d2).toLocaleDateString('pl-PL', {weekday:'short'})} ${dFmt(o.d2, true)}`;
+const oDays = o => Math.round((day(o.d2) - day(o.d1)) / DAY) + 1;
+const oZl = v => `${nf0.format(v)} zł`;
+// cena do porównań w czasie: przy ofertach w euro liczy się euro, żeby wahania kursu nie udawały zmiany ceny
+const tv = o => o.pe || o.p, tz = (v, o) => `${nf0.format(v)} ${o.pe ? '€' : 'zł'}`;
+const offers = n => `${nf0.format(n)} ${plural(n, 'oferta', 'oferty', 'ofert')}`;
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const isLm = o => !!o.lm || (day(o.d1) - today()) / DAY <= LM_DAYS;
+const oUp = o => OFF.b[o.b].upd === OFF.updated;
+const ext = u => /^https:\/\//.test(u || '') ? esc(u) : '#';
+// cena przy wybranym dojeździe: biura podają dopłatę do samolotu albo zniżkę za dojazd własny
+function oPrice(o) {
+  if (!of.t.length || !o.tp) return o.p;
+  const m = (o.t || []).filter(t => of.t.includes(t));
+  return m.length ? o.p + Math.min(...m.map(t => o.tp[t] || 0)) : o.p;
+}
+function offPass(o, skipPpl) {
+  if (day(o.d1) < today()) return false;
+  if (of.trk && !TRK.o[o.i] && !TRK.b[o.b]) return false;
+  if (!of.full && o.st === 'full' && !(of.trk && TRK.o[o.i])) return false;
+  if (of.kind && (of.kind === 'lm') !== isLm(o)) return false;
+  if (of.a && o.d1 < of.a || of.z && o.d2 > of.z) return false;
+  const n = oDays(o);
+  if (of.min && n < of.min || of.max && n > of.max) return false;
+  if (of.t.length && !(o.t || []).some(t => of.t.includes(t))) return false;
+  if (of.ski && o.ski !== (of.ski === '1')) return false;
+  if (of.ag.length && !of.ag.includes(o.b)) return false;
+  if (of.q && !fold(of.q).split(/\s+/).every(w => o._f.includes(w))) return false;
+  return skipPpl || !of.ppl || (o.sz || []).includes(of.ppl);
+}
+// ocena w skali 0–1 do sortowania: najpierw ocena samego wyjazdu, potem biura
+const oScore = o => o.rt ? 1 + o.rt[0] / o.rt[1] : OFF.b[o.b].rating ? OFF.b[o.b].rating[0] / OFF.b[o.b].rating[1] : 0;
+const oSort = {d:(a, b) => a.d1.localeCompare(b.d1) || oPrice(a) - oPrice(b), p:(a, b) => oPrice(a) - oPrice(b),
+  pd:(a, b) => oPrice(a) / oDays(a) - oPrice(b) / oDays(b), s:(a, b) => oScore(b) - oScore(a) || (b.rc || 0) - (a.rc || 0) || oPrice(a) - oPrice(b)};
+const opin = n => `${nf0.format(n)} ${plural(n, 'opinia', 'opinie', 'opinii')}`;
+function agRate(b) {
+  if (!b.rating) return `<span class="o-none">ocena biura: brak danych</span>${b.gl ? ` <a href="${ext(b.gl)}" target="_blank" rel="noopener">poszukaj w Google</a>` : ''}`;
+  return `<span><b class="st1">★</b> ${nf1.format(b.rating[0])}/${b.rating[1]} ocena biura</span> <a href="${ext(b.src)}" target="_blank" rel="noopener">${opin(b.count)}${b.srcn ? ', ' + esc(b.srcn) : ''}${b.date ? ', stan z ' + esc(b.date) : ''}</a>`;
+}
+const bell = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg>';
+function offCard(o) {
+  const b = OFF.b[o.b], x = o.r && resById[o.r], p = oPrice(o), h = o.h || [], ch = h.length > 1 ? h[h.length - 1][1] - h[h.length - 2][1] : 0, on = !!TRK.o[o.i];
+  const tr = (o.t || []).map(t => { const v = o.tp?.[t]; return `<span class="tag">${TRANS[t]}${v ? ` ${v > 0 ? '+' : '−'}${oZl(Math.abs(v))}` : ''}</span>`; }).join('');
+  const sz = (o.sz || []).length ? `<span class="tag">${o.sz.length > 2 && o.sz[o.sz.length - 1] - o.sz[0] === o.sz.length - 1 ? `${o.sz[0]}–${o.sz[o.sz.length - 1]}` : o.sz.join(', ')}-os.</span>` : '';
+  return `<article class="offer${o.st === 'full' ? ' full' : ''}" data-i="${o.i}">
+    <div class="o-main">
+      <p class="o-when"><b>${dSpan(o)}</b> · ${oDays(o)} dni${isLm(o) ? ' <span class="badge">last minute</span>' : ''}${o.st === 'full' ? ' <span class="tag bad">brak miejsc</span>' : o.st === 'few' ? ' <span class="tag warn">ostatnie miejsca</span>' : ''}</p>
+      <h3><a href="${ext(o.u)}" target="_blank" rel="noopener">${esc(o.n)}</a></h3>
+      <p class="o-loc">${x ? `<button type="button" class="o-res" data-r="${x.id}" title="Pokaż ten ośrodek na naszej liście">${o.rn ? 'Najbliżej: ' : ''}${esc(x.n)} · ${km1(x.t)} km tras</button>` : ''}<span>${esc(o.loc || '')}</span></p>
+      <p class="tags">${tr}<span class="tag${o.ski ? ' ok' : ''}">${o.ski ? 'Skipass w cenie' : o.ski === false ? 'Bez skipassu' : 'Skipass: sprawdź w ofercie'}</span>${sz}</p>
+      <p class="o-ag1"><b>${esc(b.n)}</b> ${o.rt ? `<span><b class="st1">★</b> ${nf1.format(o.rt[0])}/${o.rt[1]} ocena klientów o tym wyjeździe</span> <a href="${ext(o.u)}" target="_blank" rel="noopener">${opin(o.rc)}</a>` : agRate(b)}</p>
+    </div>
+    <div class="o-side">
+      <p class="o-price">${o.po > o.p ? `<s>${oZl(o.po)}</s> ` : ''}<b>${oZl(p)}</b><small>za osobę${b.per2 ? ' przy 2 osobach w pokoju' : ''}${p !== o.p ? ', z dojazdem według filtra' : ''}</small>${o.p2 ? `<small>${oZl(o.p2)} za 2 osoby</small>` : ''}${o.pe ? `<small>${nf0.format(o.pe)} € według biura</small>` : ''}</p>
+      ${ch ? `<p class="o-ch ${ch < 0 ? 'dn' : 'up'}">${ch < 0 ? '▼' : '▲'} ${tz(Math.abs(ch), o)} od ${dFmt(h[h.length - 1][0])}</p>` : ''}
+      <button type="button" class="o-trk" data-trk="${o.i}" aria-pressed="${on}">${bell}${on ? 'Śledzisz cenę' : 'Śledź cenę'}</button>
+      <a class="btn o-go" href="${ext(o.u)}" target="_blank" rel="noopener">Zobacz ofertę</a>
+    </div>
+  </article>`;
+}
+let resById = {}, offById = {};
+function changes() {
+  const out = []; if (!OFF) return out;
+  const cmp = (o, was, by) => { if (o && was && tv(o) !== was && !out.some(c => c.o === o)) out.push({o, was, by}); };
+  for (const [i, t] of Object.entries(TRK.o)) {
+    const o = offById[i];
+    if (o) cmp(o, t.p, '');
+    else if (day(t.d1) >= today() && OFF.b[t.b]?.upd === OFF.updated) out.push({gone:t, i});
+  }
+  for (const [k, t] of Object.entries(TRK.b)) {
+    let fresh = 0;
+    if (!OFF.b[k]) continue;
+    for (const o of OFF.o) if (o.b === k) { if (t.s[o.i]) cmp(o, t.s[o.i], k); else fresh++; }
+    if (fresh) out.push({fresh, k});
+  }
+  return out;
+}
+const snap = k => Object.fromEntries(OFF.o.filter(o => o.b === k).map(o => [o.i, tv(o)]));
+const trkOf = o => ({p:tv(o), n:o.n, b:o.b, d1:o.d1, d2:o.d2, u:o.u});
+function seen() {
+  for (const i of Object.keys(TRK.o)) { const o = offById[i]; if (o) TRK.o[i] = trkOf(o); else if (day(TRK.o[i].d1) < today() || OFF.b[TRK.o[i].b]?.upd === OFF.updated) delete TRK.o[i]; }
+  for (const k of Object.keys(TRK.b)) if (OFF.b[k]) TRK.b[k] = {s:snap(k)};
+  saveTrk();
+}
+function renderChanges() {
+  const c = changes(), bar = $('chgBar'), n = c.length;
+  $('chgN').hidden = !n; $('chgN').textContent = n;
+  $('oTrkN').textContent = Object.keys(TRK.o).length + Object.keys(TRK.b).length;
+  if (!n) { bar.innerHTML = ''; return; }
+  c.sort((a, b) => (a.o ? tv(a.o) - a.was : 0) - (b.o ? tv(b.o) - b.was : 0));
+  const li = x => x.o ? `<li><a href="${ext(x.o.u)}" target="_blank" rel="noopener">${esc(x.o.n)}</a>, ${dFmt(x.o.d1)}–${dFmt(x.o.d2)} (${esc(OFF.b[x.o.b].n)}): <b class="${tv(x.o) < x.was ? 'dn' : 'up'}">${tv(x.o) < x.was ? 'taniej' : 'drożej'} o ${tz(Math.abs(tv(x.o) - x.was), x.o)}</b>, było ${tz(x.was, x.o)}, jest ${tz(tv(x.o), x.o)}</li>`
+    : x.gone ? `<li><a href="${ext(x.gone.u)}" target="_blank" rel="noopener">${esc(x.gone.n)}</a>, ${dFmt(x.gone.d1)}–${dFmt(x.gone.d2)} (${esc(OFF.b[x.gone.b].n)}): nie ma już tego terminu w ofercie</li>`
+    : `<li>${esc(OFF.b[x.k].n)}: ${x.fresh} ${plural(x.fresh, 'nowa oferta', 'nowe oferty', 'nowych ofert')}</li>`;
+  bar.innerHTML = `<section class="chg" aria-label="Zmiany w śledzonych ofertach"><h2>${bell}Zmiany w śledzonych: ${n}</h2><ul>${c.slice(0, 5).map(li).join('')}</ul>${n > 5 ? `<details><summary>Pokaż pozostałe (${n - 5})</summary><ul>${c.slice(5, 105).map(li).join('')}</ul></details>` : ''}<button type="button" class="btn" id="chgOk">OK, przeczytane</button></section>`;
+}
+function renderOffers() {
+  if (!OFF) { $('oOut').innerHTML = `<p class="empty">${offErr ? 'Nie udało się wczytać ofert. Odśwież stronę.' : 'Wczytuję oferty…'}</p>`; return; }
+  const press = (id, f) => $(id).querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', f(c.dataset.v)));
+  press('oKind', v => v === of.kind); press('oSki', v => v === of.ski); press('oTrans', v => of.t.includes(v));
+  const val = (id, v) => { if (document.activeElement !== $(id)) $(id).value = v; };
+  val('oFrom', of.a); val('oTo', of.z); val('oMin', of.min || ''); val('oMax', of.max || ''); val('oQ', of.q);
+  $('oPpl').value = of.ppl; $('oFull').checked = of.full; $('oSort').value = of.sort; $('oTrk').setAttribute('aria-pressed', of.trk);
+  const all = OFF.o.filter(o => offPass(o, true)), no = of.ppl ? all.filter(o => !o.sz).length : 0;
+  offList = all.filter(o => offPass(o)).sort(oSort[of.sort] || oSort.d);
+  $('oPplHint').textContent = no ? `${offers(no)} bez podanej wielkości pokoju ${plural(no, 'jest ukryta', 'są ukryte', 'jest ukrytych')}.` : 'Przy hotelach biura często nie podają wielkości pokoju.';
+  const keep = of.ag, cnt = {}; of.ag = []; for (const o of OFF.o) if (offPass(o)) cnt[o.b] = (cnt[o.b] || 0) + 1; of.ag = keep;
+  $('oAg').innerHTML = Object.entries(OFF.b).map(([k, b]) => `<div class="ag-r"><label class="switch"><input type="checkbox" data-ag="${k}"${of.ag.includes(k) ? ' checked' : ''}><span>${esc(b.n)} <small>${cnt[k] || 0}</small></span></label>
+    <button type="button" class="o-trk" data-trb="${k}" aria-pressed="${!!TRK.b[k]}" aria-label="${TRK.b[k] ? 'Przestań śledzić biuro' : 'Śledź ceny biura'} ${esc(b.n)}">${bell}${TRK.b[k] ? 'Śledzisz' : 'Śledź'}</button></div>`).join('');
+  const n = offList.length; $('oHits').textContent = offers(n);
+  const act = [of.kind, of.a || of.z, of.min || of.max, of.t.length, of.ski, of.ppl, of.q, of.ag.length].filter(Boolean).length;
+  $('oCount').hidden = !act; $('oCount').textContent = act;
+  $('oActive').textContent = `${offers(n)}${of.trk ? ' wśród śledzonych wyjazdów i biur' : ''}. Ceny za osobę, odczytane ${dFmt(OFF.updated, true)}; przed rezerwacją sprawdź je na stronie biura.`;
+  $('oOut').innerHTML = n ? offList.slice(0, offShown).map(offCard).join('') + (n > offShown ? `<button type="button" class="more-rows" id="oMore">Pokaż kolejne ${Math.min(OFF_PAGE, n - offShown)} z ${nf0.format(n - offShown)} pozostałych</button>` : '')
+    : `<div class="empty"><p>${of.trk && !Object.keys(TRK.o).length && !Object.keys(TRK.b).length ? 'Nic jeszcze nie śledzisz. Kliknij „Śledź cenę” przy wyjeździe albo „Śledź” przy biurze w filtrach.' : 'Żadna oferta nie spełnia tych warunków. Poszerz termin albo odznacz część filtrów.'}</p><button type="button" class="btn" data-oreset>Wyczyść filtry</button></div>`;
+  const old = Object.values(OFF.b).filter(b => b.upd !== OFF.updated);
+  $('oCredit').innerHTML = `Oferty: ${Object.values(OFF.b).map(b => `<a href="${ext(b.url)}" target="_blank" rel="noopener">${esc(b.n)}</a>`).join(', ')}. Ceny w euro przeliczone na złote kursem ze strony biura.${old.length ? ` Dziś nie udało się odświeżyć: ${old.map(b => `${esc(b.n)}${b.upd ? ` (oferty z ${dFmt(b.upd)})` : ''}`).join(', ')}.` : ''}`;
+  $('oAlso').innerHTML = `<h2>Szukaj też w tych biurach</h2><p class="hint">Ich ofert nie pokazuję powyżej, bo regulamin na to nie pozwala albo strona nie podaje cen w sposób, który da się odczytać.</p><ul>${OFF.link.map(l => `<li><a href="${ext(l.url)}" target="_blank" rel="noopener">${esc(l.n)}</a>${l.lm ? ` · <a href="${ext(l.lm)}" target="_blank" rel="noopener">last minute</a>` : ''}<small>${esc(l.d)}</small></li>`).join('')}</ul>`;
+}
+function offUpdate() { offShown = OFF_PAGE; saveOff(); renderOffers(); }
+function showTab(off, push) {
+  offTab = off; document.body.classList.toggle('tab-off', off);
+  $('viewOff').hidden = !off; $('viewRes').hidden = off;
+  $('tabOff').setAttribute('aria-pressed', off); $('tabRes').setAttribute('aria-pressed', !off);
+  if (push) history.pushState(null, '', off ? '#oferty' : location.pathname + location.search);
+  if (off) renderOffers();
+}
+function bindOffers() {
+  let back = 0;
+  $('oPpl').insertAdjacentHTML('beforeend', [1,2,3,4,5,6,7,8,9,10,12].map(n => `<option value="${n}">${n} ${plural(n, 'osoby', 'osób', 'osób')}</option>`).join(''));
+  $('tabOff').addEventListener('click', () => { if (!offTab) { showTab(true, true); if (back) scrollTo(0, back); } });
+  $('tabRes').addEventListener('click', () => { if (offTab) { back = 0; showTab(false, true); } });
+  addEventListener('popstate', () => showTab(location.hash === '#oferty'));
+  const chip = (id, f) => $(id).addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { f(c.dataset.v); offUpdate(); } });
+  chip('oKind', v => of.kind = v); chip('oSki', v => of.ski = v);
+  chip('oTrans', v => of.t = of.t.includes(v) ? of.t.filter(t => t !== v) : [...of.t, v]);
+  const on = (id, ev, f) => $(id).addEventListener(ev, e => { f(e.target); offUpdate(); });
+  on('oFrom', 'change', t => of.a = t.value); on('oTo', 'change', t => of.z = t.value);
+  on('oMin', 'input', t => of.min = +t.value || 0); on('oMax', 'input', t => of.max = +t.value || 0);
+  on('oPpl', 'change', t => of.ppl = +t.value); on('oSort', 'change', t => of.sort = t.value); on('oFull', 'change', t => of.full = t.checked);
+  let qt; $('oQ').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { of.q = e.target.value.trim(); offUpdate(); }, 150); });
+  $('oTrk').addEventListener('click', () => { of.trk = !of.trk; offUpdate(); });
+  const reset = () => { of = {...offFresh(), sort:of.sort}; for (const i of ['oFrom', 'oTo', 'oMin', 'oMax', 'oQ']) $(i).value = ''; offUpdate(); };
+  $('oReset').addEventListener('click', reset);
+  $('chgBar').addEventListener('click', e => { if (e.target.closest('#chgOk')) { seen(); renderChanges(); renderOffers(); } });
+  const track = (key, id, make, name) => {
+    const add = !TRK[key][id]; if (add) TRK[key][id] = make(); else delete TRK[key][id];
+    saveTrk(); renderChanges(); renderOffers();
+    toast(add ? `Śledzisz: ${name}. O zmianie ceny dowiesz się po otwarciu strony.` : `Nie śledzisz już: ${name}`);
+  };
+  $('oAg').addEventListener('change', e => { const k = e.target.dataset.ag; if (k) { of.ag = e.target.checked ? [...of.ag, k] : of.ag.filter(a => a !== k); offUpdate(); $('oAg').querySelector(`[data-ag="${k}"]`)?.focus(); } });
+  $('oAg').addEventListener('click', e => { const b = e.target.closest('[data-trb]'); if (b) { const k = b.dataset.trb; track('b', k, () => ({s:snap(k)}), 'biuro ' + OFF.b[k].n); $('oAg').querySelector(`[data-trb="${k}"]`)?.focus(); } });
+  $('oOut').addEventListener('click', e => {
+    if (e.target.closest('#oMore')) { offShown += OFF_PAGE; renderOffers(); return; }
+    if (e.target.closest('[data-oreset]')) { reset(); return; }
+    const t = e.target.closest('[data-trk]'), r = e.target.closest('[data-r]');
+    if (t) { const o = offById[t.dataset.trk]; track('o', o.i, () => trkOf(o), o.n); $('oOut').querySelector(`[data-trk="${o.i}"]`)?.focus({preventScroll:true}); }
+    if (r && resById[r.dataset.r]) { back = scrollY; showTab(false, true); pick(resById[r.dataset.r]); }
+  });
+  // panel filtrów na węższych ekranach
+  const f = $('oFilters'), narrow = matchMedia('(max-width:1250px)');
+  const inert = () => { f.inert = narrow.matches && !f.classList.contains('open'); };
+  const close = () => { if (!f.classList.contains('open')) return; f.classList.remove('open'); $('scrim').hidden = true; inert(); $('oOpen').focus(); };
+  $('oOpen').addEventListener('click', () => { f.classList.add('open'); $('scrim').hidden = false; inert(); $('oClose').focus(); });
+  $('oClose').addEventListener('click', close); $('scrim').addEventListener('click', close);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  narrow.addEventListener?.('change', () => { close(); inert(); }); inert();
+}
+function offReady() {
+  if (!OFF) return;
+  resById = Object.fromEntries(DATA.map(x => [x.id, x])); offById = Object.fromEntries(OFF.o.map(o => [o.i, o]));
+  for (const o of OFF.o) o._f = fold(`${o.n} ${o.loc || ''} ${resById[o.r]?.n || ''} ${OFF.b[o.b].n}`);
+  renderChanges(); if (offTab) renderOffers();
+}
+offShown = OFF_PAGE; bindOffers(); showTab(location.hash === '#oferty');
+fetch('offers.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
+  .then(d => { OFF = d; offReady(); })
+  .catch(err => { offErr = err.message; if (offTab) renderOffers(); });
 }

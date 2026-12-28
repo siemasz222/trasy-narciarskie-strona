@@ -1,0 +1,87 @@
+# Do którego ośrodka z naszej listy należy oferta. Kolejność ma znaczenie: wygrywa pierwszy pasujący wiersz.
+# wzorzec (na „nazwa | miejsce | adres”, małe litery bez polskich znaków)	id ośrodka	~ gdy to tylko najbliższy ośrodek	nazwa ośrodka
+skirama-dolomiti-adamello-brenta-9	d2e1e84c6527c29dc0f4fbd22c9f7fd34bd61480		Pejo 3000
+skirama-dolomiti	29b30f99e12f6399919a7bbd34ab3ad948bf6ede	~	Folgarida-Marilleva
+dolina aosty	064c258440982ec02bbffeb24ad3acffc7fa5ef0		La Thuile ski
+aosta ski safari	5ffd86e2374dc98261a846de36bfc510ab758dfc	~	Monterosa Ski
+tyrol zachodni ski safari	7c2f2690d339d9df6f820e7c6e596a9b0ba3dce5	~	Silvretta Arena Ischgl/Samnaun
+saint vincent, aosta	5ffd86e2374dc98261a846de36bfc510ab758dfc	~	Monterosa Ski
+cogolo|\bpejo	d2e1e84c6527c29dc0f4fbd22c9f7fd34bd61480		Pejo 3000
+carisolo|\bpinzolo \||giustino|spiazzo|sole-pinzolo|pinzolo, madonna	6bce0c5b4378d80172a8f1e44252244e65530be2		Pinzolo
+madonna di campiglio, madonna|\| [^|]*wlochy: madonna di campiglio	fd830ae87b04dcc7ab252d9b7f21cb21029dd61f		Campiglio Dolomiti di Brenta
+tonale, val di sole|passo del tonale|passo tonale|(?<!/)tonale, wlochy	bffad13dcc96a8c292c819dc670726b0be3a7f5d		Ponte di Legno - Passo Tonale
+\bmale, val di sole	29b30f99e12f6399919a7bbd34ab3ad948bf6ede	~	Folgarida-Marilleva
+folgarida|marilleva|commezzadura|dimaro|mezzana|daolasa|pellizzano|val di sole	29b30f99e12f6399919a7bbd34ab3ad948bf6ede		Folgarida-Marilleva
+folgaria	712f8e147bed9e60894d62fb3dad2619ac81966a		Folgaria, Area sciistica Folgaria
+bellamonte|alpe lusia, 	4984dcad2a0d405ed69fa07204fa4e4398f3bdaa		Ski Area Alpe Lusia
+san pellegrino|falcade	26affab63c6efa3eb88812bf68e50db4ff988dbe		Ski Area San Pellegrino - Falcade
+\bmoena	26affab63c6efa3eb88812bf68e50db4ff988dbe	~	Ski Area San Pellegrino - Falcade
+primero|san martino di castrozza|passo rolle	11b4273361f22eb084db41a3270d66fe1db2e7c1		San Martino di Castrozza - Passo Rolle
+cavalese|cermis|molina di fiemme	6cec3bb37625a310c1c7cc1982a122a334049469		Alpe Cermis
+predazzo|tesero|pampeago|latemar	748fee00e468b5d11016d8f9dab6e2e214ea78f5		Latemar Dolomites
+carezza	4962137f680dfe1ca23f2daecde5b1de8883f32e		Carezza
+canazei|campitello|\bpenia\b	ae637e469a9c9b8ecc7ed8724f9d5a29abcbf99c		Belvedere - Col Rodella - Passo Pordoi
+pozza di fassa|\bvigo di fassa	9b2093b6f51e5451ed93006189f00a937cefc2c6		Val di Fassa
+soraga	9b2093b6f51e5451ed93006189f00a937cefc2c6	~	Val di Fassa
+val di fassa	9b2093b6f51e5451ed93006189f00a937cefc2c6		Val di Fassa
+val di fiemme	748fee00e468b5d11016d8f9dab6e2e214ea78f5	~	Latemar Dolomites
+vason|norge|monte bondone	aeb21ce1142007da7831ecfa92e398ced3f4db59		Monte Bondone
+3 ?zinnen - cortina	c443cc1044843c9e8087e6c40fe118eb8d8fa18b		3 Zinnen Dolomites (Dobbiaco - San Candido - Braies - Sesto - Alta Pusteria)
+padola	4230b270fcf77bb82c5a46b7324a55983d3d372f		Val Comelico - Padola
+dobbiaco|monguelfo|3 ?zinnen	c443cc1044843c9e8087e6c40fe118eb8d8fa18b		3 Zinnen Dolomites (Dobbiaco - San Candido - Braies - Sesto - Alta Pusteria)
+kronplatz|brunico|riscone|valdaora|chienes|marebbe	0295b1657f53d93d0eb1fd692993c0d2909d6d73		Kronplatz - Plan de Corones
+alta badia	04d84a3789b94eba19ce3c951fece8117d931c03		Alta Badia
+mirabell alpine|alpe di siusi	dcb15d6d8592e307e3cf6da3bc1dd4e759d75d90		Seiser Alm - Mont de Sëuc - Alpe di Siusi
+gitschberg|jochtal|maranza|rio pusteria	6ff57b9fc9073c238cb59e44b5b24b6b0aba269d		Gitschberg Jochtal, Rio Pusteria
+civetta|alleghe	00e3880c19b3ca1bb412d2274d3c15bf4a2598f9		Ski Civetta
+livigno	4c87ad2b81e6af13513c56907fa5850c59fa5e32		Livigno
+montgenevre	b1a655113e872a26a397061747cc833b8a6932b2		Montgenèvre
+sestriere|vialattea|sauze|cesana	35a6ed0e1f5424feddcbc15b62e84b1b97f07624		Sestriere
+la thuile	064c258440982ec02bbffeb24ad3acffc7fa5ef0		La Thuile ski
+dachstein west	54b7a2ec9a61d19cd3a9431ddc23cc9ad5fc306e		Skiregion Dachstein West
+kleinkirch	b0a93ffd62df6dae4750a71875f77e24250d4169		Bad Kleinkirchheim
+dobriach	b0a93ffd62df6dae4750a71875f77e24250d4169	~	Bad Kleinkirchheim
+karyntia ski safari	6f516f756c4a8d4ceadd144016afc9e528a38b5f	~	Goldeck
+nassfeld|tropolach	5dc251b4f21c4dba246f745b3d00859d183d5d06		Nassfeld, Mokrine
+katschberg	723611e5c6bd7d52526c22a4eb1040eb82a0b759		Katschberg-Aineck
+gerlitzen	2c18b6812e9d8dc10b1d843bbf1b23f68ed30ff4		Gerlitzen Alpe
+kals	3669872cd370e40a419797142ee6045858777407		Kals-Matrei
+wurzeralm\b.*spital|spital am pyhrn	27209349e8b427e3a4a93cd1022e3a392cb08c18		Wurzeralm
+windischgarsten	27209349e8b427e3a4a93cd1022e3a392cb08c18	~	Wurzeralm
+hinterstoder	b0bddc47ef4ca3986252ef0f2a22daa242427f15		Skigebiet Hinterstoder
+hochzeiger	f3b4e79c767462bfb7b253fd94d2840cc52d7e1a		Hochzeiger
+pitztal	f1ae030e9b17ac258bb0eb30a0f769106518dfcd		Pitztaler Gletscher
+soelden|solden	78e5f98d8527df7216b08962f372659abcd4f711		Sölden
+kuhtai	a12bb085d8e841022904dbed3e471f4088c8caff		Kühtai
+igls	739e56f4ddfccf3bd929635d4e743ebc5e417b35		Patscherkofel Ski
+innsbruck	4d065e674fc26a1c1142f9449bee9528e741468b	~	Axamer Lizum - Muttereralm
+niederau	4ae8be1df66f9e30fd3ba0b03cd191cda44665bc		Ski Juwel Alpbachtal-Wildschönau
+ebbs	37ee9c6ba5b44864ba844f804938a8b815f8b717	~	SkiWelt Wilder Kaiser - Brixental
+fusch	6ecf3eac97891cee8e38aa2e836e878db6ebe5a3	~	Schmittenhöhe Zell am See
+bad gastein	8ebbe708c3f7b24aac9cd9d3293dc3b53d405f92		Ski Gastein - Schlossalm/Angertal/Stubnerkogel
+schladming	4c2ced763a21c1b8a5229a4766ed1f5912b4fd90		4-Berge-Skischaukel Schladming, 4-mountain ski area Schladming
+alpe d.huez|vaujany|auris	1164f5d49e7b6c2d5f7ae7db3943116e7e15438e		Alpe d'Huez Grand Domaine
+sybelles|toussuire|le corbier	775634f8f5f5b0724ecd27d82909b2008d58f7d5		Les Sybelles
+tignes	a6e33a705cdc20bfc2dfa1e690f066bd8e1caa5b		Tignes - Val d'Isère
+auron	46e449b1b9a7bcdaf078066b4aee6b3fabd1fb32		Auron
+les arcs - la plagne	dec537b602584db89d89ab114a619f1ae356398e		Les Arcs
+la plagne	f47f7e05cc676b25b6a00f77f0b86a897f03018c		La Plagne
+la rosiere	f8176e48416adcfc9118014d5c390cd2099a6a18		La Rosière
+orelle	3ab7375c4734163405f0f77a7c5a6afdfd600b73		Val Thorens - Orelle
+val thorens	b66cd0bd82cf0860c0b65dbe7ba26066f8463554		Val Thorens
+menuires|les belleville	075db540453d13b0e660135085f40523940b95ba		Les Ménuires
+les ?2 ?alpes|les deux alpes	0476a1aa89a08fae0039137271c0f9dd37b5d96f		Les Deux Alpes
+serre chevalier	94cb050e1e20e04e822c14216840885aea2eafcc		Serre-Chevalier
+val cenis	de350ad7968df87ff7ca6ef38f27963ca0c2ec2a		Val Cenis
+les orres	d42aa81cb4e1cba7f24c0f4f19a158df01fe6086		Les Orres
+orcieres	293ceddf2ced898a483558519740f4f0dee9225f		Orcières Merlette
+vars|risoul	9d0b2c5e0fcac9deba9c727a834cac4b43a5d2c9		Forêt Blanche : Vars/Risoul
+pra loup|val d.?allos	05ec7627488328fb30e0d502b021045a348af622		Val d'Allos - La Foux
+verbier|thyon	fa9477e20c9caa871737f7a1348b911870394799		4 Vallées – Verbier/La Tzoumaz/Nendaz/Veysonnaz/Thyon
+davos	403c8d67ddd348bfa3f7d02c6c21163479964926		Parsenn
+jahorina	516bab490035b2ec5b8cf843a4c2929e4028642d		Jahorina olimpijski centar, Olympic Center Jahorina, Јахорина олимпијски центар
+krvavec	1c25cf660c84f21364c1905e7eb788e3789ccfbd		Krvavec
+grandvalira|pas de la casa|encamp	de4f884c40976fe9d18c23d0bab174c1d6b79218		GrandValira
+arinsal|la massana|erts	5ecb06388006e4740e7ce8234e26d036ce85edb7		Pal-Arinsal
+baqueira	125d02338620dc079d5d635595a099370161bf83		Estació d'Esquí Baqueira-Beret
+gudauri	611c5f306d193965d569b1d45fd531b4b4a6e14b		Gudauri

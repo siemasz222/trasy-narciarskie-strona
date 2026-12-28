@@ -1,0 +1,128 @@
+{
+ "biura": {
+  "ss": {
+   "n": "SnowShow",
+   "url": "https://snowshow.pl",
+   "rating": [
+    4.0,
+    5
+   ],
+   "count": 100,
+   "src": "https://reviews.ratingcaptain.com/pl/108064/snowshow",
+   "srcn": "z Google",
+   "date": "06.2022"
+  },
+  "tk": {
+   "n": "Taksidi",
+   "url": "https://www.taksidi.pl",
+   "rating": [
+    4.5,
+    5
+   ],
+   "count": 100,
+   "src": "https://reviews.ratingcaptain.com/pl/46975/taksidi",
+   "srcn": "z Google",
+   "date": "06.2022"
+  },
+  "wy": {
+   "n": "Wysocki-Ski",
+   "url": "https://wysocki-ski.pl",
+   "rating": [
+    5.0,
+    5
+   ],
+   "count": 4,
+   "src": "https://www.oferteo.pl/wysockitravel-pl/firma/3939818",
+   "srcn": "Oferteo, sprzed kilku lat"
+  },
+  "rb": {
+   "n": "Rainbow",
+   "url": "https://r.pl/narty",
+   "per2": 1
+  },
+  "wg": {
+   "n": "Wygoda.SKI",
+   "url": "https://wygoda.ski",
+   "rating": [
+    3.9,
+    5
+   ],
+   "count": 100,
+   "src": "https://reviews.ratingcaptain.com/pl/56936/wygodatravel",
+   "srcn": "z Google",
+   "date": "06.2022",
+   "per2": 1
+  },
+  "jf": {
+   "n": "Jafi Sport",
+   "url": "https://www.jafisport.pl",
+   "rating": [
+    4.9,
+    5
+   ],
+   "count": 595,
+   "src": "https://www.jafisport.pl/opinie",
+   "srcn": "ze strony biura i Google",
+   "date": "12.2026",
+   "per2": 1
+  },
+  "al": {
+   "n": "Allegra",
+   "url": "https://www.nartywalpach.com"
+  }
+ },
+ "linki": [
+  {
+   "n": "TUI",
+   "url": "https://www.tui.pl/oferty-narty",
+   "lm": "https://www.tui.pl/last-minute",
+   "d": "Głównie noclegi z dojazdem własnym: Alpy, Czechy, Słowacja, Polska"
+  },
+  {
+   "n": "EXIM tours",
+   "url": "https://www.exim.pl/narty",
+   "d": "Włochy, Austria, Słowacja, Czechy, Polska, Bułgaria"
+  },
+  {
+   "n": "Wakacje.pl",
+   "url": "https://www.wakacje.pl/narty/",
+   "d": "Porównywarka ofert wielu biur"
+  },
+  {
+   "n": "Travelplanet",
+   "url": "https://www.travelplanet.pl/narty/",
+   "d": "Porównywarka ofert wielu biur"
+  },
+  {
+   "n": "SnowTrex",
+   "url": "https://www.snowtrex.pl/",
+   "lm": "https://www.snowtrex.pl/last_minute.html",
+   "d": "Noclegi ze skipassem, dojazd własny"
+  },
+  {
+   "n": "Snowee",
+   "url": "https://snowee.pl/",
+   "d": "Wyjazdy grupowe w Alpy"
+  },
+  {
+   "n": "Skimaniak",
+   "url": "https://www.skimaniak.org/",
+   "d": "Wyjazdy od stycznia do marca, ceny w euro"
+  },
+  {
+   "n": "NaStok.pl",
+   "url": "https://nastok.pl/",
+   "d": "Royal Travel, wyjazdy od 1 stycznia do 5 maja 2027"
+  },
+  {
+   "n": "Feel The Flow",
+   "url": "https://www.feeltheflow.pl/en",
+   "d": "Vars i obozy szkoleniowe"
+  },
+  {
+   "n": "Nanarty.pl",
+   "url": "https://nanarty.pl/",
+   "d": "Terminy na stronie, cen nie podaje"
+  }
+ ]
+}

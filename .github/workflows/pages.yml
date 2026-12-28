@@ -1,7 +1,7 @@
 name: GitHub Pages
 
 # Po każdej zmianie na main kopiuje katalog public/ na gałąź gh-pages,
-# z której GitHub Pages serwuje stronę. Codziennie rano robi to samo ze świeżą grubością śniegu.
+# z której GitHub Pages serwuje stronę. Codziennie rano robi to samo ze świeżą grubością śniegu i ofertami biur.
 on:
   push:
     branches: [main]
@@ -28,6 +28,14 @@ jobs:
           echo "::warning::Nie udało się pobrać śniegu, zostają dane z ostatniego wdrożenia"
           curl -sf -o /tmp/snow.json "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/snow.json" \
             && python3 -m json.tool /tmp/snow.json /dev/null && cp /tmp/snow.json public/snow.json || true
+      - name: Pobierz oferty biur podróży
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          LIVE="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/offers.json"
+          python3 scripts/oferty.py --poprzednie "$LIVE" && exit 0
+          echo "::warning::Nie udało się pobrać ofert, zostają dane z ostatniego wdrożenia"
+          curl -sf -o /tmp/offers.json "$LIVE" && python3 -m json.tool /tmp/offers.json /dev/null && cp /tmp/offers.json public/offers.json || true
       - name: Wypchnij public/ na gh-pages
         run: |
           cd public

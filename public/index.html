@@ -15,10 +15,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trasy">
-<link rel="stylesheet" href="style.css?v=202612260857">
+<link rel="stylesheet" href="style.css?v=202612282330">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-up" viewBox="0 0 24 24"><path class="m" d="M1.5 21 9 9.5l3.2 4.6L15.5 9l7 12z"/><path class="sn" d="M15.5 9l2.4 3.7-1.3-.5-1.1 1.2-1.1-1.2-1.3.5z"/><path class="fl" d="M15.5 9V2.5"/><path class="fg" d="M15.5 2.5l4.2 1.6-4.2 1.6z"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path class="m" d="M1.5 17 8 7.5l3 4.2L14.5 6.5 22.5 17z"/><path class="gr" d="M1.5 21h21"/><path class="hut" d="M4.5 21v-3.2l2.5-2 2.5 2V21z"/><path class="ar" d="M17.5 12.5v7M15 17.2l2.5 2.5 2.5-2.5"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4zM10 21h4"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path class="m" d="M1.5 21 9 9.5l3.2 4.6L15.5 9l7 12z"/><path class="sn" d="M15.5 9l2.4 3.7-1.3-.5-1.1 1.2-1.1-1.2-1.3.5z"/><path class="fl" d="M15.5 9V2.5"/><path class="fg" d="M15.5 2.5l4.2 1.6-4.2 1.6z"/></symbol><symbol id="i-dn" viewBox="0 0 24 24"><path class="m" d="M1.5 17 8 7.5l3 4.2L14.5 6.5 22.5 17z"/><path class="gr" d="M1.5 21h21"/><path class="hut" d="M4.5 21v-3.2l2.5-2 2.5 2V21z"/><path class="ar" d="M17.5 12.5v7M15 17.2l2.5 2.5 2.5-2.5"/></symbol></svg>
 <a class="skip" href="#main">Przejdź do wyników</a>
 <header class="top">
   <svg class="ridge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -55,7 +55,15 @@
   </div>
 </header>
 
-<div class="wrap layout">
+<nav class="tabs" aria-label="Widok strony">
+  <div class="wrap tabs-in">
+    <button type="button" id="tabRes" aria-pressed="true">Ośrodki</button>
+    <button type="button" id="tabOff" aria-pressed="false">Oferty biur <span class="badge" id="chgN" hidden></span></button>
+  </div>
+</nav>
+<div class="wrap" id="chgBar"></div>
+
+<div class="wrap layout" id="viewRes">
   <aside class="filters" id="filters" aria-label="Filtry">
     <div class="f-head">
       <h2>Filtry <span class="f-hits" id="fHits" title="Ile ośrodków spełnia ustawione filtry"></span></h2>
@@ -186,8 +194,91 @@
     <p class="credit">Dane: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">współtwórcy OpenStreetMap</a>, OpenSkiMap, skimap.org, OSRM; śnieg: <a href="https://www.skiresort.com/en/snow-reports/europe/" target="_blank" rel="noopener">skiresort.com</a></p>
   </main>
 </div>
+<div class="wrap layout" id="viewOff" hidden>
+  <aside class="filters" id="oFilters" aria-label="Filtry ofert">
+    <div class="f-head">
+      <h2>Filtry <span class="f-hits" id="oHits"></span></h2>
+      <button type="button" class="link-btn" id="oReset">Wyczyść</button>
+      <button type="button" class="icon-btn close-f" id="oClose" aria-label="Zamknij filtry">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <section class="f-sec">
+      <h3>Rodzaj oferty</h3>
+      <div class="chips" id="oKind" role="group" aria-label="Rodzaj oferty">
+        <button type="button" class="chip" data-v="">Wszystkie</button>
+        <button type="button" class="chip" data-v="n">Normalna oferta</button>
+        <button type="button" class="chip" data-v="lm">Last minute</button>
+      </div>
+      <p class="hint">Last minute to wyjazd w ciągu najbliższych 30 dni albo oferta, którą tak nazwało biuro.</p>
+    </section>
+    <section class="f-sec">
+      <h3>Termin</h3>
+      <div class="o-2">
+        <label>Wyjazd od<input type="date" id="oFrom"></label>
+        <label>Powrót do<input type="date" id="oTo"></label>
+      </div>
+      <h3 class="o-gap">Długość wyjazdu w dniach</h3>
+      <div class="o-2">
+        <label>Od<input type="number" id="oMin" min="1" max="30" inputmode="numeric" placeholder="dowolnie"></label>
+        <label>Do<input type="number" id="oMax" min="1" max="30" inputmode="numeric" placeholder="dowolnie"></label>
+      </div>
+      <p class="hint">Liczone razem z dniem wyjazdu i powrotu. Tydzień od soboty do soboty to 8 dni, a z nocnym autokarem zwykle 10.</p>
+    </section>
+    <section class="f-sec">
+      <h3>Dojazd</h3>
+      <div class="chips" id="oTrans" role="group" aria-label="Dojazd, można zaznaczyć kilka">
+        <button type="button" class="chip" data-v="bus">Autokar</button>
+        <button type="button" class="chip" data-v="air">Samolot</button>
+        <button type="button" class="chip" data-v="own">Dojazd własny</button>
+        <button type="button" class="chip" data-v="tr">Transfer z lotniska</button>
+      </div>
+      <p class="hint">Możesz zaznaczyć kilka. „Transfer z lotniska” oznacza, że bilet lotniczy kupujesz osobno.</p>
+    </section>
+    <section class="f-sec">
+      <h3>Skipass</h3>
+      <div class="chips" id="oSki" role="group" aria-label="Skipass">
+        <button type="button" class="chip" data-v="">Dowolnie</button>
+        <button type="button" class="chip" data-v="1">W cenie</button>
+        <button type="button" class="chip" data-v="0">Bez skipassu</button>
+      </div>
+    </section>
+    <section class="f-sec">
+      <label class="f-label" for="oPpl">Apartament lub pokój dla</label>
+      <select id="oPpl"><option value="0">dowolnej liczby osób</option></select>
+      <p class="hint" id="oPplHint"></p>
+    </section>
+    <section class="f-sec">
+      <label class="f-label" for="oQ">Ośrodek, miejscowość lub hotel</label>
+      <input type="search" id="oQ" autocomplete="off" spellcheck="false" placeholder="np. Livigno">
+    </section>
+    <section class="f-sec">
+      <h3>Biuro</h3>
+      <div class="o-ag" id="oAg"></div>
+    </section>
+    <section class="f-sec">
+      <label class="switch"><input type="checkbox" id="oFull"><span>Pokaż też wyjazdy bez wolnych miejsc</span></label>
+    </section>
+  </aside>
+  <main class="results" id="oMain" tabindex="-1">
+    <div class="toolbar">
+      <button type="button" class="btn open-f" id="oOpen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+        Filtry <span class="badge" id="oCount" hidden></span>
+      </button>
+      <button type="button" class="fav-t trk-t" id="oTrk" aria-pressed="false" title="Pokaż tylko śledzone wyjazdy i biura"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg>Śledzone <span class="fav-n" id="oTrkN">0</span></button>
+      <label class="sortsel"><span>Sortuj</span>
+        <select id="oSort"><option value="d">Termin</option><option value="p">Cena za osobę</option><option value="pd">Cena za dzień</option><option value="s">Ocena klientów</option></select>
+      </label>
+    </div>
+    <p class="active" id="oActive" aria-live="polite"></p>
+    <div id="oOut"><p class="empty">Wczytuję oferty…</p></div>
+    <section class="o-also" id="oAlso"></section>
+    <p class="credit" id="oCredit"></p>
+  </main>
+</div>
 <div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=202612260857"></script>
+<script src="app.js?v=202612282330"></script>
 </body>
 </html>
