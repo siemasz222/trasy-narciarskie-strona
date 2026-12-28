@@ -794,7 +794,7 @@ function renderChanges() {
   if (!n) { bar.innerHTML = ''; return; }
   c.sort((a, b) => (a.o ? tv(a.o) - a.was : 0) - (b.o ? tv(b.o) - b.was : 0));
   const li = x => x.o ? `<li><a href="${ext(x.o.u)}" target="_blank" rel="noopener">${esc(x.o.n)}</a>, ${dFmt(x.o.d1)}–${dFmt(x.o.d2)} (${esc(OFF.b[x.o.b].n)}): <b class="${tv(x.o) < x.was ? 'dn' : 'up'}">${tv(x.o) < x.was ? 'taniej' : 'drożej'} o ${tz(Math.abs(tv(x.o) - x.was), x.o)}</b>, było ${tz(x.was, x.o)}, jest ${tz(tv(x.o), x.o)}</li>`
-    : x.gone ? `<li><a href="${ext(x.gone.u)}" target="_blank" rel="noopener">${esc(x.gone.n)}</a>, ${dFmt(x.gone.d1)}–${dFmt(x.gone.d2)} (${esc(OFF.b[x.gone.b].n)}): nie ma już tego terminu w ofercie</li>`
+    : x.gone ? `<li><a href="${ext(x.gone.u)}" target="_blank" rel="noopener">${esc(x.gone.n)}</a>, ${dFmt(x.gone.d1)}–${dFmt(x.gone.d2)} (${esc(OFF.b[x.gone.b].n)}): nie widzę już tej oferty na liście biura, sprawdź na jego stronie</li>`
     : `<li>${esc(OFF.b[x.k].n)}: ${x.fresh} ${plural(x.fresh, 'nowa oferta', 'nowe oferty', 'nowych ofert')}</li>`;
   bar.innerHTML = `<section class="chg" aria-label="Zmiany w śledzonych ofertach"><h2>${bell}Zmiany w śledzonych: ${n}</h2><ul>${c.slice(0, 5).map(li).join('')}</ul>${n > 5 ? `<details><summary>Pokaż pozostałe (${n - 5})</summary><ul>${c.slice(5, 105).map(li).join('')}</ul></details>` : ''}<button type="button" class="btn" id="chgOk">OK, przeczytane</button></section>`;
 }
