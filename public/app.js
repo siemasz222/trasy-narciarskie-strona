@@ -149,7 +149,7 @@ function passes(x, s, skipCountry) {
   if (x.t < KM_STEPS[s.km]) return false;
   if (s.rating && x.s < s.rating - 1e-9) return false;
   if (s.curated && !x.sq) return false;
-  if (s.off && OFF && !offCnt[x.id]) return false;
+  if (s.off && OFF && !offCnt[x.id] && !offVia[x.id]) return false;
   if (s.bot && (x.lo || 0) < s.bot) return false;
   if (s.top && (x.hi || 0) < s.top) return false;
   if (s.vert && x.v < s.vert) return false;
@@ -298,7 +298,7 @@ function row(x) {
   const easy = state.combine ? `<small class="u">łatwe ${Math.round(x.pe)}%</small>` : '';
   return `<tr>
     <td class="nm"><div class="nmh"><b translate="no">${esc(x.n)}</b>${favBtn(x)}</div>${sub ? `<small>${sub}</small>` : ''}
-      <div class="lk${(x.mx || []).length ? "" : " one"}">
+      <div class="lk${(x.mx || []).length || offVia[x.id] ? '' : ' one'}">
       <a class="main" href="${esc(viaMap(pl))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras${x.ml ? `: ${esc(x.ml)}` : ''}</a>
       ${(x.mx || []).filter(m => /^https:\/\//.test(m[1])).map(m => `<a class="main" href="${esc(viaMap(m[1]))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="Mapa tras: ${esc(m[0])}">${ICON.plan}${esc(m[0])}</a>`).join('')}
       ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
@@ -773,17 +773,22 @@ function offCard(o) {
     </div>
   </article>`;
 }
-let resById = {}, offById = {}, offSys = {}, offCnt = {}, resY = 0, fromOff = '';
+let resById = {}, offById = {}, offSys = {}, offCnt = {}, offVia = {}, resY = 0, fromOff = '';
 // aktualne oferty ośrodka; duży region liczy też oferty swoich części (np. Paradiski: La Plagne i Les Arcs)
 function offLink(x) {
-  const n = offCnt[x.id];
-  return n ? `<a class="main of-l" href="#oferty" data-offers="${x.id}" title="${offers(n)} biur podróży na wyjazd do tego ośrodka">${ICON.tag}Oferty <small>${nf0.format(n)}</small></a>` : '';
+  if (!OFF) return '';
+  const n = offCnt[x.id], via = !n && resById[offVia[x.id]];
+  if (via) return `<a class="main of-l" href="#oferty" data-offers="${via.id}" title="Oferty biur podróży na wyjazd do regionu: ${esc(via.n)}">${ICON.tag}Oferty w regionie <small>${nf0.format(offCnt[via.id])}</small></a>`;
+  return n ? `<a class="main of-l" href="#oferty" data-offers="${x.id}" title="${offers(n)} biur podróży na wyjazd do tego ośrodka">${ICON.tag}Oferty <small>${nf0.format(n)}</small></a>`
+    : `<span class="of-0" title="Biura, które sprawdzamy, nie mają teraz wolnych ofert wyjazdu do tego ośrodka">${ICON.tag}Oferty 0</span>`;
 }
 function countOffers() {
-  const up = {}; offSys = {}; offCnt = {};
+  const up = {}, own = {}; offSys = {}; offCnt = {}; offVia = {};
   const byName = Object.fromEntries(DATA.map(x => [x.n, x.id]));
   for (const x of DATA) { const a = [x.id]; for (let p = x.p; p && byName[p] && !a.includes(byName[p]); p = resById[byName[p]].p) a.push(byName[p]); up[x.id] = a; }
-  for (const o of OFF.o) { if (!o.r || !up[o.r]) continue; offSys[o.i] = up[o.r]; if (o.st !== 'full' && day(o.d1) >= today()) for (const i of up[o.r]) offCnt[i] = (offCnt[i] || 0) + 1; }
+  for (const o of OFF.o) { if (!o.r || !up[o.r]) continue; offSys[o.i] = up[o.r]; if (o.st !== 'full' && day(o.d1) >= today()) { own[o.r] = 1; for (const i of up[o.r]) offCnt[i] = (offCnt[i] || 0) + 1; } }
+  // część regionu bez własnych ofert prowadzi do ofert przypisanych całemu regionowi
+  for (const x of DATA) if (!offCnt[x.id] && own[byName[x.p]]) offVia[x.id] = byName[x.p];
 }
 function offersFor(id) {
   resY = scrollY; fromOff = ''; of = {...offFresh(), sort:'p', r:id}; for (const i of ['oFrom', 'oTo', 'oMin', 'oMax', 'oQ']) $(i).value = '';
