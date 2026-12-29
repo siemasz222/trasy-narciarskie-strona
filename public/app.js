@@ -9,7 +9,7 @@ const COUNTRY = {AD:'Andora',AL:'Albania',AM:'Armenia',AT:'Austria',BA:'Bośnia 
 const KM_STEPS = [0,5,10,15,20,30,40,50,60,80,100,120,150,200,250,300,400,500,600,800,1000];
 const MIX = {g:'Zielone',b:'Niebieskie',r:'Czerwone',k:'Czarne',e:'Łatwe (ziel. + nieb.)'};
 const SORTS = [
-  ['t','Łączna długość tras'],['s','Ocena narciarzy'],['n','Nazwa'],
+  ['t','Łączna długość tras'],['s','Ocena narciarzy'],['n','Nazwa'],['of','Liczba ofert biur'],
   ['g','Zielone, km'],['b','Niebieskie, km'],['e','Łatwe (ziel.+nieb.), km'],['r','Czerwone, km'],['k','Czarne, km'],
   ['pg','Zielone, %'],['pb','Niebieskie, %'],['pe','Łatwe (ziel.+nieb.), %'],['pr','Czerwone, %'],['pk','Czarne, %'],
   ['l','Liczba wyciągów'],['lk','Kanapy (krzesełkowe)'],['lg','Gondole i kolejki'],['ld','Orczyki'],['lkg','Kanapy + gondole'],['lo','Wysokość dolnej stacji'],['hi','Wysokość górnej stacji'],['v','Przewyższenie'],['d','Odległość z Białegostoku'],['dt','Czas dojazdu z Białegostoku'],['pd','Cena karnetu dziennego']];
@@ -450,7 +450,10 @@ function render() {
   }
   const groups = {};
   for (const x of rows) (groups[x.c] ||= []).push(x);
-  const order = Object.keys(groups).sort((a, b) => groups[b].length - groups[a].length || cname(a).localeCompare(cname(b), 'pl'));
+  // przy sortowaniu po ofertach także państwa idą według łącznej liczby ofert
+  const byOff = s.sort === 'of' && OFF, offC = {};
+  if (byOff) { const ids = new Set(rows.flatMap(x => offVia[x.id] ? [x.id, offVia[x.id]] : [x.id])); for (const o of offLive) if (offSys[o.i].some(i => ids.has(i))) { const c = resById[o.r].c; offC[c] = (offC[c] || 0) + 1; } }
+  const order = Object.keys(groups).sort((a, b) => (byOff && -s.dir * ((offC[b] || 0) - (offC[a] || 0))) || groups[b].length - groups[a].length || cname(a).localeCompare(cname(b), 'pl'));
   const nav = order.length > 1 ? `<nav class="cnav" aria-label="Przejdź do państwa">${order.map(c => `<a href="#kraj-${c}">${esc(cname(c))}<small>${groups[c].length}</small></a>`).join('')}</nav>` : '';
   out.innerHTML = nav + order.map(c => {
     const g = groups[c], open = expanded.has(c), shown = open ? g : g.slice(0, PAGE_GROUP);
@@ -458,7 +461,7 @@ function render() {
     const best = g.reduce((a, x) => x.s > a.s ? x : a, g[0]);
     return `<section class="grp" id="kraj-${c}">
       <div class="grp-h"><h2><span class="cc">${c}</span> ${esc(cname(c))}</h2>
-        <p>${resorts(g.length)} · ${nf0.format(sum)} km tras · najwyżej oceniany: ${esc(best.n)} (${nf1.format(best.s)})</p></div>
+        <p>${resorts(g.length)} · ${nf0.format(sum)} km tras · najwyżej oceniany: ${esc(best.n)} (${nf1.format(best.s)})${byOff ? ` · ${offers(offC[c] || 0)}` : ''}</p></div>
       ${table(shown)}
       ${g.length > PAGE_GROUP ? `<button type="button" class="more-rows" data-act="grp" data-c="${c}">${open ? 'Zwiń listę' : `Pokaż wszystkie ${resorts(g.length)} (jeszcze ${g.length - PAGE_GROUP})`}</button>` : ''}
     </section>`;
@@ -773,7 +776,7 @@ function offCard(o) {
     </div>
   </article>`;
 }
-let resById = {}, offById = {}, offSys = {}, offCnt = {}, offVia = {}, resY = 0, fromOff = '';
+let resById = {}, offById = {}, offSys = {}, offCnt = {}, offVia = {}, offLive = [], resY = 0, fromOff = '';
 // aktualne oferty ośrodka; duży region liczy też oferty swoich części (np. Paradiski: La Plagne i Les Arcs)
 function offLink(x) {
   if (!OFF) return '';
@@ -783,12 +786,13 @@ function offLink(x) {
     : `<span class="of-0" title="Biura, które sprawdzamy, nie mają teraz wolnych ofert wyjazdu do tego ośrodka">${ICON.tag}Oferty 0</span>`;
 }
 function countOffers() {
-  const up = {}, own = {}; offSys = {}; offCnt = {}; offVia = {};
+  const up = {}, own = {}; offSys = {}; offCnt = {}; offVia = {}; offLive = [];
   const byName = Object.fromEntries(DATA.map(x => [x.n, x.id]));
   for (const x of DATA) { const a = [x.id]; for (let p = x.p; p && byName[p] && !a.includes(byName[p]); p = resById[byName[p]].p) a.push(byName[p]); up[x.id] = a; }
-  for (const o of OFF.o) { if (!o.r || !up[o.r]) continue; offSys[o.i] = up[o.r]; if (o.st !== 'full' && day(o.d1) >= today()) { own[o.r] = 1; for (const i of up[o.r]) offCnt[i] = (offCnt[i] || 0) + 1; } }
+  for (const o of OFF.o) { if (!o.r || !up[o.r]) continue; offSys[o.i] = up[o.r]; if (o.st !== 'full' && day(o.d1) >= today()) { own[o.r] = 1; offLive.push(o); for (const i of up[o.r]) offCnt[i] = (offCnt[i] || 0) + 1; } }
   // część regionu bez własnych ofert prowadzi do ofert przypisanych całemu regionowi
   for (const x of DATA) if (!offCnt[x.id] && own[byName[x.p]]) offVia[x.id] = byName[x.p];
+  for (const x of DATA) x.of = offCnt[x.id] || offCnt[offVia[x.id]] || 0;  // do sortowania
 }
 function offersFor(id) {
   resY = scrollY; fromOff = ''; of = {...offFresh(), sort:'p', r:id}; for (const i of ['oFrom', 'oTo', 'oMin', 'oMax', 'oQ']) $(i).value = '';
