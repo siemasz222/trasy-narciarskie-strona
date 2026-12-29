@@ -34,7 +34,7 @@ try { FAV = new Set(JSON.parse(localStorage.getItem(FAV_STORE)) || []); } catch 
 const saveFav = () => { try { localStorage.setItem(FAV_STORE, JSON.stringify([...FAV])); } catch (e) {} };
 const PAGE_GROUP = 15, PAGE_FLAT = 100, STORE = 'trasy-narciarskie:v1';
 
-const fresh = () => ({q:'', pick:null, km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, cs:[],
+const fresh = () => ({q:'', pick:null, km:0, combine:false, mix:{g:0,b:0,r:0,k:0,e:0}, rating:0, curated:false, off:false, cs:[],
   fav:false, bot:0, top:0, vert:0, lifts:0, comfy:0, hideSub:false, view:'group', sort:'t', dir:-1, from:'Białystok', dmax:0, tmax:0});
 
 
@@ -149,6 +149,7 @@ function passes(x, s, skipCountry) {
   if (x.t < KM_STEPS[s.km]) return false;
   if (s.rating && x.s < s.rating - 1e-9) return false;
   if (s.curated && !x.sq) return false;
+  if (s.off && OFF && !offCnt[x.id]) return false;
   if (s.bot && (x.lo || 0) < s.bot) return false;
   if (s.top && (x.hi || 0) < s.top) return false;
   if (s.vert && x.v < s.vert) return false;
@@ -190,7 +191,7 @@ function syncControls() {
   $('minKm').value = state.km;
   $('combine').checked = state.combine;
   $('minRating').value = state.rating;
-  $('onlyCurated').checked = state.curated;
+  $('onlyCurated').checked = state.curated; $('onlyOff').checked = state.off;
   $('minBot').value = state.bot; $('minTop').value = state.top; $('minVert').value = state.vert; $('minLifts').value = state.lifts; $('minComfy').value = state.comfy;
   $('from').value = state.from; $('dmax').value = state.dmax; $('tmax').value = state.tmax;
   $('hideSub').checked = state.hideSub;
@@ -233,6 +234,7 @@ function activeList() {
   for (const k of keys) if (s.mix[k]) a.push(`${MIX[k].toLowerCase()} ≥ ${s.mix[k]}%`);
   if (s.rating) a.push(`ocena ≥ ${nf1.format(s.rating)}`);
   if (s.curated) a.push('tylko oceny z opinii');
+  if (s.off && OFF) a.push('tylko z ofertami biur');
   if (s.cs.length) a.push(s.cs.map(cname).join(', '));
   if (s.bot) a.push(`dolna stacja ≥ ${s.bot} m`);
   if (s.top) a.push(`górna stacja ≥ ${s.top} m`);
@@ -247,6 +249,8 @@ function activeList() {
 
 /* ---------- renderowanie ---------- */
 const ICON = {
+  tag:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><path d="M7.5 8.5h.01"/></svg>',
+  mt:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4.5 7.5L16 11l6 9z"/></svg>',
   ticket:'<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6.5v11" stroke-dasharray="2 2"/></svg>',
   chair:'<svg class="lft" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 6.4 22.5 2.6M12 4.5V8M5 8h14M5 8v10.6h14.2"/><circle cx="9.8" cy="11.2" r="1.7" class="f"/><circle cx="15" cy="11.2" r="1.7" class="f"/><path class="b" d="M9.8 13.8v4.8M15 13.8v4.8M9.8 18.6v3M15 18.6v3"/></svg>',
   gond:'<svg class="lft" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 5.6 22.5 1.8M12 3.7V7.6"/><rect x="5.5" y="7.6" width="13" height="13.6" rx="3.2"/><path d="M5.5 13.4h13M10.3 7.6v5.8M13.7 7.6v5.8"/></svg>',
@@ -294,10 +298,11 @@ function row(x) {
   const easy = state.combine ? `<small class="u">łatwe ${Math.round(x.pe)}%</small>` : '';
   return `<tr>
     <td class="nm"><div class="nmh"><b translate="no">${esc(x.n)}</b>${favBtn(x)}</div>${sub ? `<small>${sub}</small>` : ''}
-      <div class="lk">
+      <div class="lk${(x.mx || []).length ? "" : " one"}">
       <a class="main" href="${esc(viaMap(pl))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="${x.mi ? `Oficjalna mapa panoramiczna tras i wyciągów${x.my ? ` (${x.my})` : ''}` : x.sm ? 'Mapy ośrodka w skimap.org' : 'Brak mapy w zbiorze skimap.org: szukaj grafiki mapy tras'}">${ICON.plan}Mapa tras${x.ml ? `: ${esc(x.ml)}` : ''}</a>
       ${(x.mx || []).filter(m => /^https:\/\//.test(m[1])).map(m => `<a class="main" href="${esc(viaMap(m[1]))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" title="Mapa tras: ${esc(m[0])}">${ICON.plan}${esc(m[0])}</a>`).join('')}
       ${w ? `<a href="${esc(w)}" target="_blank" rel="noopener">${ICON.web}Strona</a>` : `<a class="off" href="https://www.google.com/search?q=${encodeURIComponent(x.n + ' ski resort')}" target="_blank" rel="noopener" title="Brak strony w danych: szukaj w Google">${ICON.web}Szukaj</a>`}
+      ${offLink(x)}
     </div></td>
     <td class="rt">${stars(x)}</td>
     <td class="tot">${km1(x.t)} <span class="u">km</span></td>
@@ -386,7 +391,7 @@ function renderSearch() {
   lastRows = rows;
   $('kpi').innerHTML = s.pick ? 'Wybrany ośrodek' : `<b>${nf0.format(rows.length)}</b> ${plural(rows.length,'pasujący ośrodek','pasujące ośrodki','pasujących ośrodków')}`;
   $('active').innerHTML = s.pick
-    ? `Wybrany ośrodek: <b>${esc(rows[0]?.n || '')}</b>. Filtry nie działają podczas wyszukiwania. <button type="button" class="link-btn" data-act="qback">Wróć do listy pasujących</button> · <button type="button" class="link-btn" data-act="qclear">Wyczyść wyszukiwanie</button>`
+    ? `Wybrany ośrodek: <b>${esc(rows[0]?.n || '')}</b>. Filtry nie działają podczas wyszukiwania. <button type="button" class="link-btn" ${s.pick === fromOff ? 'data-act="oback">Wróć do oferty' : 'data-act="qback">Wróć do listy pasujących'}</button> · <button type="button" class="link-btn" data-act="qclear">Wyczyść wyszukiwanie</button>`
     : `Szukasz: „${esc(s.q)}”. Filtry nie działają podczas wyszukiwania${rows.length > 1 ? '; wybierz ośrodek z listy pod polem wyszukiwania albo przejrzyj tabelę' : ''}. <button type="button" class="link-btn" data-act="qclear">Wyczyść wyszukiwanie</button>`;
   $('fCount').hidden = true;
   $('out').innerHTML = rows.length ? table(rows)
@@ -536,13 +541,15 @@ function bind() {
   for (const ev of ['input', 'change', 'click']) $('filters').addEventListener(ev, endSearch, true);
   document.addEventListener('click', e => {
     if (e.target.closest('#filters [data-act="favoff"]')) { state.fav = false; update(); return; }
-    const a = e.target.closest('[data-act="qclear"],[data-act="qback"]'); if (!a) return;
+    const a = e.target.closest('[data-act="qclear"],[data-act="qback"],[data-act="oback"]'); if (!a) return;
+    if (a.dataset.act === 'oback') { $('tabOff').click(); return; }
     if (a.dataset.act === 'qclear') clearSearch(true);
     else { state.pick = null; state.q = qIn.value = typedQ; sugg = search(typedQ); render(); qIn.focus(); showSugg(true); }
   });
   $('minKm').addEventListener('input', e => { state.km = +e.target.value; update(); });
   $('minRating').addEventListener('input', e => { state.rating = +e.target.value; update(); });
   $('onlyCurated').addEventListener('change', e => { state.curated = e.target.checked; update(); });
+  $('onlyOff').addEventListener('change', e => { state.off = e.target.checked; update(); });
   $('minBot').addEventListener('input', e => { state.bot = +e.target.value; update(); });
   $('minTop').addEventListener('input', e => { state.top = +e.target.value; update(); });
   $('minVert').addEventListener('input', e => { state.vert = +e.target.value; update(); });
@@ -596,6 +603,8 @@ function bind() {
       toast(on ? `Dodano do ulubionych: ${x.n}` : `Usunięto z ulubionych: ${x.n}`);
       return;
     }
+    const ol = e.target.closest('[data-offers]');
+    if (ol) { e.preventDefault(); offersFor(ol.dataset.offers); return; }
     const a = e.target.closest('[data-act]'); if (!a) return;
     if (a.dataset.act === 'favoff') { state.fav = false; update(); }
     if (a.dataset.act === 'reset') reset();
@@ -693,9 +702,9 @@ fetch('snow.json', {cache: 'no-cache'}).then(r => r.ok ? r.json() : Promise.reje
 let OFF = null, offErr = '', offShown = 0, offList = [], offTab = false;
 const OFF_PAGE = 40, OFF_STORE = 'trasy-narciarskie:oferty', TRK_STORE = 'trasy-narciarskie:sledzone', LM_DAYS = 30, DAY = 864e5;
 const TRANS = {bus:'Autokar', air:'Samolot', own:'Dojazd własny', tr:'Transfer z lotniska'};
-const offFresh = () => ({kind:'', a:'', z:'', min:0, max:0, t:[], ski:'', ppl:0, q:'', ag:[], full:false, trk:false, sort:'d'});
+const offFresh = () => ({r:'', kind:'', a:'', z:'', min:0, max:0, t:[], ski:'', ppl:0, q:'', ag:[], full:false, trk:false, sort:'d'});
 let of = offFresh();
-try { of = {...of, ...JSON.parse(localStorage.getItem(OFF_STORE) || '{}'), q:'', trk:false}; } catch (e) {}
+try { of = {...of, ...JSON.parse(localStorage.getItem(OFF_STORE) || '{}'), q:'', r:'', trk:false}; } catch (e) {}
 // śledzone: o – wyjazdy z ostatnio widzianą ceną, b – biura z migawką cen wszystkich ofert {id: cena}
 let TRK = {o:{}, b:{}};
 try { const t = JSON.parse(localStorage.getItem(TRK_STORE)); if (t && t.o && t.b) TRK = t; } catch (e) {}
@@ -721,6 +730,7 @@ function oPrice(o) {
 }
 function offPass(o, skipPpl) {
   if (day(o.d1) < today()) return false;
+  if (of.r && !(offSys[o.i] || []).includes(of.r)) return false;
   if (of.trk && !TRK.o[o.i] && !TRK.b[o.b]) return false;
   if (!of.full && o.st === 'full' && !(of.trk && TRK.o[o.i])) return false;
   if (of.kind && (of.kind === 'lm') !== isLm(o)) return false;
@@ -751,8 +761,8 @@ function offCard(o) {
     <div class="o-main">
       <p class="o-when"><b>${dSpan(o)}</b> · ${oDays(o)} dni${isLm(o) ? ' <span class="badge">last minute</span>' : ''}${o.st === 'full' ? ' <span class="tag bad">brak miejsc</span>' : o.st === 'few' ? ' <span class="tag warn">ostatnie miejsca</span>' : ''}</p>
       <h3><a href="${ext(o.u)}" target="_blank" rel="noopener">${esc(o.n)}</a></h3>
-      <p class="o-loc">${x ? `<button type="button" class="o-res" data-r="${x.id}" title="Pokaż ten ośrodek na naszej liście">${o.rn ? 'Najbliżej: ' : ''}${esc(x.n)} · ${km1(x.t)} km tras</button>` : ''}<span>${esc(o.loc || '')}</span></p>
-      <p class="tags">${tr}<span class="tag${o.ski ? ' ok' : ''}">${o.ski ? 'Skipass w cenie' : o.ski === false ? 'Bez skipassu' : 'Skipass: sprawdź w ofercie'}</span>${sz}</p>
+      <p class="o-loc"><span>${esc(o.loc || '')}</span></p>
+      <p class="tags">${x ? `<button type="button" class="tag res" data-r="${x.id}" title="${esc(x.n)}. Zobacz ten ośrodek: trasy, ocena, dojazd">${ICON.mt}${o.rn ? 'Ośrodek najbliżej' : 'Ośrodek'}: ${esc(x.n.replace(/ \(.*\)| *,.*/g, ''))}<span aria-hidden="true"> ›</span></button>` : ''}${tr}<span class="tag${o.ski ? ' ok' : ''}">${o.ski ? 'Skipass w cenie' : o.ski === false ? 'Bez skipassu' : 'Skipass: sprawdź w ofercie'}</span>${sz}</p>
       <p class="o-ag1"><b>${esc(b.n)}</b> ${o.rt ? `<span><b class="st1">★</b> ${nf1.format(o.rt[0])}/${o.rt[1]} ocena klientów o tym wyjeździe</span> <a href="${ext(o.u)}" target="_blank" rel="noopener">${opin(o.rc)}</a>` : agRate(b)}</p>
     </div>
     <div class="o-side">
@@ -763,7 +773,22 @@ function offCard(o) {
     </div>
   </article>`;
 }
-let resById = {}, offById = {};
+let resById = {}, offById = {}, offSys = {}, offCnt = {}, resY = 0, fromOff = '';
+// aktualne oferty ośrodka; duży region liczy też oferty swoich części (np. Paradiski: La Plagne i Les Arcs)
+function offLink(x) {
+  const n = offCnt[x.id];
+  return n ? `<a class="main of-l" href="#oferty" data-offers="${x.id}" title="${offers(n)} biur podróży na wyjazd do tego ośrodka">${ICON.tag}Oferty <small>${nf0.format(n)}</small></a>` : '';
+}
+function countOffers() {
+  const up = {}; offSys = {}; offCnt = {};
+  const byName = Object.fromEntries(DATA.map(x => [x.n, x.id]));
+  for (const x of DATA) { const a = [x.id]; for (let p = x.p; p && byName[p] && !a.includes(byName[p]); p = resById[byName[p]].p) a.push(byName[p]); up[x.id] = a; }
+  for (const o of OFF.o) { if (!o.r || !up[o.r]) continue; offSys[o.i] = up[o.r]; if (o.st !== 'full' && day(o.d1) >= today()) for (const i of up[o.r]) offCnt[i] = (offCnt[i] || 0) + 1; }
+}
+function offersFor(id) {
+  resY = scrollY; fromOff = ''; of = {...offFresh(), sort:'p', r:id}; for (const i of ['oFrom', 'oTo', 'oMin', 'oMax', 'oQ']) $(i).value = '';
+  offShown = OFF_PAGE; showTab(true, true); scrollTo(0, 0);
+}
 function changes() {
   const out = []; if (!OFF) return out;
   const cmp = (o, was, by) => { if (o && was && tv(o) !== was && !out.some(c => c.o === o)) out.push({o, was, by}); };
@@ -814,6 +839,9 @@ function renderOffers() {
   const n = offList.length; $('oHits').textContent = offers(n);
   const act = [of.kind, of.a || of.z, of.min || of.max, of.t.length, of.ski, of.ppl, of.q, of.ag.length].filter(Boolean).length;
   $('oCount').hidden = !act; $('oCount').textContent = act;
+  const rx = of.r && resById[of.r];
+  $('oFor').hidden = !rx;
+  if (rx) $('oFor').innerHTML = `<span>Oferty dla ośrodka</span><b>${esc(rx.n)}</b><button type="button" class="link-btn" id="oBack">Wróć do ośrodka</button><button type="button" class="link-btn" id="oAll">Pokaż wszystkie oferty</button>`;
   $('oActive').textContent = `${offers(n)}${of.trk ? ' wśród śledzonych wyjazdów i biur' : ''}. Ceny za osobę, odczytane ${dFmt(OFF.updated, true)}; przed rezerwacją sprawdź je na stronie biura.`;
   $('oOut').innerHTML = n ? offList.slice(0, offShown).map(offCard).join('') + (n > offShown ? `<button type="button" class="more-rows" id="oMore">Pokaż kolejne ${Math.min(OFF_PAGE, n - offShown)} z ${nf0.format(n - offShown)} pozostałych</button>` : '')
     : `<div class="empty"><p>${of.trk && !Object.keys(TRK.o).length && !Object.keys(TRK.b).length ? 'Nic jeszcze nie śledzisz. Kliknij „Śledź cenę” przy wyjeździe albo „Śledź” przy biurze w filtrach.' : 'Żadna oferta nie spełnia tych warunków. Poszerz termin albo odznacz część filtrów.'}</p><button type="button" class="btn" data-oreset>Wyczyść filtry</button></div>`;
@@ -833,7 +861,7 @@ function bindOffers() {
   let back = 0;
   $('oPpl').insertAdjacentHTML('beforeend', [1,2,3,4,5,6,7,8,9,10,12].map(n => `<option value="${n}">${n} ${plural(n, 'osoby', 'osób', 'osób')}</option>`).join(''));
   $('tabOff').addEventListener('click', () => { if (!offTab) { showTab(true, true); if (back) scrollTo(0, back); } });
-  $('tabRes').addEventListener('click', () => { if (offTab) { back = 0; showTab(false, true); } });
+  $('tabRes').addEventListener('click', () => { if (offTab) { back = 0; fromOff = ''; showTab(false, true); } });
   addEventListener('popstate', () => showTab(location.hash === '#oferty'));
   const chip = (id, f) => $(id).addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) { f(c.dataset.v); offUpdate(); } });
   chip('oKind', v => of.kind = v); chip('oSki', v => of.ski = v);
@@ -859,7 +887,11 @@ function bindOffers() {
     if (e.target.closest('[data-oreset]')) { reset(); return; }
     const t = e.target.closest('[data-trk]'), r = e.target.closest('[data-r]');
     if (t) { const o = offById[t.dataset.trk]; track('o', o.i, () => trkOf(o), o.n); $('oOut').querySelector(`[data-trk="${o.i}"]`)?.focus({preventScroll:true}); }
-    if (r && resById[r.dataset.r]) { back = scrollY; showTab(false, true); pick(resById[r.dataset.r]); }
+    if (r && resById[r.dataset.r]) { back = scrollY; fromOff = r.dataset.r; showTab(false, true); pick(resById[r.dataset.r]); }
+  });
+  $('oFor').addEventListener('click', e => {
+    if (e.target.id === 'oBack') { const y = resY; showTab(false, true); scrollTo(0, y); }
+    if (e.target.id === 'oAll') { of.r = ''; offUpdate(); }
   });
   // panel filtrów na węższych ekranach
   const f = $('oFilters'), narrow = matchMedia('(max-width:1250px)');
@@ -874,7 +906,7 @@ function offReady() {
   if (!OFF) return;
   resById = Object.fromEntries(DATA.map(x => [x.id, x])); offById = Object.fromEntries(OFF.o.map(o => [o.i, o]));
   for (const o of OFF.o) o._f = fold(`${o.n} ${o.loc || ''} ${resById[o.r]?.n || ''} ${OFF.b[o.b].n}`);
-  renderChanges(); if (offTab) renderOffers();
+  countOffers(); $('offSec').hidden = false; render(); renderChanges(); if (offTab) renderOffers();
 }
 offShown = OFF_PAGE; bindOffers(); showTab(location.hash === '#oferty');
 fetch('offers.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)))
