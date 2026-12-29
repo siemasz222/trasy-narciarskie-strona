@@ -13,6 +13,20 @@ FORCE_INCLUDE = {'2e3019414240a25dd7791828eb157be7e824e376'}
 # OpenSkiMap przypisuje państwo po pierwszym kraju, którego dotyka obszar; przy granicach bywa to błędne
 COUNTRY_FIX = [(r'cerna hora-pec', 'CZ'), (r'kaunertal', 'AT'), (r'^avoriaz', 'FR'), (r'nassfeld', 'AT'),
                (r'hochficht', 'AT'), (r'kleinwalsertal', 'AT'), (r'^soszow$', 'PL'), (r'^stozek$', 'PL')]  # ośrodki z mniejszą łączną długością tras pomijamy (pojedyncze orczyki, ośle łączki)
+# Region dobierany jest z tego samego kraju co ośrodek (patrz region()); tu wyjątki, gdy OpenSkiMap podaje błędny jako pierwszy
+REGION_FIX = [(r'spindleruv mlyn', 'CZ', 'Hradec Králové')]
+REGION_NAME = {'dolnoslaskie': 'dolnośląskie'}  # poprawna pisownia
+
+def region(places, cc, nn):
+    """Region pierwszego miejsca, a gdy leży ono w innym kraju niż ośrodek (przy granicach) – pierwszego miejsca z kraju cc."""
+    fix = next((r for rx, c2, r in REGION_FIX if c2 == cc and re.search(rx, nn)), None)
+    if fix:
+        return fix
+    rg = lambda x: (x['localized'].get('en') or {}).get('region')
+    own = lambda x: (x.get('iso3166_2') or x['iso3166_1Alpha2']).split('-')[0] == cc
+    first = places[0] if own(places[0]) else next((x for x in places if own(x) and rg(x)), None)
+    r = rg(first) if first else None
+    return REGION_NAME.get(r, r)
 
 src = sys.argv[1]
 here = os.path.dirname(os.path.abspath(__file__))
@@ -63,9 +77,8 @@ for f in d['features']:
     nt = LC('magic_carpet')
     hi = st.get('maxElevation'); lo = st.get('minElevation')
     skimap = next((s['id'] for s in p.get('sources', []) if s['type'] == 'skimap.org'), None)
-    loc = pl[0]['localized'].get('en') or {}
     items.append(dict(
-        id=p['id'], n=p['name'] or '(bez nazwy)', c=cc, rg=loc.get('region'),
+        id=p['id'], n=p['name'] or '(bez nazwy)', c=cc, rg=region(pl, cc, nn0),
         g=round(g, 1), b=round(b, 1), r=round(r, 1), k=round(k, 1), fr=round(fr, 1), t=round(tot, 1),
         l=nl, lk=nk, lg=ng, ld=nd, lt=nt, hi=round(hi) if hi else None, lo=round(lo) if lo else None,
         w=(p.get('websites') or [None])[0], sm=skimap,
