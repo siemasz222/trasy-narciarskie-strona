@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="lgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb4e6"/><stop offset="1" stop-color="#0b5fa0"/></linearGradient>
+<clipPath id="lgClip"><rect width="64" height="64" rx="16"/></clipPath>
+</defs>
+<g clip-path="url(#lgClip)">
+<rect width="64" height="64" fill="url(#lgSky)"/>
+<circle cx="47" cy="17" r="7.5" fill="#ffc93c"/>
+<path d="M-2 52 L18 22 L27 34 L36 20 L66 54 L66 66 L-2 66Z" fill="#0a3a63"/>
+<path d="M18 22 L24.5 31.5 L21 30 L18 33 L15 29.5Z M36 20 L44 29 L40 27.5 L37 31 L33 27 L31 27.5Z" fill="#fff"/>
+<path d="M-2 66 L-2 50 C14 44 30 46 66 40 L66 66Z" fill="#f4fbff"/>
+<path d="M40 41 C30 45 34 50 24 53 C17 55 18 60 10 63" fill="none" stroke="#e23b3b" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="0.1 6"/>
+<path d="M40 41 C30 45 34 50 24 53 C17 55 18 60 10 63" fill="none" stroke="#0b5fa0" stroke-width="1.6" stroke-linecap="round" transform="translate(3 0)"/>
+</g>
+</svg>
